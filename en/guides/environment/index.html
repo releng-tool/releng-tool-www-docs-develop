@@ -263,6 +263,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../release-mode/">Release Mode</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../profile/">Profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../network-isolation/">Network isolation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../querying/">Querying</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api-mode/">API Mode</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../quirks/quirks/">Quirks</a><input aria-label="Toggle navigation of Quirks" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-cmake-disable_default_prefix/">releng.cmake.disable_default_prefix</a></li>
@@ -920,6 +921,15 @@ action request.</p>
 </div>
 <p>Flag set if the host is running on a Windows-based platform.</p>
 </section>
+<section id="releng-input-action">
+<span id="env-releng-input-action"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code><a class="headerlink" href="#releng-input-action" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Flag set if performing an action that consumes input from arguments.</p>
+<p>See also <a class="reference internal" href="#env-releng-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code></span></a> and
+<a class="reference internal" href="#env-releng-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></span></a>.</p>
+</section>
 <section id="releng-localsrcs">
 <span id="env-releng-localsrcs"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code><a class="headerlink" href="#releng-localsrcs" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
@@ -943,6 +953,14 @@ action request.</p>
 for a run.</p>
 <p>See also <a class="reference internal" href="../arguments/#arg-profile"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--profile</span></code></span></a>, <a class="reference internal" href="../profile/"><span class="doc std std-doc">build profile</span></a> and
 <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
+</section>
+<section id="releng-query">
+<span id="env-releng-query"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code><a class="headerlink" href="#releng-query" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Flag set if performing a <a class="reference internal" href="../arguments/#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span></code></span></a> or
+<a class="reference internal" href="../arguments/#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span></code></span></a> request.</p>
 </section>
 <section id="releng-rebuild">
 <span id="env-releng-rebuild"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code><a class="headerlink" href="#releng-rebuild" title="Link to this heading">¶</a></h3>
@@ -1710,9 +1728,11 @@ Consider the following example:</p>
 <li><a class="reference internal" href="#releng-host-os-linux"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_LINUX</span></code></a></li>
 <li><a class="reference internal" href="#releng-host-os-macos"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code></a></li>
 <li><a class="reference internal" href="#releng-host-os-windows"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code></a></li>
+<li><a class="reference internal" href="#releng-input-action"><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code></a></li>
 <li><a class="reference internal" href="#releng-localsrcs"><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code></a></li>
 <li><a class="reference internal" href="#releng-mrproper"><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code></a></li>
 <li><a class="reference internal" href="#releng-profiles"><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code></a></li>
+<li><a class="reference internal" href="#releng-query"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></a></li>
 <li><a class="reference internal" href="#releng-rebuild"><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code></a></li>
 <li><a class="reference internal" href="#releng-reconfigure"><code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code></a></li>
 <li><a class="reference internal" href="#releng-reinstall"><code class="docutils literal notranslate"><span class="pre">RELENG_REINSTALL</span></code></a></li>

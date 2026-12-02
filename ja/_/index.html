@@ -264,6 +264,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#document-guides/release-mode">Release Mode</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#document-guides/profile">Profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#document-guides/network-isolation">Network isolation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#document-guides/querying">Querying</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#document-guides/api-mode">API Mode</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="#document-guides/quirks/quirks">Quirks</a><input aria-label="Toggle navigation of Quirks" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-cmake-disable_default_prefix">releng.cmake.disable_default_prefix</a></li>
@@ -2207,6 +2208,17 @@ project when multiple packages have been updated.</p>
 </pre></div>
 </div>
 </section>
+<section id="query-query-var">
+<span id="action-query"></span><h5><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code><a class="headerlink" href="#query-query-var" title="Link to this heading">¶</a></h5>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Invokes a query request for configuration information on the project.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>query
+</pre></div>
+</div>
+<p>See also <a class="reference internal" href="#document-guides/querying"><span class="doc std std-doc">Querying</span></a> and the <a class="reference internal" href="#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">libfoo-query</span></code></span></a> action.</p>
+</section>
 <section id="sbom">
 <span id="action-sbom"></span><h5><code class="docutils literal notranslate"><span class="pre">sbom</span></code><a class="headerlink" href="#sbom" title="Link to this heading">¶</a></h5>
 <div class="versionadded">
@@ -2425,6 +2437,19 @@ If the provided package name does not exist, a notification will be generated.</
 <p>Printed variables will also note whether the variable is known to be set in
 the active configuration/execution context.</p>
 <p>See also the <a class="reference internal" href="#action-printvars"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></span></a> action.</p>
+</section>
+<section id="pkg-var-query-query-var">
+<span id="action-pkg-query"></span><h5><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code><a class="headerlink" href="#pkg-var-query-query-var" title="Link to this heading">¶</a></h5>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Invokes a query request for configuration information based on a specific
+package.</p>
+<p>For example, to query the output directory for <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>libfoo-query<span class="w"> </span><span class="s2">&quot;{BUILD_OUTPUT_DIR}&quot;</span>
+</pre></div>
+</div>
+<p>See also <a class="reference internal" href="#document-guides/querying"><span class="doc std std-doc">Querying</span></a> and the <a class="reference internal" href="#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span></code></span></a> action.</p>
 </section>
 <section id="pkg-var-rebuild">
 <span id="action-pkg-rebuild"></span><h5><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code><a class="headerlink" href="#pkg-var-rebuild" title="Link to this heading">¶</a></h5>
@@ -4024,6 +4049,15 @@ action request.</p>
 </div>
 <p>Flag set if the host is running on a Windows-based platform.</p>
 </section>
+<section id="releng-input-action">
+<span id="env-releng-input-action"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code><a class="headerlink" href="#releng-input-action" title="Link to this heading">¶</a></h5>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Flag set if performing an action that consumes input from arguments.</p>
+<p>See also <a class="reference internal" href="#env-releng-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code></span></a> and
+<a class="reference internal" href="#env-releng-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></span></a>.</p>
+</section>
 <section id="releng-localsrcs">
 <span id="env-releng-localsrcs"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code><a class="headerlink" href="#releng-localsrcs" title="Link to this heading">¶</a></h5>
 <div class="versionadded">
@@ -4047,6 +4081,14 @@ action request.</p>
 for a run.</p>
 <p>See also <a class="reference internal" href="#arg-profile"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--profile</span></code></span></a>, <a class="reference internal" href="#document-guides/profile"><span class="doc std std-doc">build profile</span></a> and
 <a class="reference internal" href="#document-guides/tips/passthrough-options"><span class="doc std std-doc">passthrough options</span></a>.</p>
+</section>
+<section id="releng-query">
+<span id="env-releng-query"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code><a class="headerlink" href="#releng-query" title="Link to this heading">¶</a></h5>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Flag set if performing a <a class="reference internal" href="#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span></code></span></a> or
+<a class="reference internal" href="#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span></code></span></a> request.</p>
 </section>
 <section id="releng-rebuild">
 <span id="env-releng-rebuild"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code><a class="headerlink" href="#releng-rebuild" title="Link to this heading">¶</a></h5>
@@ -11893,6 +11935,46 @@ implementation will configure common proxy values to a local socket to
 drop connections. Tools which do not utilize proxy options will not be
 restricted.</p>
 </section>
+<span id="document-guides/querying"></span><section id="querying">
+<h4>Querying<a class="headerlink" href="#querying" title="Link to this heading">¶</a></h4>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>The releng-tool application provides the ability to query for information about
+a configured state. Query requests can be used to fetch for information such
+as output directories for a project or a specific package.</p>
+<p>A user can output all queryable information using:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query
+</pre></div>
+</div>
+<p>Users can request to output <a class="reference external" href="https://peps.python.org/pep-3101/">PEP 3101</a>-compatible formatted strings
+for certain variables. For example, to query for the project's
+<a class="reference internal" href="#env-output-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code></span></a> value, the following can be used:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query &quot;{OUTPUT_DIR}&quot;
+</pre></div>
+</div>
+<p>The same applies for package-specific options. For example, to query a
+package's <a class="reference internal" href="#env-pkg-var-output-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;PKG_NAME&gt;_BUILD_OUTPUT_DIR</span></code></span></a>, either one
+of the following can be used:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query &quot;{LIBFOO_BUILD_OUTPUT_DIR}&quot;
+ (or)
+releng-tool libfoo-query &quot;{BUILD_OUTPUT_DIR}&quot;
+</pre></div>
+</div>
+<p>If a non-format string is provided, a sub-string matching is performed. For
+example, if looking for any options with the string <code class="docutils literal notranslate"><span class="pre">version</span></code>, the following
+can be used:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query version
+</pre></div>
+</div>
+<p>Querying can also be performed for option values. Providing a string such as
+<code class="docutils literal notranslate"><span class="pre">1.2.3</span></code> will return any options containing the version pattern inside:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query 1.2.3
+</pre></div>
+</div>
+<p>When querying, the <a class="reference internal" href="#env-releng-input-action"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code></span></a> and
+<a class="reference internal" href="#env-releng-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></span></a> environment variables will be set.</p>
+</section>
 <span id="document-guides/api-mode"></span><section id="api-mode">
 <h4>API Mode<a class="headerlink" href="#api-mode" title="Link to this heading">¶</a></h4>
 <div class="versionadded">
@@ -15623,6 +15705,9 @@ the following environment variables can be used instead:</p>
 <li><p><strong>(note)</strong> Support for Python 3.10 (EOL) has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code> has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code> has been dropped</p></li>
+<li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code> environment/script variable</p></li>
+<li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code> environment/script variable</p></li>
+<li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">query</span></code> and <code class="docutils literal notranslate"><span class="pre">libfoo-query</span></code> actions</p></li>
 <li><p>Prevent warnings with an empty <code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code> when in a release mode</p></li>
 </ul>
 </section>
@@ -16410,9 +16495,11 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#env-releng-host-os-linux"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_LINUX</span></code></span></a>
 <a class="reference internal" href="#env-releng-host-os-macos"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code></span></a>
 <a class="reference internal" href="#env-releng-host-os-windows"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code></span></a>
+<a class="reference internal" href="#env-releng-input-action"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code></span></a>
 <a class="reference internal" href="#env-releng-localsrcs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code></span></a>
 <a class="reference internal" href="#env-releng-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code></span></a>
 <a class="reference internal" href="#env-releng-profiles"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code></span></a>
+<a class="reference internal" href="#env-releng-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></span></a>
 <a class="reference internal" href="#env-releng-rebuild"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code></span></a>
 <a class="reference internal" href="#env-releng-reconfigure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code></span></a>
 <a class="reference internal" href="#env-releng-reinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_REINSTALL</span></code></span></a>

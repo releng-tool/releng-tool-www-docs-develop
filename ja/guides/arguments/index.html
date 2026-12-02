@@ -263,6 +263,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../release-mode/">Release Mode</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../profile/">Profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../network-isolation/">Network isolation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../querying/">Querying</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api-mode/">API Mode</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../quirks/quirks/">Quirks</a><input aria-label="Toggle navigation of Quirks" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-cmake-disable_default_prefix/">releng.cmake.disable_default_prefix</a></li>
@@ -605,6 +606,17 @@ project when multiple packages have been updated.</p>
 </pre></div>
 </div>
 </section>
+<section id="query-query-var">
+<span id="action-query"></span><h3><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code><a class="headerlink" href="#query-query-var" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Invokes a query request for configuration information on the project.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>query
+</pre></div>
+</div>
+<p>See also <a class="reference internal" href="../querying/"><span class="doc std std-doc">Querying</span></a> and the <a class="reference internal" href="#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">libfoo-query</span></code></span></a> action.</p>
+</section>
 <section id="sbom">
 <span id="action-sbom"></span><h3><code class="docutils literal notranslate"><span class="pre">sbom</span></code><a class="headerlink" href="#sbom" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
@@ -823,6 +835,19 @@ If the provided package name does not exist, a notification will be generated.</
 <p>Printed variables will also note whether the variable is known to be set in
 the active configuration/execution context.</p>
 <p>See also the <a class="reference internal" href="#action-printvars"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></span></a> action.</p>
+</section>
+<section id="pkg-var-query-query-var">
+<span id="action-pkg-query"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code><a class="headerlink" href="#pkg-var-query-query-var" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Invokes a query request for configuration information based on a specific
+package.</p>
+<p>For example, to query the output directory for <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>libfoo-query<span class="w"> </span><span class="s2">&quot;{BUILD_OUTPUT_DIR}&quot;</span>
+</pre></div>
+</div>
+<p>See also <a class="reference internal" href="../querying/"><span class="doc std std-doc">Querying</span></a> and the <a class="reference internal" href="#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span></code></span></a> action.</p>
 </section>
 <section id="pkg-var-rebuild">
 <span id="action-pkg-rebuild"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code><a class="headerlink" href="#pkg-var-rebuild" title="Link to this heading">¶</a></h3>
@@ -1309,6 +1334,7 @@ package with a version <code class="docutils literal notranslate"><span class="p
 <li><a class="reference internal" href="#printpkgs"><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code></a></li>
 <li><a class="reference internal" href="#printvars"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></a></li>
 <li><a class="reference internal" href="#punch"><code class="docutils literal notranslate"><span class="pre">punch</span></code></a></li>
+<li><a class="reference internal" href="#query-query-var"><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
 <li><a class="reference internal" href="#sbom"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></a></li>
 <li><a class="reference internal" href="#state"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
 </ul>
@@ -1328,6 +1354,7 @@ package with a version <code class="docutils literal notranslate"><span class="p
 <li><a class="reference internal" href="#pkg-var-lint"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code></a></li>
 <li><a class="reference internal" href="#pkg-var-patch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code></a></li>
 <li><a class="reference internal" href="#pkg-var-printvars"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code></a></li>
+<li><a class="reference internal" href="#pkg-var-query-query-var"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
 <li><a class="reference internal" href="#pkg-var-rebuild"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code></a></li>
 <li><a class="reference internal" href="#pkg-var-rebuild-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code></a></li>
 <li><a class="reference internal" href="#pkg-var-reconfigure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code></a></li>

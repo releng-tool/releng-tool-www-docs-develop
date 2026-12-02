@@ -263,6 +263,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../guides/release-mode/">Release Mode</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../guides/profile/">Profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../guides/network-isolation/">Network isolation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../guides/querying/">Querying</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../guides/api-mode/">API Mode</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../guides/quirks/quirks/">Quirks</a><input aria-label="Toggle navigation of Quirks" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-cmake-disable_default_prefix/">releng.cmake.disable_default_prefix</a></li>
@@ -473,6 +474,9 @@ releng-tool, please see the project’s <a class="reference external" href="http
 <li><p><strong>(note)</strong> Support for Python 3.10 (EOL) has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code> has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code> has been dropped</p></li>
+<li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code> environment/script variable</p></li>
+<li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code> environment/script variable</p></li>
+<li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">query</span></code> and <code class="docutils literal notranslate"><span class="pre">libfoo-query</span></code> actions</p></li>
 <li><p>Prevent warnings with an empty <code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code> when in a release mode</p></li>
 </ul>
 </section>
