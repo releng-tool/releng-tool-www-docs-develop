@@ -9,6 +9,7 @@
         <title>2.9 (2026-03-01) - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -463,7 +465,7 @@ revisioned packages.</p>
 <p>If a developer now wishes to apply patches for a package with a development
 mode revision, the <a class="reference internal" href="../../guides/packages/advanced-pkg-options/#pkg-opt-devmode-patches"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_PATCHES</span></code></span></a> option
 can now be used. For example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_REVISION</span> <span class="o">=</span> <span class="s1">&#39;feature/alpha&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_REVISION</span> <span class="o">=</span> <span class="s1">'feature/alpha'</span>
 <span class="n">LIBFOO_DEVMODE_PATCHES</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
@@ -473,8 +475,8 @@ patches to the cloned sources during the patching stage. The patch
 configuration also supports pattern matching to have only specific or a
 wildcard of patches to apply. For example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_PATCHES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;005-correct-cint-usage.patch&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;007-remove-broken-mode.patch&#39;</span><span class="p">,</span>
+    <span class="s1">'005-correct-cint-usage.patch'</span><span class="p">,</span>
+    <span class="s1">'007-remove-broken-mode.patch'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -484,7 +486,7 @@ apply for a standard build. To support this, the configuration option
 <a class="reference internal" href="../../guides/packages/advanced-pkg-options/#pkg-opt-ignore-patches"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_IGNORE_PATCHES</span></code></span></a> has been introduced.
 If a developer wants to have new patches applied to only in a development mode
 context, the following configuration can be used:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_REVISION</span> <span class="o">=</span> <span class="s1">&#39;feature/bravo&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_REVISION</span> <span class="o">=</span> <span class="s1">'feature/bravo'</span>
 <span class="n">LIBFOO_DEVMODE_PATCHES</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="n">LIBFOO_IGNORE_PATCHES</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
@@ -493,8 +495,8 @@ context, the following configuration can be used:</p>
 apply changes when in a development mode. This option also supports patterns
 to allow ignoring only specific patches for a normal build. For example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_IGNORE_PATCHES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;*-new-feature-*&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;006-support-new-compiler.patch&#39;</span><span class="p">,</span>
+    <span class="s1">'*-new-feature-*'</span><span class="p">,</span>
+    <span class="s1">'006-support-new-compiler.patch'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -601,6 +603,8 @@ Python-based packages are required to configure
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

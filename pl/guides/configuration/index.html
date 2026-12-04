@@ -9,6 +9,7 @@
         <title>Configuration - releng-tool - dokumentacja</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -451,9 +453,9 @@ such as follows:</p>
 <p>Can have a configuration (<code class="docutils literal notranslate"><span class="pre">releng-tool.rt</span></code>) such as:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;package-a&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;package-b&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;package-c&#39;</span><span class="p">,</span>
+        <span class="s1">'package-a'</span><span class="p">,</span>
+        <span class="s1">'package-b'</span><span class="p">,</span>
+        <span class="s1">'package-c'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
@@ -465,13 +467,13 @@ For example, if the above had <code class="docutils literal notranslate"><span c
 configuration file:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;package-b&#39;</span><span class="p">,</span>
+        <span class="s1">'package-b'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<section id="modern-vs-classic">
-<span id="conf-modern-v-classic"></span><h2>Modern vs Classic<a class="headerlink" href="#modern-vs-classic" title="Link to this heading">¶</a></h2>
+<section id="conf-modern-v-classic">
+<span id="modern-vs-classic"></span><h2>Modern vs Classic<a class="headerlink" href="#conf-modern-v-classic" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.0: </span>Modern configuration approach as added.</p>
 </div>
@@ -492,14 +494,14 @@ or classic approach. The modern approach for configurations is to use a
 example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;package-a&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;package-b&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;package-c&#39;</span><span class="p">,</span>
+        <span class="s1">'package-a'</span><span class="p">,</span>
+        <span class="s1">'package-b'</span><span class="p">,</span>
+        <span class="s1">'package-c'</span><span class="p">,</span>
     <span class="p">],</span>
     <span class="n">environment</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;MY_ENV&#39;</span><span class="p">:</span> <span class="s1">&#39;Example value&#39;</span><span class="p">,</span>
+        <span class="s1">'MY_ENV'</span><span class="p">:</span> <span class="s1">'Example value'</span><span class="p">,</span>
     <span class="p">},</span>
-    <span class="n">url_mirror</span><span class="o">=</span><span class="s1">&#39;ftp://mirror.example.org/cache/</span><span class="si">{name}</span><span class="s1">/&#39;</span><span class="p">,</span>
+    <span class="n">url_mirror</span><span class="o">=</span><span class="s1">'ftp://mirror.example.org/cache/</span><span class="si">{name}</span><span class="s1">/'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -507,16 +509,16 @@ example:</p>
 options directly in the project configuration. The equivalent configuration
 based on the above example would be:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">packages</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;package-a&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;package-b&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;package-c&#39;</span><span class="p">,</span>
+    <span class="s1">'package-a'</span><span class="p">,</span>
+    <span class="s1">'package-b'</span><span class="p">,</span>
+    <span class="s1">'package-c'</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">environment</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;MY_ENV&#39;</span><span class="p">:</span> <span class="s1">&#39;Example value&#39;</span><span class="p">,</span>
+    <span class="s1">'MY_ENV'</span><span class="p">:</span> <span class="s1">'Example value'</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="n">url_mirror</span> <span class="o">=</span> <span class="s1">&#39;ftp://mirror.example.org/cache/</span><span class="si">{name}</span><span class="s1">/&#39;</span>
+<span class="n">url_mirror</span> <span class="o">=</span> <span class="s1">'ftp://mirror.example.org/cache/</span><span class="si">{name}</span><span class="s1">/'</span>
 </pre></div>
 </div>
 <p>Either approach can be used. The use of <code class="docutils literal notranslate"><span class="pre">releng_config</span></code> is recommended solely
@@ -530,8 +532,8 @@ additional sanity checks, etc.).</p>
 <p>A series of additional configuration options are available to be defined inside
 the project’s configuration. A list of common configuration options are as
 follows:</p>
-<section id="default-internal">
-<span id="conf-default-internal"></span><h3><code class="docutils literal notranslate"><span class="pre">default_internal</span></code><a class="headerlink" href="#default-internal" title="Link to this heading">¶</a></h3>
+<section id="conf-default-internal">
+<span id="default-internal"></span><h3><code class="docutils literal notranslate"><span class="pre">default_internal</span></code><a class="headerlink" href="#conf-default-internal" title="Link to this heading">¶</a></h3>
 <p>A flag to indicate that projects are implicitly loaded as internal projects.
 By default, packages not explicitly configured as internal or external are
 assumed to be external packages.</p>
@@ -543,8 +545,8 @@ assumed to be external packages.</p>
 </div>
 <p>See also <a class="reference internal" href="../intern-extern-pkgs/"><span class="doc std std-doc">internal and external packages</span></a>.</p>
 </section>
-<section id="environment">
-<span id="conf-environment"></span><h3><code class="docutils literal notranslate"><span class="pre">environment</span></code><a class="headerlink" href="#environment" title="Link to this heading">¶</a></h3>
+<section id="conf-environment">
+<span id="environment"></span><h3><code class="docutils literal notranslate"><span class="pre">environment</span></code><a class="headerlink" href="#conf-environment" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
@@ -553,31 +555,31 @@ releng-tool.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">environment</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;MY_ENV_1&#39;</span><span class="p">:</span> <span class="s1">&#39;First example&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;MY_ENV_2&#39;</span><span class="p">:</span> <span class="s1">&#39;Another example&#39;</span><span class="p">,</span>
+        <span class="s1">'MY_ENV_1'</span><span class="p">:</span> <span class="s1">'First example'</span><span class="p">,</span>
+        <span class="s1">'MY_ENV_2'</span><span class="p">:</span> <span class="s1">'Another example'</span><span class="p">,</span>
     <span class="p">}</span><span class="o">.</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
-<section id="extensions">
-<span id="conf-extensions"></span><h3><code class="docutils literal notranslate"><span class="pre">extensions</span></code><a class="headerlink" href="#extensions" title="Link to this heading">¶</a></h3>
+<section id="conf-extensions">
+<span id="extensions"></span><h3><code class="docutils literal notranslate"><span class="pre">extensions</span></code><a class="headerlink" href="#conf-extensions" title="Link to this heading">¶</a></h3>
 <p>A list of extensions to load before processing a releng-tool project. If an
 extension cannot be loaded, releng-tool will stop with information on why
 an extension could not be loaded.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">extensions</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;ext-a&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;ext-b&#39;</span><span class="p">,</span>
+        <span class="s1">'ext-a'</span><span class="p">,</span>
+        <span class="s1">'ext-b'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../extensions/extensions/"><span class="doc std std-doc">extensions</span></a>.</p>
 </section>
-<section id="external-packages">
-<span id="conf-external-packages"></span><h3><code class="docutils literal notranslate"><span class="pre">external_packages</span></code><a class="headerlink" href="#external-packages" title="Link to this heading">¶</a></h3>
+<section id="conf-external-packages">
+<span id="external-packages"></span><h3><code class="docutils literal notranslate"><span class="pre">external_packages</span></code><a class="headerlink" href="#conf-external-packages" title="Link to this heading">¶</a></h3>
 <p>A list of external package locations. By default, packages for a project
 will be searched for in root directory’s package folder (<code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/package</span></code>).
 In some build environments, some packages may be required or may be preferred
@@ -587,28 +589,28 @@ locations can be provided. For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">external_packages</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">releng_env</span><span class="p">(</span><span class="s1">&#39;MY_EXTERNAL_PKG_DIR&#39;</span><span class="p">),</span>
+        <span class="n">releng_env</span><span class="p">(</span><span class="s1">'MY_EXTERNAL_PKG_DIR'</span><span class="p">),</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
-<section id="license-header">
-<span id="conf-license-header"></span><h3><code class="docutils literal notranslate"><span class="pre">license_header</span></code><a class="headerlink" href="#license-header" title="Link to this heading">¶</a></h3>
+<section id="conf-license-header">
+<span id="license-header"></span><h3><code class="docutils literal notranslate"><span class="pre">license_header</span></code><a class="headerlink" href="#conf-license-header" title="Link to this heading">¶</a></h3>
 <p>As the releng-tool build process is finalized, a license document can be
 generated containing each package’s license information. If a developer
 wishes to add a custom header to the generated document, a header can be
 defined by project’s configuration. For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">license_header</span><span class="o">=</span><span class="s1">&#39;my leading content&#39;</span><span class="p">,</span>
+    <span class="n">license_header</span><span class="o">=</span><span class="s1">'my leading content'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../licenses/"><span class="doc std std-doc">licenses</span></a>.</p>
 </section>
-<section id="network-isolation">
-<span id="conf-network-isolation"></span><h3><code class="docutils literal notranslate"><span class="pre">network_isolation</span></code><a class="headerlink" href="#network-isolation" title="Link to this heading">¶</a></h3>
+<section id="conf-network-isolation">
+<span id="network-isolation"></span><h3><code class="docutils literal notranslate"><span class="pre">network_isolation</span></code><a class="headerlink" href="#conf-network-isolation" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
 </div>
@@ -625,17 +627,17 @@ cases such as <a class="reference internal" href="../tips/offline-builds/"><span
 </div>
 <p>See also <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-network-isolation"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code></span></a>.</p>
 </section>
-<section id="packages">
-<span id="conf-packages"></span><h3><code class="docutils literal notranslate"><span class="pre">packages</span></code><a class="headerlink" href="#packages" title="Link to this heading">¶</a></h3>
+<section id="conf-packages">
+<span id="packages"></span><h3><code class="docutils literal notranslate"><span class="pre">packages</span></code><a class="headerlink" href="#conf-packages" title="Link to this heading">¶</a></h3>
 <p>A list of packages to process. Packages listed will be processed by
 releng-tool till their completion. Package dependencies not explicitly
 listed will be automatically loaded and processed as well.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;package-a&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;package-b&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;package-c&#39;</span><span class="p">,</span>
+        <span class="s1">'package-a'</span><span class="p">,</span>
+        <span class="s1">'package-b'</span><span class="p">,</span>
+        <span class="s1">'package-c'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
@@ -644,8 +646,8 @@ listed will be automatically loaded and processed as well.</p>
 packages (outside of ordered dictated by <a class="reference internal" href="../packages/common-pkg-options/#pkg-opt-needs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></span></a>
 configurations).</p>
 </section>
-<section id="prerequisites">
-<span id="conf-prerequisites"></span><h3><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code><a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h3>
+<section id="conf-prerequisites">
+<span id="prerequisites"></span><h3><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code><a class="headerlink" href="#conf-prerequisites" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.</span></p>
 </div>
@@ -656,16 +658,16 @@ later during a building, packaging, etc. phase.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">prerequisites</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;tool-a&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;tool-b&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;tool-c&#39;</span><span class="p">,</span>
+        <span class="s1">'tool-a'</span><span class="p">,</span>
+        <span class="s1">'tool-b'</span><span class="p">,</span>
+        <span class="s1">'tool-c'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
-<section id="revisions">
-<span id="conf-revisions"></span><h3><code class="docutils literal notranslate"><span class="pre">revisions</span></code><a class="headerlink" href="#revisions" title="Link to this heading">¶</a></h3>
+<section id="conf-revisions">
+<span id="revisions"></span><h3><code class="docutils literal notranslate"><span class="pre">revisions</span></code><a class="headerlink" href="#conf-revisions" title="Link to this heading">¶</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Informacja</p>
 <p>Users are encouraged to use <a class="reference internal" href="../packages/common-pkg-options/#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a> or
@@ -682,8 +684,8 @@ maintained in a single location.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">revisions</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;libfoo&#39;</span><span class="p">:</span> <span class="s1">&#39;libfoo-v2.1&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;myapp&#39;</span><span class="p">:</span> <span class="s1">&#39;1.0.0&#39;</span><span class="p">,</span>
+        <span class="s1">'libfoo'</span><span class="p">:</span> <span class="s1">'libfoo-v2.1'</span><span class="p">,</span>
+        <span class="s1">'myapp'</span><span class="p">:</span> <span class="s1">'1.0.0'</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
@@ -700,8 +702,8 @@ takes precedence over revision values defined by this configuration option.</p><
 will use their standard way to resolving a revision.</p></li>
 </ul>
 </section>
-<section id="sbom-format">
-<span id="conf-sbom-format"></span><h3><code class="docutils literal notranslate"><span class="pre">sbom_format</span></code><a class="headerlink" href="#sbom-format" title="Link to this heading">¶</a></h3>
+<section id="conf-sbom-format">
+<span id="sbom-format"></span><h3><code class="docutils literal notranslate"><span class="pre">sbom_format</span></code><a class="headerlink" href="#conf-sbom-format" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.15.</span></p>
 </div>
@@ -719,7 +721,7 @@ materials (SBOM). By default, <code class="docutils literal notranslate"><span c
 project.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">sbom_format</span><span class="o">=</span><span class="s1">&#39;xml&#39;</span><span class="p">,</span>
+    <span class="n">sbom_format</span><span class="o">=</span><span class="s1">'xml'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -766,8 +768,8 @@ project.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">sbom_format</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;html&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;json&#39;</span><span class="p">,</span>
+        <span class="s1">'html'</span><span class="p">,</span>
+        <span class="s1">'json'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
@@ -776,8 +778,8 @@ project.</p>
 <p>See also <a class="reference internal" href="../arguments/#action-sbom"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></span></a> (action) and
 <a class="reference internal" href="../arguments/#arg-sbom-format"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--sbom-format</span> <span class="pre">&lt;fmt&gt;</span></code></span></a> (argument).</p>
 </section>
-<section id="sysroot-prefix">
-<span id="conf-sysroot-prefix"></span><h3><code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code><a class="headerlink" href="#sysroot-prefix" title="Link to this heading">¶</a></h3>
+<section id="conf-sysroot-prefix">
+<span id="sysroot-prefix"></span><h3><code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code><a class="headerlink" href="#conf-sysroot-prefix" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Zmienione w wersji 2.8: </span>Support added for path-like values.</p>
 </div>
@@ -786,21 +788,21 @@ configuration, build and installation stages. By default, the sysroot
 prefix is typically set to <code class="docutils literal notranslate"><span class="pre">/usr</span></code>; for Windows, the value is empty.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">sysroot_prefix</span><span class="o">=</span><span class="s1">&#39;/usr&#39;</span><span class="p">,</span>
+    <span class="n">sysroot_prefix</span><span class="o">=</span><span class="s1">'/usr'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-prefix"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREFIX</span></code></span></a> and <a class="reference internal" href="../environment/#env-prefix"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PREFIX</span></code></span></a>.</p>
 </section>
-<section id="url-mirror">
-<span id="conf-url-mirror"></span><h3><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code><a class="headerlink" href="#url-mirror" title="Link to this heading">¶</a></h3>
+<section id="conf-url-mirror">
+<span id="url-mirror"></span><h3><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code><a class="headerlink" href="#conf-url-mirror" title="Link to this heading">¶</a></h3>
 <p>Specifies a mirror base site to be used for URL fetch requests. If this
 option is set, any URL fetch requests will first be tried on the configured
 mirror before attempting to acquired from the defined site in a package
 definition.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">url_mirror</span><span class="o">=</span><span class="s1">&#39;ftp://mirror.example.org/data/&#39;</span><span class="p">,</span>
+    <span class="n">url_mirror</span><span class="o">=</span><span class="s1">'ftp://mirror.example.org/data/'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -812,7 +814,7 @@ definition.</p>
 <p>For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">url_mirror</span><span class="o">=</span><span class="s1">&#39;ftp://mirror.example.org/cache/</span><span class="si">{name}</span><span class="s1">/&#39;</span><span class="p">,</span>
+    <span class="n">url_mirror</span><span class="o">=</span><span class="s1">'ftp://mirror.example.org/cache/</span><span class="si">{name}</span><span class="s1">/'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -822,8 +824,8 @@ definition.</p>
 <section id="advanced-options">
 <h2>Advanced options<a class="headerlink" href="#advanced-options" title="Link to this heading">¶</a></h2>
 <p>A list of more advanced configuration options are as follows:</p>
-<section id="cache-ext">
-<span id="conf-cache-ext"></span><h3><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code><a class="headerlink" href="#cache-ext" title="Link to this heading">¶</a></h3>
+<section id="conf-cache-ext">
+<span id="cache-ext"></span><h3><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code><a class="headerlink" href="#conf-cache-ext" title="Link to this heading">¶</a></h3>
 <p>A transform for cache extension interpreting. This is an advanced
 configuration and is not recommended for use except for special use cases
 outlined below.</p>
@@ -843,8 +845,8 @@ find the extension for the fetched asset, but if a developer knows the
 expected archive types for these calls, a custom transform can be defined.
 For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_translator</span><span class="p">(</span><span class="n">site</span><span class="p">):</span>
-    <span class="k">if</span> <span class="s1">&#39;static.example.org&#39;</span> <span class="ow">in</span> <span class="n">site</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s1">&#39;tgz&#39;</span>
+    <span class="k">if</span> <span class="s1">'static.example.org'</span> <span class="ow">in</span> <span class="n">site</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">'tgz'</span>
     <span class="k">return</span> <span class="kc">None</span>
 
 <span class="n">releng_config</span><span class="p">(</span>
@@ -856,8 +858,8 @@ For example:</p>
 <p>The above transform indicates that all packages using the
 <code class="docutils literal notranslate"><span class="pre">static.example.org</span></code> site will be <code class="docutils literal notranslate"><span class="pre">tgz</span></code> archives.</p>
 </section>
-<section id="default-cmake-build-type">
-<span id="conf-default-cmake-build-type"></span><h3><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code><a class="headerlink" href="#default-cmake-build-type" title="Link to this heading">¶</a></h3>
+<section id="conf-default-cmake-build-type">
+<span id="default-cmake-build-type"></span><h3><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code><a class="headerlink" href="#conf-default-cmake-build-type" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -869,14 +871,14 @@ option may be used. For example, to default to using the <code class="docutils l
 the following may be used:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">default_cmake_build_type</span><span class="o">=</span><span class="s1">&#39;Release&#39;</span><span class="p">,</span>
+    <span class="n">default_cmake_build_type</span><span class="o">=</span><span class="s1">'Release'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../packages/pkg-type-cmake/#pkg-opt-cmake-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CMAKE_BUILD_TYPE</span></code></span></a>.</p>
 </section>
-<section id="default-devmode-ignore-cache">
-<span id="conf-default-devmode-ignore-cache"></span><h3><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code><a class="headerlink" href="#default-devmode-ignore-cache" title="Link to this heading">¶</a></h3>
+<section id="conf-default-devmode-ignore-cache">
+<span id="default-devmode-ignore-cache"></span><h3><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code><a class="headerlink" href="#conf-default-devmode-ignore-cache" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.1.</span></p>
 </div>
@@ -897,8 +899,8 @@ manner as if <code class="docutils literal notranslate"><span class="pre">LIBFOO
 opt-out in this scenario by configuring <code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_IGNORE_CACHE</span> <span class="pre">=</span> <span class="pre">False</span></code>.</p>
 <p>See also <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-devmode-ignore-cache"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_IGNORE_CACHE</span></code></span></a>.</p>
 </section>
-<section id="default-meson-build-type">
-<span id="conf-default-meson-build-type"></span><h3><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code><a class="headerlink" href="#default-meson-build-type" title="Link to this heading">¶</a></h3>
+<section id="conf-default-meson-build-type">
+<span id="default-meson-build-type"></span><h3><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code><a class="headerlink" href="#conf-default-meson-build-type" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -910,14 +912,14 @@ option may be used. For example, to default to using the <code class="docutils l
 the following may be used:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">default_meson_build_type</span><span class="o">=</span><span class="s1">&#39;release&#39;</span><span class="p">,</span>
+    <span class="n">default_meson_build_type</span><span class="o">=</span><span class="s1">'release'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../packages/pkg-type-meson/#pkg-opt-meson-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MESON_BUILD_TYPE</span></code></span></a>.</p>
 </section>
-<section id="default-xmake-build-type">
-<span id="conf-default-xmake-build-type"></span><h3><code class="docutils literal notranslate"><span class="pre">default_xmake_build_type</span></code><a class="headerlink" href="#default-xmake-build-type" title="Link to this heading">¶</a></h3>
+<section id="conf-default-xmake-build-type">
+<span id="default-xmake-build-type"></span><h3><code class="docutils literal notranslate"><span class="pre">default_xmake_build_type</span></code><a class="headerlink" href="#conf-default-xmake-build-type" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
 </div>
@@ -929,14 +931,14 @@ option may be used. For example, to default to using the <code class="docutils l
 the following may be used:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">default_xmake_build_type</span><span class="o">=</span><span class="s1">&#39;debug&#39;</span><span class="p">,</span>
+    <span class="n">default_xmake_build_type</span><span class="o">=</span><span class="s1">'debug'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../packages/pkg-type-xmake/#pkg-opt-xmake-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_XMAKE_BUILD_TYPE</span></code></span></a>.</p>
 </section>
-<section id="extra-license-exceptions">
-<span id="conf-extra-license-exceptions"></span><h3><code class="docutils literal notranslate"><span class="pre">extra_license_exceptions</span></code><a class="headerlink" href="#extra-license-exceptions" title="Link to this heading">¶</a></h3>
+<section id="conf-extra-license-exceptions">
+<span id="extra-license-exceptions"></span><h3><code class="docutils literal notranslate"><span class="pre">extra_license_exceptions</span></code><a class="headerlink" href="#conf-extra-license-exceptions" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
@@ -949,15 +951,15 @@ into a project’s <code class="docutils literal notranslate"><span class="pre">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">extra_license_exceptions</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;My-Exception-ID&#39;</span><span class="p">:</span> <span class="s1">&#39;Exception Name&#39;</span><span class="p">,</span>
+        <span class="s1">'My-Exception-ID'</span><span class="p">:</span> <span class="s1">'Exception Name'</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../licenses/"><span class="doc std std-doc">licenses</span></a>.</p>
 </section>
-<section id="extra-licenses">
-<span id="conf-extra-licenses"></span><h3><code class="docutils literal notranslate"><span class="pre">extra_licenses</span></code><a class="headerlink" href="#extra-licenses" title="Link to this heading">¶</a></h3>
+<section id="conf-extra-licenses">
+<span id="extra-licenses"></span><h3><code class="docutils literal notranslate"><span class="pre">extra_licenses</span></code><a class="headerlink" href="#conf-extra-licenses" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
@@ -970,15 +972,15 @@ adding them into a project’s <code class="docutils literal notranslate"><span 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">extra_licenses</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;My-License-ID&#39;</span><span class="p">:</span> <span class="s1">&#39;License Name&#39;</span><span class="p">,</span>
+        <span class="s1">'My-License-ID'</span><span class="p">:</span> <span class="s1">'License Name'</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../licenses/"><span class="doc std std-doc">licenses</span></a>.</p>
 </section>
-<section id="lint-max-version">
-<span id="conf-lint-max-version"></span><h3><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code><a class="headerlink" href="#lint-max-version" title="Link to this heading">¶</a></h3>
+<section id="conf-lint-max-version">
+<span id="lint-max-version"></span><h3><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code><a class="headerlink" href="#conf-lint-max-version" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.0.</span></p>
 </div>
@@ -986,7 +988,7 @@ adding them into a project’s <code class="docutils literal notranslate"><span 
 action.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">lint_max_version</span><span class="o">=</span><span class="s1">&#39;3.0&#39;</span><span class="p">,</span>
+    <span class="n">lint_max_version</span><span class="o">=</span><span class="s1">'3.0'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -994,8 +996,8 @@ action.</p>
 <p>See also <a class="reference internal" href="../linting/"><span class="doc std std-doc">Linting</span></a> and
 <a class="reference internal" href="../environment/#env-releng-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION</span></code></span></a>.</p>
 </section>
-<section id="override-extract-tools">
-<span id="conf-override-extract-tools"></span><h3><code class="docutils literal notranslate"><span class="pre">override_extract_tools</span></code><a class="headerlink" href="#override-extract-tools" title="Link to this heading">¶</a></h3>
+<section id="conf-override-extract-tools">
+<span id="override-extract-tools"></span><h3><code class="docutils literal notranslate"><span class="pre">override_extract_tools</span></code><a class="headerlink" href="#conf-override-extract-tools" title="Link to this heading">¶</a></h3>
 <p>A dictionary to be provided to map an extension type to an external tool
 to indicate which tool should be used for extraction. For example, when a
 <code class="docutils literal notranslate"><span class="pre">.zip</span></code> archive is being processed for extraction, releng-tool will
@@ -1004,7 +1006,7 @@ tool with their own extraction utility. Consider the following example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">override_extract_tools</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;zip&#39;</span><span class="p">:</span> <span class="s1">&#39;/opt/my-custom-unzip </span><span class="si">{file}</span><span class="s1"> </span><span class="si">{dir}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="s1">'zip'</span><span class="p">:</span> <span class="s1">'/opt/my-custom-unzip </span><span class="si">{file}</span><span class="s1"> </span><span class="si">{dir}</span><span class="s1">'</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
@@ -1012,22 +1014,22 @@ tool with their own extraction utility. Consider the following example:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">{file}</span></code> key will be replaced with the file to be extracted, and the
 <code class="docutils literal notranslate"><span class="pre">{dir}</span></code> key will be replaced where the contents should extract to.</p>
 </section>
-<section id="quirks">
-<span id="conf-quirks"></span><h3><code class="docutils literal notranslate"><span class="pre">quirks</span></code><a class="headerlink" href="#quirks" title="Link to this heading">¶</a></h3>
+<section id="conf-quirks">
+<span id="quirks"></span><h3><code class="docutils literal notranslate"><span class="pre">quirks</span></code><a class="headerlink" href="#conf-quirks" title="Link to this heading">¶</a></h3>
 <p>A list of configuration quirks to apply to deal with corner cases which
 can prevent releng-tool operating on a host system.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">quirks</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;releng.&lt;special-quirk-id&gt;&#39;</span><span class="p">,</span>
+        <span class="s1">'releng.&lt;special-quirk-id&gt;'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>For a list of available quirks, see <a class="reference internal" href="../quirks/quirks/"><span class="doc std std-doc">quirks</span></a>.</p>
 </section>
-<section id="urlopen-context">
-<span id="conf-urlopen-context"></span><h3><code class="docutils literal notranslate"><span class="pre">urlopen_context</span></code><a class="headerlink" href="#urlopen-context" title="Link to this heading">¶</a></h3>
+<section id="conf-urlopen-context">
+<span id="urlopen-context"></span><h3><code class="docutils literal notranslate"><span class="pre">urlopen_context</span></code><a class="headerlink" href="#conf-urlopen-context" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
 </div>
@@ -1046,8 +1048,8 @@ environment. For example:</p>
 </pre></div>
 </div>
 </section>
-<section id="vsdevcmd">
-<span id="conf-vsdevcmd"></span><h3><code class="docutils literal notranslate"><span class="pre">vsdevcmd</span></code><a class="headerlink" href="#vsdevcmd" title="Link to this heading">¶</a></h3>
+<section id="conf-vsdevcmd">
+<span id="vsdevcmd"></span><h3><code class="docutils literal notranslate"><span class="pre">vsdevcmd</span></code><a class="headerlink" href="#conf-vsdevcmd" title="Link to this heading">¶</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Informacja</p>
 <p>The option is ignored in non-Windows environments.</p>
@@ -1078,15 +1080,15 @@ version string that is compatible with Visual Studio Locator’s <code class="do
 argument.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">vsdevcmd</span><span class="o">=</span><span class="s1">&#39;[17.0,18.0)&#39;</span><span class="p">,</span>
+    <span class="n">vsdevcmd</span><span class="o">=</span><span class="s1">'[17.0,18.0)'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#conf-vsdevcmd-products"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">vsdevcmd_products</span></code></span></a> and
 <a class="reference internal" href="../packages/system-pkg-options/#pkg-opt-vsdevcmd"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VSDEVCMD</span></code></span></a>.</p>
 </section>
-<section id="vsdevcmd-products">
-<span id="conf-vsdevcmd-products"></span><h3><code class="docutils literal notranslate"><span class="pre">vsdevcmd_products</span></code><a class="headerlink" href="#vsdevcmd-products" title="Link to this heading">¶</a></h3>
+<section id="conf-vsdevcmd-products">
+<span id="vsdevcmd-products"></span><h3><code class="docutils literal notranslate"><span class="pre">vsdevcmd_products</span></code><a class="headerlink" href="#conf-vsdevcmd-products" title="Link to this heading">¶</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Informacja</p>
 <p>The option is ignored in non-Windows environments.</p>
@@ -1101,7 +1103,7 @@ to use. By default, releng-tool operates as if <code class="docutils literal not
 asterisk value with the configured value.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">vsdevcmd_products</span><span class="o">=</span><span class="s1">&#39;Microsoft.VisualStudio.Product.BuildTools&#39;</span><span class="p">,</span>
+    <span class="n">vsdevcmd_products</span><span class="o">=</span><span class="s1">'Microsoft.VisualStudio.Product.BuildTools'</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -1178,36 +1180,36 @@ asterisk value with the configured value.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Configuration</a><ul>
-<li><a class="reference internal" href="#modern-vs-classic">Modern vs Classic</a></li>
+<li><a class="reference internal" href="#conf-modern-v-classic">Modern vs Classic</a></li>
 <li><a class="reference internal" href="#common-options">Common options</a><ul>
-<li><a class="reference internal" href="#default-internal"><code class="docutils literal notranslate"><span class="pre">default_internal</span></code></a></li>
-<li><a class="reference internal" href="#environment"><code class="docutils literal notranslate"><span class="pre">environment</span></code></a></li>
-<li><a class="reference internal" href="#extensions"><code class="docutils literal notranslate"><span class="pre">extensions</span></code></a></li>
-<li><a class="reference internal" href="#external-packages"><code class="docutils literal notranslate"><span class="pre">external_packages</span></code></a></li>
-<li><a class="reference internal" href="#license-header"><code class="docutils literal notranslate"><span class="pre">license_header</span></code></a></li>
-<li><a class="reference internal" href="#network-isolation"><code class="docutils literal notranslate"><span class="pre">network_isolation</span></code></a></li>
-<li><a class="reference internal" href="#packages"><code class="docutils literal notranslate"><span class="pre">packages</span></code></a></li>
-<li><a class="reference internal" href="#prerequisites"><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code></a></li>
-<li><a class="reference internal" href="#revisions"><code class="docutils literal notranslate"><span class="pre">revisions</span></code></a></li>
-<li><a class="reference internal" href="#sbom-format"><code class="docutils literal notranslate"><span class="pre">sbom_format</span></code></a></li>
-<li><a class="reference internal" href="#sysroot-prefix"><code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code></a></li>
-<li><a class="reference internal" href="#url-mirror"><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code></a></li>
+<li><a class="reference internal" href="#conf-default-internal"><code class="docutils literal notranslate"><span class="pre">default_internal</span></code></a></li>
+<li><a class="reference internal" href="#conf-environment"><code class="docutils literal notranslate"><span class="pre">environment</span></code></a></li>
+<li><a class="reference internal" href="#conf-extensions"><code class="docutils literal notranslate"><span class="pre">extensions</span></code></a></li>
+<li><a class="reference internal" href="#conf-external-packages"><code class="docutils literal notranslate"><span class="pre">external_packages</span></code></a></li>
+<li><a class="reference internal" href="#conf-license-header"><code class="docutils literal notranslate"><span class="pre">license_header</span></code></a></li>
+<li><a class="reference internal" href="#conf-network-isolation"><code class="docutils literal notranslate"><span class="pre">network_isolation</span></code></a></li>
+<li><a class="reference internal" href="#conf-packages"><code class="docutils literal notranslate"><span class="pre">packages</span></code></a></li>
+<li><a class="reference internal" href="#conf-prerequisites"><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code></a></li>
+<li><a class="reference internal" href="#conf-revisions"><code class="docutils literal notranslate"><span class="pre">revisions</span></code></a></li>
+<li><a class="reference internal" href="#conf-sbom-format"><code class="docutils literal notranslate"><span class="pre">sbom_format</span></code></a></li>
+<li><a class="reference internal" href="#conf-sysroot-prefix"><code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code></a></li>
+<li><a class="reference internal" href="#conf-url-mirror"><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#advanced-options">Advanced options</a><ul>
-<li><a class="reference internal" href="#cache-ext"><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code></a></li>
-<li><a class="reference internal" href="#default-cmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code></a></li>
-<li><a class="reference internal" href="#default-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></a></li>
-<li><a class="reference internal" href="#default-meson-build-type"><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code></a></li>
-<li><a class="reference internal" href="#default-xmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_xmake_build_type</span></code></a></li>
-<li><a class="reference internal" href="#extra-license-exceptions"><code class="docutils literal notranslate"><span class="pre">extra_license_exceptions</span></code></a></li>
-<li><a class="reference internal" href="#extra-licenses"><code class="docutils literal notranslate"><span class="pre">extra_licenses</span></code></a></li>
-<li><a class="reference internal" href="#lint-max-version"><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code></a></li>
-<li><a class="reference internal" href="#override-extract-tools"><code class="docutils literal notranslate"><span class="pre">override_extract_tools</span></code></a></li>
-<li><a class="reference internal" href="#quirks"><code class="docutils literal notranslate"><span class="pre">quirks</span></code></a></li>
-<li><a class="reference internal" href="#urlopen-context"><code class="docutils literal notranslate"><span class="pre">urlopen_context</span></code></a></li>
-<li><a class="reference internal" href="#vsdevcmd"><code class="docutils literal notranslate"><span class="pre">vsdevcmd</span></code></a></li>
-<li><a class="reference internal" href="#vsdevcmd-products"><code class="docutils literal notranslate"><span class="pre">vsdevcmd_products</span></code></a></li>
+<li><a class="reference internal" href="#conf-cache-ext"><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code></a></li>
+<li><a class="reference internal" href="#conf-default-cmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code></a></li>
+<li><a class="reference internal" href="#conf-default-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></a></li>
+<li><a class="reference internal" href="#conf-default-meson-build-type"><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code></a></li>
+<li><a class="reference internal" href="#conf-default-xmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_xmake_build_type</span></code></a></li>
+<li><a class="reference internal" href="#conf-extra-license-exceptions"><code class="docutils literal notranslate"><span class="pre">extra_license_exceptions</span></code></a></li>
+<li><a class="reference internal" href="#conf-extra-licenses"><code class="docutils literal notranslate"><span class="pre">extra_licenses</span></code></a></li>
+<li><a class="reference internal" href="#conf-lint-max-version"><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code></a></li>
+<li><a class="reference internal" href="#conf-override-extract-tools"><code class="docutils literal notranslate"><span class="pre">override_extract_tools</span></code></a></li>
+<li><a class="reference internal" href="#conf-quirks"><code class="docutils literal notranslate"><span class="pre">quirks</span></code></a></li>
+<li><a class="reference internal" href="#conf-urlopen-context"><code class="docutils literal notranslate"><span class="pre">urlopen_context</span></code></a></li>
+<li><a class="reference internal" href="#conf-vsdevcmd"><code class="docutils literal notranslate"><span class="pre">vsdevcmd</span></code></a></li>
+<li><a class="reference internal" href="#conf-vsdevcmd-products"><code class="docutils literal notranslate"><span class="pre">vsdevcmd_products</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1225,6 +1227,8 @@ asterisk value with the configured value.</p>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../_static/translations.js?v=4c397337"></script>
     </body>

@@ -9,6 +9,7 @@
         <title>Common package options - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -428,8 +430,8 @@
           <section id="common-package-options">
 <h1>Common package options<a class="headerlink" href="#common-package-options" title="Link to this heading">¶</a></h1>
 <p>The following outlines common configuration options available for packages.</p>
-<section id="libfoo-install-type">
-<span id="pkg-opt-install-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_TYPE</span></code><a class="headerlink" href="#libfoo-install-type" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-install-type">
+<span id="libfoo-install-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_TYPE</span></code><a class="headerlink" href="#pkg-opt-install-type" title="Link to this heading">¶</a></h2>
 <p>Defines the installation type of this package. A package may be designed to be
 built and installed for just the target area, the stage area, both or maybe in
 the host directory. The following options are available for the installation
@@ -461,7 +463,7 @@ type:</p>
 </table>
 </div>
 <p>The default installation type is <code class="docutils literal notranslate"><span class="pre">target</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">&#39;target&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'target'</span>
 </pre></div>
 </div>
 <p>For example, a package configured for <code class="docutils literal notranslate"><span class="pre">target</span></code> may install a library under:</p>
@@ -476,48 +478,48 @@ paths:</p>
 </div>
 <p>See also <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-host-provides"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_HOST_PROVIDES</span></code></span></a>.</p>
 </section>
-<section id="libfoo-license">
-<span id="pkg-opt-license"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code><a class="headerlink" href="#libfoo-license" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-license">
+<span id="libfoo-license"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code><a class="headerlink" href="#pkg-opt-license" title="Link to this heading">¶</a></h2>
 <p>A string or list of strings outlining the license information for a package.
 Outlining the license of a package is suggested for users who wish to build a
 software build of materials (SBOM) document or provide a helpful hint to other
 developers applicable licenses for a given package.
 It is recommended to use <a class="reference external" href="https://spdx.org/licenses/">SPDX registered licenses</a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;GPL-2.0-only&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;MIT&#39;</span><span class="p">,</span>
+    <span class="s1">'GPL-2.0-only'</span><span class="p">,</span>
+    <span class="s1">'MIT'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
-<p>or</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="s1">&#39;GPL-2.0-or-later WITH Bison-exception-2.2&#39;</span>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="s1">'GPL-2.0-or-later WITH Bison-exception-2.2'</span>
 </pre></div>
 </div>
-<p>or</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="s1">&#39;LicenseRef-MyCompanyLicense&#39;</span>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="s1">'LicenseRef-MyCompanyLicense'</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a>.</p>
 </section>
-<section id="libfoo-license-files">
-<span id="pkg-opt-license-files"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code><a class="headerlink" href="#libfoo-license-files" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-license-files">
+<span id="libfoo-license-files"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code><a class="headerlink" href="#pkg-opt-license-files" title="Link to this heading">¶</a></h2>
 <p>A string or list of strings identifying the license files found inside the
 package sources which typically would match up to the defined <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code>
 entries (respectively).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;LICENSE.GPLv2&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;LICENSE.MIT&#39;</span><span class="p">,</span>
+    <span class="s1">'LICENSE.GPLv2'</span><span class="p">,</span>
+    <span class="s1">'LICENSE.MIT'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
-<p>or</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">&#39;LICENSE&#39;</span>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'LICENSE'</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#pkg-opt-license"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></span></a>.</p>
 </section>
-<section id="libfoo-needs">
-<span id="pkg-opt-needs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code><a class="headerlink" href="#libfoo-needs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-needs">
+<span id="libfoo-needs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code><a class="headerlink" href="#pkg-opt-needs" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The option replaces the legacy
@@ -532,15 +534,15 @@ releng-tool will process packages in the proper order. The following shows an
 example package <code class="docutils literal notranslate"><span class="pre">libfoo</span></code> being dependent on <code class="docutils literal notranslate"><span class="pre">liba</span></code> and <code class="docutils literal notranslate"><span class="pre">libb</span></code> being
 processed first:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_NEEDS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;liba&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;libb&#39;</span><span class="p">,</span>
+    <span class="s1">'liba'</span><span class="p">,</span>
+    <span class="s1">'libb'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-preextract"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code></span></a>.</p>
 </section>
-<section id="libfoo-site">
-<span id="pkg-opt-site"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code><a class="headerlink" href="#libfoo-site" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-site">
+<span id="libfoo-site"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code><a class="headerlink" href="#pkg-opt-site" title="Link to this heading">¶</a></h2>
 <p>The site where package sources/assets can be found. The site can be a URL
 of an archive, or describe a source control URL such as Git or SVN. The
 following outline a series of supported site definitions:</p>
@@ -610,13 +612,13 @@ following outline a series of supported site definitions:</p>
 </table>
 </div>
 <p>Examples include:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://example.com/libfoo.git&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;cvs+:pserver:anonymous@cvs.example.com:/var/lib/cvsroot mymodule&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;svn+https://svn.example.com/repos/libfoo/c/branches/libfoo-1.2&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://www.example.com/files/libfoo.tar.gz&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'https://example.com/libfoo.git'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'cvs+:pserver:anonymous@cvs.example.com:/var/lib/cvsroot mymodule'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'svn+https://svn.example.com/repos/libfoo/c/branches/libfoo-1.2'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'https://www.example.com/files/libfoo.tar.gz'</span>
 <span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">DEFAULT_SITE</span><span class="p">:</span> <span class="s1">&#39;https://pkgs.example.com/releases/libfoo-$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">.tar.gz&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;&lt;mode&gt;&#39;</span><span class="p">:</span> <span class="s1">&#39;https://git.example.com/libfoo.git&#39;</span><span class="p">,</span>
+    <span class="n">DEFAULT_SITE</span><span class="p">:</span> <span class="s1">'https://pkgs.example.com/releases/libfoo-$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">.tar.gz'</span><span class="p">,</span>
+    <span class="s1">'&lt;mode&gt;'</span><span class="p">:</span> <span class="s1">'https://git.example.com/libfoo.git'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -636,8 +638,8 @@ configure a VCS-type of <code class="docutils literal notranslate"><span class="
 <p>See also <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-vcs-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></span></a> and
 <a class="reference internal" href="../site-definitions/"><span class="doc std std-doc">site definitions</span></a>.</p>
 </section>
-<section id="libfoo-type">
-<span id="pkg-opt-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_TYPE</span></code><a class="headerlink" href="#libfoo-type" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-type">
+<span id="libfoo-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_TYPE</span></code><a class="headerlink" href="#pkg-opt-type" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.13: </span>Support added for <code class="docutils literal notranslate"><span class="pre">make</span></code>.</p>
 </div>
@@ -698,7 +700,7 @@ frameworks. The following outline a series of supported type definitions:</p>
 </table>
 </div>
 <p>For example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">&#39;script&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'script'</span>
 </pre></div>
 </div>
 <p>If no type is defined for a package, it will be considered a script-based
@@ -709,14 +711,14 @@ respective host tool is installed on the host system. For example, if a
 CMake type is set, the host system will need to have <code class="docutils literal notranslate"><span class="pre">cmake</span></code> installed on
 the system.</p>
 </section>
-<section id="libfoo-version">
-<span id="pkg-opt-version"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code><a class="headerlink" href="#libfoo-version" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-version">
+<span id="libfoo-version"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code><a class="headerlink" href="#pkg-opt-version" title="Link to this heading">¶</a></h2>
 <p>The version of the package. Typically the version value should be formatted
 in a semantic versioning style, but it is up to the developer to decide
 the best version value to use for a package. It is important to note that
 the version value is used to determine build output folder names, cache
 files and more.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.0.0&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.0.0'</span>
 </pre></div>
 </div>
 <p>For some VCS types, the version value will be used to acquire a specific
@@ -789,13 +791,13 @@ directories such as <code class="docutils literal notranslate"><span class="pre"
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Common package options</a><ul>
-<li><a class="reference internal" href="#libfoo-install-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_TYPE</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-license"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-license-files"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-needs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-site"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_TYPE</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-version"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-install-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-license"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-license-files"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-needs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-site"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-version"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -811,6 +813,8 @@ directories such as <code class="docutils literal notranslate"><span class="pre"
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

@@ -9,6 +9,7 @@
         <title>Environment variables - releng-tool Dokumentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -436,12 +438,12 @@ programs such as a Makefile definition:</p>
 </pre></div>
 </div>
 <p>Or an invoked shell script:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Using version </span><span class="nv">$RELENG_VERSION</span><span class="s2">&quot;</span>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Using version </span><span class="nv">$RELENG_VERSION</span><span class="s2">"</span>
 </pre></div>
 </div>
 <p>For package definitions and releng-tool scripts, these variables can be
 directly used:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Using version </span><span class="si">{</span><span class="n">RELENG_VERSION</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Using version </span><span class="si">{</span><span class="n">RELENG_VERSION</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition tip">
@@ -455,8 +457,8 @@ definitions can improve configuration management.</p>
 <h2>Common<a class="headerlink" href="#common" title="Link to this heading">¶</a></h2>
 <p>When configuration, package definitions or various scripts are invoked by
 releng-tool, the following environment variables are available:</p>
-<section id="build-dir">
-<span id="env-build-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">BUILD_DIR</span></code><a class="headerlink" href="#build-dir" title="Link to this heading">¶</a></h3>
+<section id="env-build-dir">
+<span id="build-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">BUILD_DIR</span></code><a class="headerlink" href="#env-build-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -468,8 +470,8 @@ found inside the configured output directory. For example:</p>
 <p>For package-specific build directories, see
 <a class="reference internal" href="#env-pkg-build-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></span></a>.</p>
 </section>
-<section id="cache-dir">
-<span id="env-cache-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">CACHE_DIR</span></code><a class="headerlink" href="#cache-dir" title="Link to this heading">¶</a></h3>
+<section id="env-cache-dir">
+<span id="cache-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">CACHE_DIR</span></code><a class="headerlink" href="#env-cache-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -482,8 +484,8 @@ configured root directory. For example:</p>
 <p>See also <a class="reference internal" href="#env-releng-cache-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR</span></code></span></a> and the
 <a class="reference internal" href="../arguments/#arg-cache-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--cache-dir</span></code> argument</span></a>.</p>
 </section>
-<section id="dl-dir">
-<span id="env-dl-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code><a class="headerlink" href="#dl-dir" title="Link to this heading">¶</a></h3>
+<section id="env-dl-dir">
+<span id="dl-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code><a class="headerlink" href="#env-dl-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -496,8 +498,8 @@ directory. For example:</p>
 <p>See also <a class="reference internal" href="#env-releng-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR</span></code></span></a> and the
 <a class="reference internal" href="../arguments/#arg-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--dl-dir</span></code> argument</span></a>.</p>
 </section>
-<section id="host-bin-dir">
-<span id="env-host-bin-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_BIN_DIR</span></code><a class="headerlink" href="#host-bin-dir" title="Link to this heading">¶</a></h3>
+<section id="env-host-bin-dir">
+<span id="host-bin-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_BIN_DIR</span></code><a class="headerlink" href="#env-host-bin-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
@@ -509,8 +511,8 @@ directory. For example:</p>
 </pre></div>
 </div>
 </section>
-<section id="host-dir">
-<span id="env-host-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_DIR</span></code><a class="headerlink" href="#host-dir" title="Link to this heading">¶</a></h3>
+<section id="env-host-dir">
+<span id="host-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_DIR</span></code><a class="headerlink" href="#env-host-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -520,8 +522,8 @@ the configured output directory. For example:</p>
 </pre></div>
 </div>
 </section>
-<section id="host-include-dir">
-<span id="env-host-include-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_INCLUDE_DIR</span></code><a class="headerlink" href="#host-include-dir" title="Link to this heading">¶</a></h3>
+<section id="env-host-include-dir">
+<span id="host-include-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_INCLUDE_DIR</span></code><a class="headerlink" href="#env-host-include-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -534,8 +536,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="host-lib-dir">
-<span id="env-host-lib-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_LIB_DIR</span></code><a class="headerlink" href="#host-lib-dir" title="Link to this heading">¶</a></h3>
+<section id="env-host-lib-dir">
+<span id="host-lib-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_LIB_DIR</span></code><a class="headerlink" href="#env-host-lib-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -548,8 +550,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="host-share-dir">
-<span id="env-host-share-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_SHARE_DIR</span></code><a class="headerlink" href="#host-share-dir" title="Link to this heading">¶</a></h3>
+<section id="env-host-share-dir">
+<span id="host-share-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">HOST_SHARE_DIR</span></code><a class="headerlink" href="#env-host-share-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.1.</span></p>
 </div>
@@ -562,8 +564,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="images-dir">
-<span id="env-images-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code><a class="headerlink" href="#images-dir" title="Link to this heading">¶</a></h3>
+<section id="env-images-dir">
+<span id="images-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code><a class="headerlink" href="#env-images-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -576,8 +578,8 @@ For example:</p>
 <p>See also <a class="reference internal" href="#env-releng-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code></span></a> and the
 <a class="reference internal" href="../arguments/#arg-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--images-dir</span></code> argument</span></a>.</p>
 </section>
-<section id="license-dir">
-<span id="env-license-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">LICENSE_DIR</span></code><a class="headerlink" href="#license-dir" title="Link to this heading">¶</a></h3>
+<section id="env-license-dir">
+<span id="license-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">LICENSE_DIR</span></code><a class="headerlink" href="#env-license-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -589,8 +591,8 @@ directory. For example:</p>
 </div>
 <p>See also <a class="reference internal" href="../licenses/"><span class="doc std std-doc">licenses</span></a>.</p>
 </section>
-<section id="njobs">
-<span id="env-njobs"></span><h3><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code><a class="headerlink" href="#njobs" title="Link to this heading">¶</a></h3>
+<section id="env-njobs">
+<span id="njobs"></span><h3><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code><a class="headerlink" href="#env-njobs" title="Link to this heading">¶</a></h3>
 <p>Number of calculated jobs to allow at a given time. Unless explicitly set
 by a system builder on the command line, the calculated number of jobs
 should be equal to the number of physical cores on the host. When building
@@ -598,8 +600,8 @@ a specific package and the package overrides the number of jobs to use,
 the <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-fixed-jobs"><span class="std std-ref">package-defined count</span></a> will be used instead. This
 configuration will always be a value of at least one (<code class="docutils literal notranslate"><span class="pre">1</span></code>).</p>
 </section>
-<section id="njobsconf">
-<span id="env-njobsconf"></span><h3><code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code><a class="headerlink" href="#njobsconf" title="Link to this heading">¶</a></h3>
+<section id="env-njobsconf">
+<span id="njobsconf"></span><h3><code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code><a class="headerlink" href="#env-njobsconf" title="Link to this heading">¶</a></h3>
 <p>Number of jobs to allow at a given time. Unlike <a class="reference internal" href="#env-njobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code></span></a>,
 <code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code> provides the requested configured number of jobs to use. The
 value may be set to zero (<code class="docutils literal notranslate"><span class="pre">0</span></code>) to indicate an automatic detection of jobs
@@ -609,8 +611,8 @@ count implementation and do not want to rely on the value defined by
 overrides the number of jobs to use, the
 <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-fixed-jobs"><span class="std std-ref">package-defined count</span></a> will be used instead.</p>
 </section>
-<section id="output-dir">
-<span id="env-output-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code><a class="headerlink" href="#output-dir" title="Link to this heading">¶</a></h3>
+<section id="env-output-dir">
+<span id="output-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code><a class="headerlink" href="#env-output-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -628,8 +630,8 @@ the configured root directory. For example:</p>
 environment variable.</p></li>
 </ul>
 </section>
-<section id="pkg-build-base-dir">
-<span id="env-pkg-build-base-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code><a class="headerlink" href="#pkg-build-base-dir" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-build-base-dir">
+<span id="pkg-build-base-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code><a class="headerlink" href="#env-pkg-build-base-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -646,8 +648,8 @@ does not adjust the value of <code class="docutils literal notranslate"><span cl
 </div>
 <p>See also <a class="reference internal" href="#env-pkg-build-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></span></a>.</p>
 </section>
-<section id="pkg-build-dir">
-<span id="env-pkg-build-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code><a class="headerlink" href="#pkg-build-dir" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-build-dir">
+<span id="pkg-build-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code><a class="headerlink" href="#env-pkg-build-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -668,15 +670,15 @@ directory may be:</p>
 </div>
 <p>If <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-build-subdir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></span></a> is configured, the
 sub-directory path will be appended. For example:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># LIBFOO_BUILD_SUBDIR=&#39;subdir/subdir2&#39;
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># LIBFOO_BUILD_SUBDIR='subdir/subdir2'
 &lt;root&gt;/build/test/subdir/subdir2
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#env-pkg-build-base-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code></span></a> and
 <a class="reference internal" href="#env-pkg-build-output-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_OUTPUT_DIR</span></code></span></a>.</p>
 </section>
-<section id="pkg-build-output-dir">
-<span id="env-pkg-build-output-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_OUTPUT_DIR</span></code><a class="headerlink" href="#pkg-build-output-dir" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-build-output-dir">
+<span id="pkg-build-output-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_OUTPUT_DIR</span></code><a class="headerlink" href="#env-pkg-build-output-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -687,8 +689,8 @@ sub-directory path will be appended. For example:</p>
 </div>
 <p>See also <a class="reference internal" href="#env-pkg-build-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></span></a>.</p>
 </section>
-<section id="pkg-cache-dir">
-<span id="env-pkg-cache-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_DIR</span></code><a class="headerlink" href="#pkg-cache-dir" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-cache-dir">
+<span id="pkg-cache-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_DIR</span></code><a class="headerlink" href="#env-pkg-cache-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -704,8 +706,8 @@ advanced cases.</p>
 </pre></div>
 </div>
 </section>
-<section id="pkg-cache-file">
-<span id="env-pkg-cache-file"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_FILE</span></code><a class="headerlink" href="#pkg-cache-file" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-cache-file">
+<span id="pkg-cache-file"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_FILE</span></code><a class="headerlink" href="#env-pkg-cache-file" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -718,8 +720,8 @@ the resulting cache file may be:</p>
 </pre></div>
 </div>
 </section>
-<section id="pkg-defdir">
-<span id="env-pkg-defdir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_DEFDIR</span></code><a class="headerlink" href="#pkg-defdir" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-defdir">
+<span id="pkg-defdir"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_DEFDIR</span></code><a class="headerlink" href="#env-pkg-defdir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -729,8 +731,8 @@ the resulting cache file may be:</p>
 </pre></div>
 </div>
 </section>
-<section id="pkg-devmode">
-<span id="env-pkg-devmode"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_DEVMODE</span></code><a class="headerlink" href="#pkg-devmode" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-devmode">
+<span id="pkg-devmode"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_DEVMODE</span></code><a class="headerlink" href="#env-pkg-devmode" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -743,14 +745,14 @@ development mode, the environment variable will be set to a value of one
 <p>See also <a class="reference internal" href="#env-releng-devmode"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DEVMODE</span></code></span></a> and
 <a class="reference internal" href="../development-mode/"><span class="doc std std-doc">development mode</span></a>.</p>
 </section>
-<section id="pkg-internal">
-<span id="env-pkg-internal"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL</span></code><a class="headerlink" href="#pkg-internal" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-internal">
+<span id="pkg-internal"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL</span></code><a class="headerlink" href="#env-pkg-internal" title="Link to this heading">¶</a></h3>
 <p>Whether or not the package is considered „internal“. If internal, the
 environment variable will be set to a value of one (i.e. <code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL=1</span></code>).</p>
 <p>See also <a class="reference internal" href="../intern-extern-pkgs/"><span class="doc std std-doc">internal and external packages</span></a>.</p>
 </section>
-<section id="pkg-localsrcs">
-<span id="env-pkg-localsrcs"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_LOCALSRCS</span></code><a class="headerlink" href="#pkg-localsrcs" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-localsrcs">
+<span id="pkg-localsrcs"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_LOCALSRCS</span></code><a class="headerlink" href="#env-pkg-localsrcs" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -759,35 +761,35 @@ configured for local-sources, the environment variable will be set to a
 value of one (i.e. <code class="docutils literal notranslate"><span class="pre">PKG_LOCALSRCS=1</span></code>).</p>
 <p>See also <a class="reference internal" href="../local-sources-mode/"><span class="doc std std-doc">local-sources mode</span></a>.</p>
 </section>
-<section id="pkg-name">
-<span id="env-pkg-name"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_NAME</span></code><a class="headerlink" href="#pkg-name" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-name">
+<span id="pkg-name"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_NAME</span></code><a class="headerlink" href="#env-pkg-name" title="Link to this heading">¶</a></h3>
 <p>The name of the package.</p>
 </section>
-<section id="pkg-revision">
-<span id="env-pkg-revision"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_REVISION</span></code><a class="headerlink" href="#pkg-revision" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-revision">
+<span id="pkg-revision"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_REVISION</span></code><a class="headerlink" href="#env-pkg-revision" title="Link to this heading">¶</a></h3>
 <p>The site revision of the package.</p>
 <p>See also <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a>.</p>
 </section>
-<section id="pkg-site">
-<span id="env-pkg-site"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_SITE</span></code><a class="headerlink" href="#pkg-site" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-site">
+<span id="pkg-site"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_SITE</span></code><a class="headerlink" href="#env-pkg-site" title="Link to this heading">¶</a></h3>
 <p>The site of the package.</p>
 <p>See also <a class="reference internal" href="../packages/common-pkg-options/#pkg-opt-site"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></span></a>.</p>
 </section>
-<section id="pkg-version">
-<span id="env-pkg-version"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code><a class="headerlink" href="#pkg-version" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-version">
+<span id="pkg-version"></span><h3><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code><a class="headerlink" href="#env-pkg-version" title="Link to this heading">¶</a></h3>
 <p>The version of the package.</p>
 <p>See also <a class="reference internal" href="../packages/common-pkg-options/#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a>.</p>
 </section>
-<section id="prefix">
-<span id="env-prefix"></span><h3><code class="docutils literal notranslate"><span class="pre">PREFIX</span></code><a class="headerlink" href="#prefix" title="Link to this heading">¶</a></h3>
+<section id="env-prefix">
+<span id="prefix"></span><h3><code class="docutils literal notranslate"><span class="pre">PREFIX</span></code><a class="headerlink" href="#env-prefix" title="Link to this heading">¶</a></h3>
 <p>The sysroot prefix for the package. By default, this value is configured
 to <code class="docutils literal notranslate"><span class="pre">/usr</span></code>; with the exception of Windows builds where this value is empty
 by default.</p>
 <p>See also <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-prefix"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREFIX</span></code></span></a> and
 <a class="reference internal" href="../configuration/#conf-sysroot-prefix"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code></span></a>.</p>
 </section>
-<section id="prefixed-host-dir">
-<span id="env-prefixed-host-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PREFIXED_HOST_DIR</span></code><a class="headerlink" href="#prefixed-host-dir" title="Link to this heading">¶</a></h3>
+<section id="env-prefixed-host-dir">
+<span id="prefixed-host-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PREFIXED_HOST_DIR</span></code><a class="headerlink" href="#env-prefixed-host-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -800,8 +802,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="prefixed-staging-dir">
-<span id="env-prefixed-staging-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PREFIXED_STAGING_DIR</span></code><a class="headerlink" href="#prefixed-staging-dir" title="Link to this heading">¶</a></h3>
+<section id="env-prefixed-staging-dir">
+<span id="prefixed-staging-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PREFIXED_STAGING_DIR</span></code><a class="headerlink" href="#env-prefixed-staging-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -814,8 +816,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="prefixed-target-dir">
-<span id="env-prefixed-target-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PREFIXED_TARGET_DIR</span></code><a class="headerlink" href="#prefixed-target-dir" title="Link to this heading">¶</a></h3>
+<section id="env-prefixed-target-dir">
+<span id="prefixed-target-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">PREFIXED_TARGET_DIR</span></code><a class="headerlink" href="#env-prefixed-target-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -828,8 +830,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="releng-build-id">
-<span id="env-releng-build-id"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code><a class="headerlink" href="#releng-build-id" title="Link to this heading">¶</a></h3>
+<section id="env-releng-build-id">
+<span id="releng-build-id"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code><a class="headerlink" href="#env-releng-build-id" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
@@ -839,8 +841,8 @@ utilize for identify a given releng-tool run.</p>
 <code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code> environment variable is configured.</p>
 <p>See also <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
 </section>
-<section id="releng-build-variant">
-<span id="env-releng-build-variant"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code><a class="headerlink" href="#releng-build-variant" title="Link to this heading">¶</a></h3>
+<section id="env-releng-build-variant">
+<span id="releng-build-variant"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code><a class="headerlink" href="#env-releng-build-variant" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.3.</span></p>
 </div>
@@ -850,8 +852,8 @@ utilize for identify a variant build.</p>
 <code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code> environment variable is configured.</p>
 <p>See also <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
 </section>
-<section id="releng-clean">
-<span id="env-releng-clean"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_CLEAN</span></code><a class="headerlink" href="#releng-clean" title="Link to this heading">¶</a></h3>
+<section id="env-releng-clean">
+<span id="releng-clean"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_CLEAN</span></code><a class="headerlink" href="#env-releng-clean" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
@@ -859,16 +861,16 @@ utilize for identify a variant build.</p>
 <p>This includes when a user invokes either a <a class="reference internal" href="../arguments/#action-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">clean</span></code></span></a>,
 <a class="reference internal" href="../arguments/#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a> or <a class="reference internal" href="../arguments/#action-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></span></a> action request.</p>
 </section>
-<section id="releng-debug">
-<span id="env-releng-debug"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DEBUG</span></code><a class="headerlink" href="#releng-debug" title="Link to this heading">¶</a></h3>
+<section id="env-releng-debug">
+<span id="releng-debug"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DEBUG</span></code><a class="headerlink" href="#env-releng-debug" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
 <p>Flag set if debug-related information should be shown.</p>
 <p>This flag is enabled when the <a class="reference internal" href="../arguments/#arg-debug"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--debug</span></code> argument</span></a> is configured.</p>
 </section>
-<section id="releng-devmode">
-<span id="env-releng-devmode"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DEVMODE</span></code><a class="headerlink" href="#releng-devmode" title="Link to this heading">¶</a></h3>
+<section id="env-releng-devmode">
+<span id="releng-devmode"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DEVMODE</span></code><a class="headerlink" href="#env-releng-devmode" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.2.</span></p>
 </div>
@@ -876,8 +878,8 @@ utilize for identify a variant build.</p>
 <p>See also <a class="reference internal" href="#env-pkg-devmode"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_DEVMODE</span></code></span></a> and
 <a class="reference internal" href="../arguments/#arg-development"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--development</span></code></span></a>.</p>
 </section>
-<section id="releng-distclean">
-<span id="env-releng-distclean"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DISTCLEAN</span></code><a class="headerlink" href="#releng-distclean" title="Link to this heading">¶</a></h3>
+<section id="env-releng-distclean">
+<span id="releng-distclean"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DISTCLEAN</span></code><a class="headerlink" href="#env-releng-distclean" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
@@ -885,44 +887,44 @@ utilize for identify a variant build.</p>
 <p>This includes when a user invokes either the <a class="reference internal" href="../arguments/#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a>
 action request.</p>
 </section>
-<section id="releng-exec">
-<span id="env-releng-exec"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code><a class="headerlink" href="#releng-exec" title="Link to this heading">¶</a></h3>
+<section id="env-releng-exec">
+<span id="releng-exec"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code><a class="headerlink" href="#env-releng-exec" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.4.</span></p>
 </div>
 <p>Flag set if performing a <a class="reference internal" href="../arguments/#action-pkg-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span></code></span></a> request.</p>
 </section>
-<section id="releng-force">
-<span id="env-releng-force"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_FORCE</span></code><a class="headerlink" href="#releng-force" title="Link to this heading">¶</a></h3>
+<section id="env-releng-force">
+<span id="releng-force"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_FORCE</span></code><a class="headerlink" href="#env-releng-force" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.11.</span></p>
 </div>
 <p>Flag set if performing a forced request from the command line.</p>
 <p>See also <a class="reference internal" href="../arguments/#arg-force"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--force</span></code></span></a>.</p>
 </section>
-<section id="releng-host-os-linux">
-<span id="env-releng-host-os-linux"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_LINUX</span></code><a class="headerlink" href="#releng-host-os-linux" title="Link to this heading">¶</a></h3>
+<section id="env-releng-host-os-linux">
+<span id="releng-host-os-linux"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_LINUX</span></code><a class="headerlink" href="#env-releng-host-os-linux" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
 <p>Flag set if the host is running on a Linux-based platform.</p>
 </section>
-<section id="releng-host-os-macos">
-<span id="env-releng-host-os-macos"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code><a class="headerlink" href="#releng-host-os-macos" title="Link to this heading">¶</a></h3>
+<section id="env-releng-host-os-macos">
+<span id="releng-host-os-macos"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code><a class="headerlink" href="#env-releng-host-os-macos" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
 <p>Flag set if the host is running on a macOS-based platform.</p>
 </section>
-<section id="releng-host-os-windows">
-<span id="env-releng-host-os-windows"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code><a class="headerlink" href="#releng-host-os-windows" title="Link to this heading">¶</a></h3>
+<section id="env-releng-host-os-windows">
+<span id="releng-host-os-windows"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code><a class="headerlink" href="#env-releng-host-os-windows" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
 <p>Flag set if the host is running on a Windows-based platform.</p>
 </section>
-<section id="releng-input-action">
-<span id="env-releng-input-action"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code><a class="headerlink" href="#releng-input-action" title="Link to this heading">¶</a></h3>
+<section id="env-releng-input-action">
+<span id="releng-input-action"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code><a class="headerlink" href="#env-releng-input-action" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.4.</span></p>
 </div>
@@ -930,22 +932,22 @@ action request.</p>
 <p>See also <a class="reference internal" href="#env-releng-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code></span></a> and
 <a class="reference internal" href="#env-releng-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></span></a>.</p>
 </section>
-<section id="releng-localsrcs">
-<span id="env-releng-localsrcs"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code><a class="headerlink" href="#releng-localsrcs" title="Link to this heading">¶</a></h3>
+<section id="env-releng-localsrcs">
+<span id="releng-localsrcs"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code><a class="headerlink" href="#env-releng-localsrcs" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.2.</span></p>
 </div>
 <p>Flag set if in <a class="reference internal" href="../local-sources-mode/"><span class="doc std std-doc">local-sources mode</span></a>.</p>
 <p>See also <a class="reference internal" href="../arguments/#arg-local-sources"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--local-sources</span></code></span></a>.</p>
 </section>
-<section id="releng-mrproper">
-<span id="env-releng-mrproper"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code><a class="headerlink" href="#releng-mrproper" title="Link to this heading">¶</a></h3>
+<section id="env-releng-mrproper">
+<span id="releng-mrproper"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code><a class="headerlink" href="#env-releng-mrproper" title="Link to this heading">¶</a></h3>
 <p>Flag set if performing a pristine clean request.</p>
 <p>This includes when a user invokes either a <a class="reference internal" href="../arguments/#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a> or
 <a class="reference internal" href="../arguments/#action-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></span></a> action request.</p>
 </section>
-<section id="releng-profiles">
-<span id="env-releng-profiles"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code><a class="headerlink" href="#releng-profiles" title="Link to this heading">¶</a></h3>
+<section id="env-releng-profiles">
+<span id="releng-profiles"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code><a class="headerlink" href="#env-releng-profiles" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.5.</span></p>
 </div>
@@ -954,41 +956,41 @@ for a run.</p>
 <p>See also <a class="reference internal" href="../arguments/#arg-profile"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--profile</span></code></span></a>, <a class="reference internal" href="../profile/"><span class="doc std std-doc">build profile</span></a> and
 <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
 </section>
-<section id="releng-query">
-<span id="env-releng-query"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code><a class="headerlink" href="#releng-query" title="Link to this heading">¶</a></h3>
+<section id="env-releng-query">
+<span id="releng-query"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code><a class="headerlink" href="#env-releng-query" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.4.</span></p>
 </div>
 <p>Flag set if performing a <a class="reference internal" href="../arguments/#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span></code></span></a> or
 <a class="reference internal" href="../arguments/#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span></code></span></a> request.</p>
 </section>
-<section id="releng-rebuild">
-<span id="env-releng-rebuild"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code><a class="headerlink" href="#releng-rebuild" title="Link to this heading">¶</a></h3>
+<section id="env-releng-rebuild">
+<span id="releng-rebuild"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code><a class="headerlink" href="#env-releng-rebuild" title="Link to this heading">¶</a></h3>
 <p>Flag set if performing a re-build request.</p>
 <p>See also <a class="reference internal" href="../arguments/#action-pkg-rebuild"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code></span></a> and
 <a class="reference internal" href="../arguments/#action-pkg-rebuild-only"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code></span></a>.</p>
 </section>
-<section id="releng-reconfigure">
-<span id="env-releng-reconfigure"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code><a class="headerlink" href="#releng-reconfigure" title="Link to this heading">¶</a></h3>
+<section id="env-releng-reconfigure">
+<span id="releng-reconfigure"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code><a class="headerlink" href="#env-releng-reconfigure" title="Link to this heading">¶</a></h3>
 <p>Flag set if performing a re-configuration request.</p>
 <p>See also <a class="reference internal" href="../arguments/#action-pkg-reconfigure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code></span></a> and
 <a class="reference internal" href="../arguments/#action-pkg-reconfigure-only"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure-only</span></code></span></a>.</p>
 </section>
-<section id="releng-reinstall">
-<span id="env-releng-reinstall"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_REINSTALL</span></code><a class="headerlink" href="#releng-reinstall" title="Link to this heading">¶</a></h3>
+<section id="env-releng-reinstall">
+<span id="releng-reinstall"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_REINSTALL</span></code><a class="headerlink" href="#env-releng-reinstall" title="Link to this heading">¶</a></h3>
 <p>Flag set if performing a re-install request.</p>
 <p>See also <a class="reference internal" href="../arguments/#action-pkg-reinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reinstall</span></code></span></a>.</p>
 </section>
-<section id="releng-release">
-<span id="env-releng-release"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_RELEASE</span></code><a class="headerlink" href="#releng-release" title="Link to this heading">¶</a></h3>
+<section id="env-releng-release">
+<span id="releng-release"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_RELEASE</span></code><a class="headerlink" href="#env-releng-release" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
 </div>
 <p>Flag set if running in a <a class="reference internal" href="../release-mode/"><span class="doc std std-doc">release mode</span></a>.</p>
 <p>See also <a class="reference internal" href="../arguments/#arg-release"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--release</span></code></span></a>.</p>
 </section>
-<section id="releng-script">
-<span id="env-releng-script"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT</span></code><a class="headerlink" href="#releng-script" title="Link to this heading">¶</a></h3>
+<section id="env-releng-script">
+<span id="releng-script"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT</span></code><a class="headerlink" href="#env-releng-script" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.0.</span></p>
 </div>
@@ -998,8 +1000,8 @@ for a run.</p>
 <p>The path of the script currently being executed.</p>
 <p>See also <a class="reference internal" href="#env-releng-script-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT_DIR</span></code></span></a>.</p>
 </section>
-<section id="releng-script-dir">
-<span id="env-releng-script-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT_DIR</span></code><a class="headerlink" href="#releng-script-dir" title="Link to this heading">¶</a></h3>
+<section id="env-releng-script-dir">
+<span id="releng-script-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT_DIR</span></code><a class="headerlink" href="#env-releng-script-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.0.</span></p>
 </div>
@@ -1009,8 +1011,8 @@ for a run.</p>
 <p>The path of the directory holding the script currently being executed.</p>
 <p>See also <a class="reference internal" href="#env-releng-script"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT</span></code></span></a>.</p>
 </section>
-<section id="releng-target-pkg">
-<span id="env-releng-target-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_TARGET_PKG</span></code><a class="headerlink" href="#releng-target-pkg" title="Link to this heading">¶</a></h3>
+<section id="env-releng-target-dir">
+<span id="releng-target-pkg"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_TARGET_PKG</span></code><a class="headerlink" href="#env-releng-target-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -1021,23 +1023,23 @@ for a run.</p>
 </div>
 <p>See also <a class="reference internal" href="../arguments/#package-actions"><span class="std std-ref">package actions</span></a>.</p>
 </section>
-<section id="releng-verbose">
-<span id="env-releng-verbose"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_VERBOSE</span></code><a class="headerlink" href="#releng-verbose" title="Link to this heading">¶</a></h3>
+<section id="env-releng-verbose">
+<span id="releng-verbose"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_VERBOSE</span></code><a class="headerlink" href="#env-releng-verbose" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
 <p>Flag set if verbose-related information should be shown.</p>
 <p>This flag is enabled when the <a class="reference internal" href="../arguments/#arg-verbose"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--verbose</span></code> argument</span></a> is configured.</p>
 </section>
-<section id="releng-version">
-<span id="env-releng-version"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_VERSION</span></code><a class="headerlink" href="#releng-version" title="Link to this heading">¶</a></h3>
+<section id="env-releng-version">
+<span id="releng-version"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_VERSION</span></code><a class="headerlink" href="#env-releng-version" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
 <p>The version of releng-tool.</p>
 </section>
-<section id="root-dir">
-<span id="env-root-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">ROOT_DIR</span></code><a class="headerlink" href="#root-dir" title="Link to this heading">¶</a></h3>
+<section id="env-root-dir">
+<span id="root-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">ROOT_DIR</span></code><a class="headerlink" href="#env-root-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -1045,8 +1047,8 @@ for a run.</p>
 <p>The root directory can be configured using the
 <a class="reference internal" href="../arguments/#arg-root-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--root-dir</span></code> argument</span></a>.</p>
 </section>
-<section id="staging-bin-dir">
-<span id="env-staging-bin-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_BIN_DIR</span></code><a class="headerlink" href="#staging-bin-dir" title="Link to this heading">¶</a></h3>
+<section id="env-staging-bin-dir">
+<span id="staging-bin-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_BIN_DIR</span></code><a class="headerlink" href="#env-staging-bin-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
@@ -1059,8 +1061,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="staging-dir">
-<span id="env-staging-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_DIR</span></code><a class="headerlink" href="#staging-dir" title="Link to this heading">¶</a></h3>
+<section id="env-staging-dir">
+<span id="staging-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_DIR</span></code><a class="headerlink" href="#env-staging-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -1070,8 +1072,8 @@ inside the configured output directory. For example:</p>
 </pre></div>
 </div>
 </section>
-<section id="staging-include-dir">
-<span id="env-staging-include-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_INCLUDE_DIR</span></code><a class="headerlink" href="#staging-include-dir" title="Link to this heading">¶</a></h3>
+<section id="env-staging-include-dir">
+<span id="staging-include-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_INCLUDE_DIR</span></code><a class="headerlink" href="#env-staging-include-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -1084,8 +1086,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="staging-lib-dir">
-<span id="env-staging-lib-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_LIB_DIR</span></code><a class="headerlink" href="#staging-lib-dir" title="Link to this heading">¶</a></h3>
+<section id="env-staging-lib-dir">
+<span id="staging-lib-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_LIB_DIR</span></code><a class="headerlink" href="#env-staging-lib-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -1098,8 +1100,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="staging-share-dir">
-<span id="env-staging-share-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_SHARE_DIR</span></code><a class="headerlink" href="#staging-share-dir" title="Link to this heading">¶</a></h3>
+<section id="env-staging-share-dir">
+<span id="staging-share-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">STAGING_SHARE_DIR</span></code><a class="headerlink" href="#env-staging-share-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.1.</span></p>
 </div>
@@ -1112,8 +1114,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="symbols-dir">
-<span id="env-symbols-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">SYMBOLS_DIR</span></code><a class="headerlink" href="#symbols-dir" title="Link to this heading">¶</a></h3>
+<section id="env-symbols-dir">
+<span id="symbols-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">SYMBOLS_DIR</span></code><a class="headerlink" href="#env-symbols-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -1123,8 +1125,8 @@ inside the configured output directory. For example:</p>
 </pre></div>
 </div>
 </section>
-<section id="target-bin-dir">
-<span id="env-target-bin-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_BIN_DIR</span></code><a class="headerlink" href="#target-bin-dir" title="Link to this heading">¶</a></h3>
+<section id="env-target-bin-dir">
+<span id="target-bin-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_BIN_DIR</span></code><a class="headerlink" href="#env-target-bin-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
@@ -1137,8 +1139,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="target-dir">
-<span id="env-target-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_DIR</span></code><a class="headerlink" href="#target-dir" title="Link to this heading">¶</a></h3>
+<section id="env-target-dir">
+<span id="target-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_DIR</span></code><a class="headerlink" href="#env-target-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -1148,8 +1150,8 @@ inside the configured output directory. For example:</p>
 </pre></div>
 </div>
 </section>
-<section id="target-include-dir">
-<span id="env-target-include-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_INCLUDE_DIR</span></code><a class="headerlink" href="#target-include-dir" title="Link to this heading">¶</a></h3>
+<section id="env-target-include-dir">
+<span id="target-include-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_INCLUDE_DIR</span></code><a class="headerlink" href="#env-target-include-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -1162,8 +1164,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="target-lib-dir">
-<span id="env-target-lib-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_LIB_DIR</span></code><a class="headerlink" href="#target-lib-dir" title="Link to this heading">¶</a></h3>
+<section id="env-target-lib-dir">
+<span id="target-lib-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_LIB_DIR</span></code><a class="headerlink" href="#env-target-lib-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -1176,8 +1178,8 @@ directory may be as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="target-share-dir">
-<span id="env-target-share-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_SHARE_DIR</span></code><a class="headerlink" href="#target-share-dir" title="Link to this heading">¶</a></h3>
+<section id="env-target-share-dir">
+<span id="target-share-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">TARGET_SHARE_DIR</span></code><a class="headerlink" href="#env-target-share-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.1.</span></p>
 </div>
@@ -1196,15 +1198,15 @@ directory may be as follows:</p>
 <p>Package-specific environment variables are also available if another package or
 script needs to rely on the (generated) configuration of another package. For
 example, if a package <code class="docutils literal notranslate"><span class="pre">LIBFOO</span></code> existed with a package definition:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.0.0&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.0.0'</span>
 </pre></div>
 </div>
 <p>The environment variable <code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code> with a value of <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code> can be used
 in other configurations and script files. The following package-specific
 environment variables are available for use, where <code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;</span></code> translates to a
 releng-tool’s determined package key:</p>
-<section id="pkg-var-build-dir">
-<span id="env-pkg-var-build-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_DIR</span></code><a class="headerlink" href="#pkg-var-build-dir" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-var-build-dir">
+<span id="pkg-var-build-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_DIR</span></code><a class="headerlink" href="#env-pkg-var-build-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -1261,8 +1263,8 @@ the package’s definition directory:</p>
 </pre></div>
 </div>
 </section>
-<section id="pkg-var-build-output-dir">
-<span id="env-pkg-var-output-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_OUTPUT_DIR</span></code><a class="headerlink" href="#pkg-var-build-output-dir" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-var-output-dir">
+<span id="pkg-var-build-output-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_OUTPUT_DIR</span></code><a class="headerlink" href="#env-pkg-var-output-dir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -1313,8 +1315,8 @@ for package types like CMake. For example:</p>
 </pre></div>
 </div>
 </section>
-<section id="pkg-var-defdir">
-<span id="env-pkg-var-defdir"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_DEFDIR</span></code><a class="headerlink" href="#pkg-var-defdir" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-var-defdir">
+<span id="pkg-var-defdir"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_DEFDIR</span></code><a class="headerlink" href="#env-pkg-var-defdir" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
@@ -1330,20 +1332,20 @@ variable will contain a directory path matching the path seen below:</p>
 </pre></div>
 </div>
 </section>
-<section id="pkg-var-name">
-<span id="env-pkg-var-name"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_NAME</span></code><a class="headerlink" href="#pkg-var-name" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-var-name">
+<span id="pkg-var-name"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_NAME</span></code><a class="headerlink" href="#env-pkg-var-name" title="Link to this heading">¶</a></h3>
 <p>The name of the package.</p>
 <p>For example, if a package <code class="docutils literal notranslate"><span class="pre">libfoo</span></code> exists, the <code class="docutils literal notranslate"><span class="pre">LIBFOO_NAME</span></code> environment
 variable will have a value of <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>.</p>
 </section>
-<section id="pkg-var-revision">
-<span id="env-pkg-var-revision"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_REVISION</span></code><a class="headerlink" href="#pkg-var-revision" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-var-revision">
+<span id="pkg-var-revision"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_REVISION</span></code><a class="headerlink" href="#env-pkg-var-revision" title="Link to this heading">¶</a></h3>
 <p>The revision of a defined package. If a package does not define a revision,
 the value used will match the version value (if set). If no version value
 exists, this variable may be empty.</p>
 </section>
-<section id="pkg-var-version">
-<span id="env-pkg-var-version"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_VERSION</span></code><a class="headerlink" href="#pkg-var-version" title="Link to this heading">¶</a></h3>
+<section id="env-pkg-var-version">
+<span id="pkg-var-version"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_VERSION</span></code><a class="headerlink" href="#env-pkg-var-version" title="Link to this heading">¶</a></h3>
 <p>The version of a defined package. If a package does not define a version,
 the value used will match the revision value (if set). If no revision value
 exists, this variable may be empty.</p>
@@ -1353,16 +1355,16 @@ exists, this variable may be empty.</p>
 <h2>Script-only variables<a class="headerlink" href="#script-only-variables" title="Link to this heading">¶</a></h2>
 <p>A series a script-only variables are also available at certain stages of
 releng-tool.</p>
-<section id="releng-generated-licenses">
-<span id="env-releng-generated-licenses"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_LICENSES</span></code><a class="headerlink" href="#releng-generated-licenses" title="Link to this heading">¶</a></h3>
+<section id="env-releng-generated-licenses">
+<span id="releng-generated-licenses"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_LICENSES</span></code><a class="headerlink" href="#env-releng-generated-licenses" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
 <p>Defines a list of generated license files at the end of package processing
 that is available for post-processing actions to use.</p>
 </section>
-<section id="releng-generated-sboms">
-<span id="env-releng-generated-sboms"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_SBOMS</span></code><a class="headerlink" href="#releng-generated-sboms" title="Link to this heading">¶</a></h3>
+<section id="env-releng-generated-sboms">
+<span id="releng-generated-sboms"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_SBOMS</span></code><a class="headerlink" href="#env-releng-generated-sboms" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
@@ -1376,8 +1378,8 @@ to use.</p>
 <p>releng-tool also accepts environment variables for configuring specific
 features of the releng-tool process. The following environment variables are
 accepted:</p>
-<section id="releng-assets-dir">
-<span id="env-releng-assets-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#releng-assets-dir" title="Link to this heading">¶</a></h3>
+<section id="env-releng-assets-dir">
+<span id="releng-assets-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-assets-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
 </div>
@@ -1395,8 +1397,8 @@ content.</p>
 </div>
 <p>See <a class="reference internal" href="#env-releng-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></span></a> for more information.</p>
 </section>
-<section id="releng-build-id-no-implicit">
-<span id="env-releng-build-id-no-implicit"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID_NO_IMPLICIT=1</span></code><a class="headerlink" href="#releng-build-id-no-implicit" title="Link to this heading">¶</a></h3>
+<section id="env-releng-build-id-no-implicit">
+<span id="releng-build-id-no-implicit"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID_NO_IMPLICIT=1</span></code><a class="headerlink" href="#env-releng-build-id-no-implicit" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.3.</span></p>
 </div>
@@ -1413,8 +1415,8 @@ provided.</p>
 </div>
 <p>See <a class="reference internal" href="#env-releng-build-variant"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code></span></a> for more information.</p>
 </section>
-<section id="releng-cache-dir">
-<span id="env-releng-cache-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#releng-cache-dir" title="Link to this heading">¶</a></h3>
+<section id="env-releng-cache-dir">
+<span id="releng-cache-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-cache-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
 </div>
@@ -1424,8 +1426,8 @@ using the <a class="reference internal" href="../arguments/#arg-cache-dir"><span
 option can be used to override this location.</p>
 <p>See also <a class="reference internal" href="#env-cache-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CACHE_DIR</span></code></span></a>.</p>
 </section>
-<section id="releng-delayed-start">
-<span id="env-releng-delayed-start"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code><a class="headerlink" href="#releng-delayed-start" title="Link to this heading">¶</a></h3>
+<section id="env-releng-delayed-start">
+<span id="releng-delayed-start"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code><a class="headerlink" href="#env-releng-delayed-start" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
@@ -1439,8 +1441,8 @@ for a moment after printing this information can set this variable.</p>
 easy active log reading before packages may trigger extensive log messages.
 Execution is delayed ten (10) seconds.</p>
 </section>
-<section id="releng-dl-dir">
-<span id="env-releng-dl-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#releng-dl-dir" title="Link to this heading">¶</a></h3>
+<section id="env-releng-dl-dir">
+<span id="releng-dl-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-dl-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
 </div>
@@ -1450,8 +1452,8 @@ directory using the <a class="reference internal" href="../arguments/#arg-dl-dir
 option can be used to override this location.</p>
 <p>See also <a class="reference internal" href="#env-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code></span></a>.</p>
 </section>
-<section id="releng-global-output-container-dir">
-<span id="env-releng-global-out-container-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#releng-global-output-container-dir" title="Link to this heading">¶</a></h3>
+<section id="env-releng-global-out-container-dir">
+<span id="releng-global-output-container-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-global-out-container-dir" title="Link to this heading">¶</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Bemerkung</p>
 <p>This environment variable is always ignored when either the
@@ -1508,8 +1510,8 @@ and configures this option to the path <code class="docutils literal notranslate
 <p>See also
 <a class="reference internal" href="#env-releng-global-out-container-no-images"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES</span></code></span></a>.</p>
 </section>
-<section id="releng-global-output-container-no-images">
-<span id="env-releng-global-out-container-no-images"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code><a class="headerlink" href="#releng-global-output-container-no-images" title="Link to this heading">¶</a></h3>
+<section id="env-releng-global-out-container-no-images">
+<span id="releng-global-output-container-no-images"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code><a class="headerlink" href="#env-releng-global-out-container-no-images" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
 </div>
@@ -1533,16 +1535,16 @@ placed in a project’s root/local output directory.</p>
 <p>See also
 <a class="reference internal" href="#env-releng-global-out-container-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR</span></code></span></a>.</p>
 </section>
-<section id="releng-ignore-running-as-root">
-<span id="env-releng-ignore-running-as-root"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code><a class="headerlink" href="#releng-ignore-running-as-root" title="Link to this heading">¶</a></h3>
+<section id="env-releng-ignore-running-as-root">
+<span id="releng-ignore-running-as-root"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code><a class="headerlink" href="#env-releng-ignore-running-as-root" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
 </div>
 <p>Suppress the <a class="reference internal" href="../tips/privileged-builds/"><span class="doc std std-doc">warning</span></a> generated when running
 releng-tool with an elevated user.</p>
 </section>
-<section id="releng-ignore-unknown-args">
-<span id="env-releng-ignore-unknown-args"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code><a class="headerlink" href="#releng-ignore-unknown-args" title="Link to this heading">¶</a></h3>
+<section id="env-releng-ignore-unknown-args">
+<span id="releng-ignore-unknown-args"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code><a class="headerlink" href="#env-releng-ignore-unknown-args" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
@@ -1550,8 +1552,8 @@ releng-tool with an elevated user.</p>
 arguments.</p>
 <p>See also the <a class="reference internal" href="../arguments/#arg-relaxed-args"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code> argument</span></a>.</p>
 </section>
-<section id="releng-lint-max-version">
-<span id="env-releng-lint-max-version"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code><a class="headerlink" href="#releng-lint-max-version" title="Link to this heading">¶</a></h3>
+<section id="env-releng-lint-max-version">
+<span id="releng-lint-max-version"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-lint-max-version" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.0.</span></p>
 </div>
@@ -1563,8 +1565,8 @@ action.</p>
 <p>The version provided maps to the version of a target releng-tool release.</p>
 <p>See also <a class="reference internal" href="../linting/"><span class="doc std std-doc">Linting</span></a> and <a class="reference internal" href="../configuration/#conf-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code></span></a>.</p>
 </section>
-<section id="releng-images-dir">
-<span id="env-releng-images-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#releng-images-dir" title="Link to this heading">¶</a></h3>
+<section id="env-releng-images-dir">
+<span id="releng-images-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-images-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -1574,8 +1576,8 @@ directory using the <a class="reference internal" href="../arguments/#arg-images
 <code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code> option can be used to override this location.</p>
 <p>See also <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a>.</p>
 </section>
-<section id="releng-output-dir">
-<span id="env-releng-out-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#releng-output-dir" title="Link to this heading">¶</a></h3>
+<section id="env-releng-out-dir">
+<span id="releng-output-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-out-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.1.</span></p>
 </div>
@@ -1586,8 +1588,8 @@ directory using the <a class="reference internal" href="../arguments/#arg-out-di
 <p>See also
 <a class="reference internal" href="#env-releng-global-out-container-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR</span></code></span></a>.</p>
 </section>
-<section id="releng-parallel-level">
-<span id="env-releng-parallel-level"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code><a class="headerlink" href="#releng-parallel-level" title="Link to this heading">¶</a></h3>
+<section id="env-releng-parallel-level">
+<span id="releng-parallel-level"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code><a class="headerlink" href="#env-releng-parallel-level" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.3.</span></p>
 </div>
@@ -1600,8 +1602,8 @@ provided value from the automatic job detection count (to a minimum of one).</p>
 <p>See also the <a class="reference internal" href="../arguments/#arg-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--jobs</span></code> argument</span></a>, <a class="reference internal" href="#env-njobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code></span></a> and
 <a class="reference internal" href="#env-njobsconf"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code></span></a>.</p>
 </section>
-<section id="releng-quirks">
-<span id="env-releng-quirks"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code><a class="headerlink" href="#releng-quirks" title="Link to this heading">¶</a></h3>
+<section id="env-releng-quirks">
+<span id="releng-quirks"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code><a class="headerlink" href="#env-releng-quirks" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.1.</span></p>
 </div>
@@ -1609,8 +1611,8 @@ provided value from the automatic job detection count (to a minimum of one).</p>
 process. Multiple semicolon-separated quirks can be provided.</p>
 <p>See also the <a class="reference internal" href="../arguments/#arg-quirk"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--quirk</span></code> argument</span></a>.</p>
 </section>
-<section id="tool-overrides">
-<span id="env-tool-overrides"></span><h3>Tool overrides<a class="headerlink" href="#tool-overrides" title="Link to this heading">¶</a></h3>
+<section id="env-tool-overrides">
+<span id="tool-overrides"></span><h3>Tool overrides<a class="headerlink" href="#env-tool-overrides" title="Link to this heading">¶</a></h3>
 <p>Environment variables can be used to help override external tool invoked by the
 releng-tool process. For example, when invoking CMake-based projects, the tool
 <code class="docutils literal notranslate"><span class="pre">cmake</span></code> will be invoked. However, if a builder is running on CentOS and CMake
@@ -1687,107 +1689,107 @@ Consider the following example:</p>
             <ul>
 <li><a class="reference internal" href="#">Environment variables</a><ul>
 <li><a class="reference internal" href="#common">Common</a><ul>
-<li><a class="reference internal" href="#build-dir"><code class="docutils literal notranslate"><span class="pre">BUILD_DIR</span></code></a></li>
-<li><a class="reference internal" href="#cache-dir"><code class="docutils literal notranslate"><span class="pre">CACHE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#dl-dir"><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code></a></li>
-<li><a class="reference internal" href="#host-bin-dir"><code class="docutils literal notranslate"><span class="pre">HOST_BIN_DIR</span></code></a></li>
-<li><a class="reference internal" href="#host-dir"><code class="docutils literal notranslate"><span class="pre">HOST_DIR</span></code></a></li>
-<li><a class="reference internal" href="#host-include-dir"><code class="docutils literal notranslate"><span class="pre">HOST_INCLUDE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#host-lib-dir"><code class="docutils literal notranslate"><span class="pre">HOST_LIB_DIR</span></code></a></li>
-<li><a class="reference internal" href="#host-share-dir"><code class="docutils literal notranslate"><span class="pre">HOST_SHARE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#images-dir"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></a></li>
-<li><a class="reference internal" href="#license-dir"><code class="docutils literal notranslate"><span class="pre">LICENSE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#njobs"><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code></a></li>
-<li><a class="reference internal" href="#njobsconf"><code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code></a></li>
-<li><a class="reference internal" href="#output-dir"><code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-build-base-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-build-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-build-output-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_OUTPUT_DIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-cache-dir"><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-cache-file"><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_FILE</span></code></a></li>
-<li><a class="reference internal" href="#pkg-defdir"><code class="docutils literal notranslate"><span class="pre">PKG_DEFDIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-devmode"><code class="docutils literal notranslate"><span class="pre">PKG_DEVMODE</span></code></a></li>
-<li><a class="reference internal" href="#pkg-internal"><code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL</span></code></a></li>
-<li><a class="reference internal" href="#pkg-localsrcs"><code class="docutils literal notranslate"><span class="pre">PKG_LOCALSRCS</span></code></a></li>
-<li><a class="reference internal" href="#pkg-name"><code class="docutils literal notranslate"><span class="pre">PKG_NAME</span></code></a></li>
-<li><a class="reference internal" href="#pkg-revision"><code class="docutils literal notranslate"><span class="pre">PKG_REVISION</span></code></a></li>
-<li><a class="reference internal" href="#pkg-site"><code class="docutils literal notranslate"><span class="pre">PKG_SITE</span></code></a></li>
-<li><a class="reference internal" href="#pkg-version"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></a></li>
-<li><a class="reference internal" href="#prefix"><code class="docutils literal notranslate"><span class="pre">PREFIX</span></code></a></li>
-<li><a class="reference internal" href="#prefixed-host-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_HOST_DIR</span></code></a></li>
-<li><a class="reference internal" href="#prefixed-staging-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_STAGING_DIR</span></code></a></li>
-<li><a class="reference internal" href="#prefixed-target-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_TARGET_DIR</span></code></a></li>
-<li><a class="reference internal" href="#releng-build-id"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></a></li>
-<li><a class="reference internal" href="#releng-build-variant"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code></a></li>
-<li><a class="reference internal" href="#releng-clean"><code class="docutils literal notranslate"><span class="pre">RELENG_CLEAN</span></code></a></li>
-<li><a class="reference internal" href="#releng-debug"><code class="docutils literal notranslate"><span class="pre">RELENG_DEBUG</span></code></a></li>
-<li><a class="reference internal" href="#releng-devmode"><code class="docutils literal notranslate"><span class="pre">RELENG_DEVMODE</span></code></a></li>
-<li><a class="reference internal" href="#releng-distclean"><code class="docutils literal notranslate"><span class="pre">RELENG_DISTCLEAN</span></code></a></li>
-<li><a class="reference internal" href="#releng-exec"><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code></a></li>
-<li><a class="reference internal" href="#releng-force"><code class="docutils literal notranslate"><span class="pre">RELENG_FORCE</span></code></a></li>
-<li><a class="reference internal" href="#releng-host-os-linux"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_LINUX</span></code></a></li>
-<li><a class="reference internal" href="#releng-host-os-macos"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code></a></li>
-<li><a class="reference internal" href="#releng-host-os-windows"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code></a></li>
-<li><a class="reference internal" href="#releng-input-action"><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code></a></li>
-<li><a class="reference internal" href="#releng-localsrcs"><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code></a></li>
-<li><a class="reference internal" href="#releng-mrproper"><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code></a></li>
-<li><a class="reference internal" href="#releng-profiles"><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code></a></li>
-<li><a class="reference internal" href="#releng-query"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></a></li>
-<li><a class="reference internal" href="#releng-rebuild"><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code></a></li>
-<li><a class="reference internal" href="#releng-reconfigure"><code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code></a></li>
-<li><a class="reference internal" href="#releng-reinstall"><code class="docutils literal notranslate"><span class="pre">RELENG_REINSTALL</span></code></a></li>
-<li><a class="reference internal" href="#releng-release"><code class="docutils literal notranslate"><span class="pre">RELENG_RELEASE</span></code></a></li>
-<li><a class="reference internal" href="#releng-script"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT</span></code></a></li>
-<li><a class="reference internal" href="#releng-script-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT_DIR</span></code></a></li>
-<li><a class="reference internal" href="#releng-target-pkg"><code class="docutils literal notranslate"><span class="pre">RELENG_TARGET_PKG</span></code></a></li>
-<li><a class="reference internal" href="#releng-verbose"><code class="docutils literal notranslate"><span class="pre">RELENG_VERBOSE</span></code></a></li>
-<li><a class="reference internal" href="#releng-version"><code class="docutils literal notranslate"><span class="pre">RELENG_VERSION</span></code></a></li>
-<li><a class="reference internal" href="#root-dir"><code class="docutils literal notranslate"><span class="pre">ROOT_DIR</span></code></a></li>
-<li><a class="reference internal" href="#staging-bin-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_BIN_DIR</span></code></a></li>
-<li><a class="reference internal" href="#staging-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_DIR</span></code></a></li>
-<li><a class="reference internal" href="#staging-include-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_INCLUDE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#staging-lib-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_LIB_DIR</span></code></a></li>
-<li><a class="reference internal" href="#staging-share-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_SHARE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#symbols-dir"><code class="docutils literal notranslate"><span class="pre">SYMBOLS_DIR</span></code></a></li>
-<li><a class="reference internal" href="#target-bin-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_BIN_DIR</span></code></a></li>
-<li><a class="reference internal" href="#target-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_DIR</span></code></a></li>
-<li><a class="reference internal" href="#target-include-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_INCLUDE_DIR</span></code></a></li>
-<li><a class="reference internal" href="#target-lib-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_LIB_DIR</span></code></a></li>
-<li><a class="reference internal" href="#target-share-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_SHARE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-build-dir"><code class="docutils literal notranslate"><span class="pre">BUILD_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-cache-dir"><code class="docutils literal notranslate"><span class="pre">CACHE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-dl-dir"><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-host-bin-dir"><code class="docutils literal notranslate"><span class="pre">HOST_BIN_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-host-dir"><code class="docutils literal notranslate"><span class="pre">HOST_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-host-include-dir"><code class="docutils literal notranslate"><span class="pre">HOST_INCLUDE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-host-lib-dir"><code class="docutils literal notranslate"><span class="pre">HOST_LIB_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-host-share-dir"><code class="docutils literal notranslate"><span class="pre">HOST_SHARE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-images-dir"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-license-dir"><code class="docutils literal notranslate"><span class="pre">LICENSE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-njobs"><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code></a></li>
+<li><a class="reference internal" href="#env-njobsconf"><code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code></a></li>
+<li><a class="reference internal" href="#env-output-dir"><code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-build-base-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-build-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-build-output-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_OUTPUT_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-cache-dir"><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-cache-file"><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_FILE</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-defdir"><code class="docutils literal notranslate"><span class="pre">PKG_DEFDIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-devmode"><code class="docutils literal notranslate"><span class="pre">PKG_DEVMODE</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-internal"><code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-localsrcs"><code class="docutils literal notranslate"><span class="pre">PKG_LOCALSRCS</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-name"><code class="docutils literal notranslate"><span class="pre">PKG_NAME</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-revision"><code class="docutils literal notranslate"><span class="pre">PKG_REVISION</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-site"><code class="docutils literal notranslate"><span class="pre">PKG_SITE</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-version"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#env-prefix"><code class="docutils literal notranslate"><span class="pre">PREFIX</span></code></a></li>
+<li><a class="reference internal" href="#env-prefixed-host-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_HOST_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-prefixed-staging-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_STAGING_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-prefixed-target-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_TARGET_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-build-id"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-build-variant"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-clean"><code class="docutils literal notranslate"><span class="pre">RELENG_CLEAN</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-debug"><code class="docutils literal notranslate"><span class="pre">RELENG_DEBUG</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-devmode"><code class="docutils literal notranslate"><span class="pre">RELENG_DEVMODE</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-distclean"><code class="docutils literal notranslate"><span class="pre">RELENG_DISTCLEAN</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-exec"><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-force"><code class="docutils literal notranslate"><span class="pre">RELENG_FORCE</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-host-os-linux"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_LINUX</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-host-os-macos"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-host-os-windows"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-input-action"><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-localsrcs"><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-mrproper"><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-profiles"><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-query"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-rebuild"><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-reconfigure"><code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-reinstall"><code class="docutils literal notranslate"><span class="pre">RELENG_REINSTALL</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-release"><code class="docutils literal notranslate"><span class="pre">RELENG_RELEASE</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-script"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-script-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-target-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_TARGET_PKG</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-verbose"><code class="docutils literal notranslate"><span class="pre">RELENG_VERBOSE</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-version"><code class="docutils literal notranslate"><span class="pre">RELENG_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#env-root-dir"><code class="docutils literal notranslate"><span class="pre">ROOT_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-staging-bin-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_BIN_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-staging-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-staging-include-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_INCLUDE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-staging-lib-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_LIB_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-staging-share-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_SHARE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-symbols-dir"><code class="docutils literal notranslate"><span class="pre">SYMBOLS_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-target-bin-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_BIN_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-target-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-target-include-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_INCLUDE_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-target-lib-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_LIB_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-target-share-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_SHARE_DIR</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#package-specific-variables">Package-specific variables</a><ul>
-<li><a class="reference internal" href="#pkg-var-build-dir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_DIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-build-output-dir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_OUTPUT_DIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-defdir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_DEFDIR</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-name"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_NAME</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-revision"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_REVISION</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-version"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-var-build-dir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-var-output-dir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_OUTPUT_DIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-var-defdir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_DEFDIR</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-var-name"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_NAME</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-var-revision"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_REVISION</span></code></a></li>
+<li><a class="reference internal" href="#env-pkg-var-version"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_VERSION</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#script-only-variables">Script-only variables</a><ul>
-<li><a class="reference internal" href="#releng-generated-licenses"><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_LICENSES</span></code></a></li>
-<li><a class="reference internal" href="#releng-generated-sboms"><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_SBOMS</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-generated-licenses"><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_LICENSES</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-generated-sboms"><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_SBOMS</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#other-variables">Other variables</a><ul>
-<li><a class="reference internal" href="#releng-assets-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-assets-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR=&lt;dir&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-build-id-set"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID=&lt;id&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-build-id-no-implicit"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID_NO_IMPLICIT=1</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-build-id-no-implicit"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID_NO_IMPLICIT=1</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-build-variant-set"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT=&lt;variant&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-cache-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-delayed-start"><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code></a></li>
-<li><a class="reference internal" href="#releng-dl-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-global-output-container-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-global-output-container-no-images"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code></a></li>
-<li><a class="reference internal" href="#releng-ignore-running-as-root"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code></a></li>
-<li><a class="reference internal" href="#releng-ignore-unknown-args"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code></a></li>
-<li><a class="reference internal" href="#releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-images-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-output-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-parallel-level"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code></a></li>
-<li><a class="reference internal" href="#releng-quirks"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code></a></li>
-<li><a class="reference internal" href="#tool-overrides">Tool overrides</a></li>
+<li><a class="reference internal" href="#env-releng-cache-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-delayed-start"><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-dl-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-global-out-container-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-global-out-container-no-images"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-ignore-running-as-root"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-ignore-unknown-args"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-images-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-out-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-parallel-level"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-quirks"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-tool-overrides">Tool overrides</a></li>
 </ul>
 </li>
 </ul>
@@ -1805,6 +1807,8 @@ Consider the following example:</p>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../_static/translations.js?v=9bf55d28"></script>
     </body>

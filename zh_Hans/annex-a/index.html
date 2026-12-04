@@ -9,6 +9,7 @@
         <title>附件 A — 快速参考 - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -442,6 +444,7 @@ releng-tool project.</p>
 <a class="reference internal" href="../guides/arguments/#action-lint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">lint</span></code></span></a>
 <a class="reference internal" href="../guides/arguments/#action-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></span></a>
 <a class="reference internal" href="../guides/arguments/#action-patch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">patch</span></code></span></a>
+<a class="reference internal" href="../guides/arguments/#action-prerequisites"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code></span></a>
 <a class="reference internal" href="../guides/arguments/#action-printpkgs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code></span></a>
 <a class="reference internal" href="../guides/arguments/#action-printvars"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></span></a>
 <a class="reference internal" href="../guides/arguments/#action-punch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">punch</span></code></span></a>
@@ -681,6 +684,8 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-force-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code></span></a> = '&lt;revision&gt;'
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-git-config"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code></span></a> = {'FOO': 'BAR'}
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-git-depth"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_DEPTH</span></code></span></a> = int # &gt;= 0
+<a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-git-object-format"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_OBJECT_FORMAT</span></code></span></a> = '&lt;format&gt;'
+  └── sha1, sha256
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-git-refspecs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code></span></a> = ['&lt;refspec&gt;'] # e.g. pull
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-git-submodules"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code></span></a> = bool
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-git-verify-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_VERIFY_REVISION</span></code></span></a> = bool
@@ -881,6 +886,8 @@ releng-tool (may vary per context):</p>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

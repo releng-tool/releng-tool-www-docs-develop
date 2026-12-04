@@ -9,6 +9,7 @@
         <title>Arguments - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -438,8 +440,8 @@ steps are to be performed.</p>
 <section id="global-actions">
 <h2>Global actions<a class="headerlink" href="#global-actions" title="Link to this heading">¶</a></h2>
 <p>The following outlines available global actions:</p>
-<section id="clean">
-<span id="action-clean"></span><h3><code class="docutils literal notranslate"><span class="pre">clean</span></code><a class="headerlink" href="#clean" title="Link to this heading">¶</a></h3>
+<section id="action-clean">
+<span id="clean"></span><h3><code class="docutils literal notranslate"><span class="pre">clean</span></code><a class="headerlink" href="#action-clean" title="Link to this heading">¶</a></h3>
 <p>Removes content such as extracted archives, built libraries and more.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>clean
 </pre></div>
@@ -449,8 +451,8 @@ steps are to be performed.</p>
 <a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a>, <a class="reference internal" href="#action-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></span></a> and
 <a class="reference internal" href="#action-pkg-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code></span></a> actions.</p>
 </section>
-<section id="distclean">
-<span id="action-distclean"></span><h3><code class="docutils literal notranslate"><span class="pre">distclean</span></code><a class="headerlink" href="#distclean" title="Link to this heading">¶</a></h3>
+<section id="action-distclean">
+<span id="distclean"></span><h3><code class="docutils literal notranslate"><span class="pre">distclean</span></code><a class="headerlink" href="#action-distclean" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.</span></p>
 </div>
@@ -465,16 +467,16 @@ any mode file flags which may be set.</p>
 <a class="reference internal" href="#action-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">clean</span></code></span></a>, <a class="reference internal" href="#action-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></span></a> and
 <a class="reference internal" href="#action-pkg-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code></span></a> actions.</p>
 </section>
-<section id="extract">
-<span id="action-extract"></span><h3><code class="docutils literal notranslate"><span class="pre">extract</span></code><a class="headerlink" href="#extract" title="Link to this heading">¶</a></h3>
+<section id="action-extract">
+<span id="extract"></span><h3><code class="docutils literal notranslate"><span class="pre">extract</span></code><a class="headerlink" href="#action-extract" title="Link to this heading">¶</a></h3>
 <p>All packages will be processed up to the extraction phase (inclusive).</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>extract
 </pre></div>
 </div>
 <p>See also the <a class="reference internal" href="#action-pkg-extract"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-extract</span></code></span></a> action.</p>
 </section>
-<section id="fetch">
-<span id="action-fetch"></span><h3><code class="docutils literal notranslate"><span class="pre">fetch</span></code><a class="headerlink" href="#fetch" title="Link to this heading">¶</a></h3>
+<section id="action-fetch">
+<span id="fetch"></span><h3><code class="docutils literal notranslate"><span class="pre">fetch</span></code><a class="headerlink" href="#action-fetch" title="Link to this heading">¶</a></h3>
 <p>All packages will be processed up to the fetch phase (inclusive).</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>fetch
 </pre></div>
@@ -493,8 +495,8 @@ argument.</p>
 <a class="reference internal" href="#action-fetch-full"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code></span></a> action and the
 <a class="reference internal" href="#action-pkg-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></span></a> action.</p>
 </section>
-<section id="fetch-full">
-<span id="action-fetch-full"></span><h3><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code><a class="headerlink" href="#fetch-full" title="Link to this heading">¶</a></h3>
+<section id="action-fetch-full">
+<span id="fetch-full"></span><h3><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code><a class="headerlink" href="#action-fetch-full" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
@@ -507,8 +509,8 @@ Cargo dependencies).</p>
 <p>See also the <a class="reference internal" href="#action-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fetch</span></code></span></a> and
 <a class="reference internal" href="#action-pkg-fetch-full"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch-full</span></code></span></a> actions.</p>
 </section>
-<section id="init">
-<span id="action-init"></span><h3><code class="docutils literal notranslate"><span class="pre">init</span></code><a class="headerlink" href="#init" title="Link to this heading">¶</a></h3>
+<section id="action-init">
+<span id="init"></span><h3><code class="docutils literal notranslate"><span class="pre">init</span></code><a class="headerlink" href="#action-init" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.</span></p>
 </div>
@@ -517,8 +519,8 @@ Cargo dependencies).</p>
 </pre></div>
 </div>
 </section>
-<section id="licenses">
-<span id="action-licenses"></span><h3><code class="docutils literal notranslate"><span class="pre">licenses</span></code><a class="headerlink" href="#licenses" title="Link to this heading">¶</a></h3>
+<section id="action-licenses">
+<span id="licenses"></span><h3><code class="docutils literal notranslate"><span class="pre">licenses</span></code><a class="headerlink" href="#action-licenses" title="Link to this heading">¶</a></h3>
 <p>A request to generate all license information for the project.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>licenses
 </pre></div>
@@ -527,8 +529,8 @@ Cargo dependencies).</p>
 packages. Therefore, packages will be fetched/extracted if not already done.</p>
 <p>See also the <a class="reference internal" href="#action-pkg-license"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-license</span></code></span></a> action.</p>
 </section>
-<section id="lint">
-<span id="action-lint"></span><h3><code class="docutils literal notranslate"><span class="pre">lint</span></code><a class="headerlink" href="#lint" title="Link to this heading">¶</a></h3>
+<section id="action-lint">
+<span id="lint"></span><h3><code class="docutils literal notranslate"><span class="pre">lint</span></code><a class="headerlink" href="#action-lint" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -543,8 +545,8 @@ with a <code class="docutils literal notranslate"><span class="pre">noqa</span><
 </div>
 <p>See also <a class="reference internal" href="../linting/"><span class="doc std std-doc">Linting</span></a> and the <a class="reference internal" href="#action-pkg-lint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code></span></a> action.</p>
 </section>
-<section id="mrproper">
-<span id="action-mrproper"></span><h3><code class="docutils literal notranslate"><span class="pre">mrproper</span></code><a class="headerlink" href="#mrproper" title="Link to this heading">¶</a></h3>
+<section id="action-mrproper">
+<span id="mrproper"></span><h3><code class="docutils literal notranslate"><span class="pre">mrproper</span></code><a class="headerlink" href="#action-mrproper" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.</span></p>
 </div>
@@ -559,16 +561,26 @@ which may be set. The <code class="docutils literal notranslate"><span class="pr
 <a class="reference internal" href="#action-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">clean</span></code></span></a>, <a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a> and
 <a class="reference internal" href="#action-pkg-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code></span></a> actions.</p>
 </section>
-<section id="patch">
-<span id="action-patch"></span><h3><code class="docutils literal notranslate"><span class="pre">patch</span></code><a class="headerlink" href="#patch" title="Link to this heading">¶</a></h3>
+<section id="action-patch">
+<span id="patch"></span><h3><code class="docutils literal notranslate"><span class="pre">patch</span></code><a class="headerlink" href="#action-patch" title="Link to this heading">¶</a></h3>
 <p>All packages will be processed up to the patch phase (inclusive).</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>patch
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../patching/"><span class="doc std std-doc">Patching</span></a> and the <a class="reference internal" href="#action-pkg-patch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code></span></a> action.</p>
 </section>
-<section id="printpkgs">
-<span id="action-printpkgs"></span><h3><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code><a class="headerlink" href="#printpkgs" title="Link to this heading">¶</a></h3>
+<section id="action-prerequisites">
+<span id="prerequisites"></span><h3><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code><a class="headerlink" href="#action-prerequisites" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Perform only prerequisites checks.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>prerequisites
+</pre></div>
+</div>
+</section>
+<section id="action-printpkgs">
+<span id="printpkgs"></span><h3><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code><a class="headerlink" href="#action-printpkgs" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.10.</span></p>
 </div>
@@ -577,8 +589,8 @@ which may be set. The <code class="docutils literal notranslate"><span class="pr
 </pre></div>
 </div>
 </section>
-<section id="printvars">
-<span id="action-printvars"></span><h3><code class="docutils literal notranslate"><span class="pre">printvars</span></code><a class="headerlink" href="#printvars" title="Link to this heading">¶</a></h3>
+<section id="action-printvars">
+<span id="printvars"></span><h3><code class="docutils literal notranslate"><span class="pre">printvars</span></code><a class="headerlink" href="#action-printvars" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -590,8 +602,8 @@ which may be set. The <code class="docutils literal notranslate"><span class="pr
 the active configuration/execution context.</p>
 <p>See also the <a class="reference internal" href="#action-pkg-printvars"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code></span></a> action.</p>
 </section>
-<section id="punch">
-<span id="action-punch"></span><h3><code class="docutils literal notranslate"><span class="pre">punch</span></code><a class="headerlink" href="#punch" title="Link to this heading">¶</a></h3>
+<section id="action-punch">
+<span id="punch"></span><h3><code class="docutils literal notranslate"><span class="pre">punch</span></code><a class="headerlink" href="#action-punch" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.2.</span></p>
 </div>
@@ -606,8 +618,8 @@ project when multiple packages have been updated.</p>
 </pre></div>
 </div>
 </section>
-<section id="query-query-var">
-<span id="action-query"></span><h3><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code><a class="headerlink" href="#query-query-var" title="Link to this heading">¶</a></h3>
+<section id="action-query">
+<span id="query-query-var"></span><h3><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code><a class="headerlink" href="#action-query" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.4.</span></p>
 </div>
@@ -617,8 +629,8 @@ project when multiple packages have been updated.</p>
 </div>
 <p>See also <a class="reference internal" href="../querying/"><span class="doc std std-doc">Querying</span></a> and the <a class="reference internal" href="#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">libfoo-query</span></code></span></a> action.</p>
 </section>
-<section id="sbom">
-<span id="action-sbom"></span><h3><code class="docutils literal notranslate"><span class="pre">sbom</span></code><a class="headerlink" href="#sbom" title="Link to this heading">¶</a></h3>
+<section id="action-sbom">
+<span id="sbom"></span><h3><code class="docutils literal notranslate"><span class="pre">sbom</span></code><a class="headerlink" href="#action-sbom" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
@@ -631,8 +643,8 @@ run. This action can be used to generate an SBOM without requiring a build.</p>
 <p>See also <a class="reference internal" href="#arg-sbom-format"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--sbom-format</span> <span class="pre">&lt;fmt&gt;</span></code></span></a> (argument) and
 <a class="reference internal" href="../configuration/#conf-sbom-format"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">sbom_format</span></code></span></a> (configuration).</p>
 </section>
-<section id="state">
-<span id="action-state"></span><h3><code class="docutils literal notranslate"><span class="pre">state</span></code><a class="headerlink" href="#state" title="Link to this heading">¶</a></h3>
+<section id="action-state">
+<span id="state"></span><h3><code class="docutils literal notranslate"><span class="pre">state</span></code><a class="headerlink" href="#action-state" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.17.</span></p>
 </div>
@@ -647,8 +659,8 @@ modes.</p>
 <section id="package-actions">
 <span id="id1"></span><h2>Package actions<a class="headerlink" href="#package-actions" title="Link to this heading">¶</a></h2>
 <p>The following outlines available package-specific actions:</p>
-<section id="pkg-var-build">
-<span id="action-pkg-build"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-build</span></code><a class="headerlink" href="#pkg-var-build" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-build">
+<span id="pkg-var-build"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-build</span></code><a class="headerlink" href="#action-pkg-build" title="Link to this heading">¶</a></h3>
 <p>Performs the build stage for the package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-build
 </pre></div>
@@ -658,8 +670,8 @@ If a package has any package dependencies, these dependencies will be
 processed before the specified package. If the provided package name does
 not exist, a notification will be generated.</p>
 </section>
-<section id="pkg-var-clean">
-<span id="action-pkg-clean"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code><a class="headerlink" href="#pkg-var-clean" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-clean">
+<span id="pkg-var-clean"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code><a class="headerlink" href="#action-pkg-clean" title="Link to this heading">¶</a></h3>
 <p>Cleans the build directory for package (if it exists).</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-clean
 </pre></div>
@@ -667,8 +679,8 @@ not exist, a notification will be generated.</p>
 <p>See also the <a class="reference internal" href="#action-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">clean</span></code></span></a> and
 <a class="reference internal" href="#action-pkg-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-distclean</span></code></span></a> actions.</p>
 </section>
-<section id="pkg-var-configure">
-<span id="action-pkg-configure"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-configure</span></code><a class="headerlink" href="#pkg-var-configure" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-configure">
+<span id="pkg-var-configure"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-configure</span></code><a class="headerlink" href="#action-pkg-configure" title="Link to this heading">¶</a></h3>
 <p>Performs the configure stage for the package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-configure
 </pre></div>
@@ -678,8 +690,8 @@ stage. If a package has any package dependencies, these dependencies will
 be processed before the specified package. If the provided package name
 does not exist, a notification will be generated.</p>
 </section>
-<section id="pkg-var-distclean">
-<span id="action-pkg-distclean"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-distclean</span></code><a class="headerlink" href="#pkg-var-distclean" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-distclean">
+<span id="pkg-var-distclean"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-distclean</span></code><a class="headerlink" href="#action-pkg-distclean" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.8.</span></p>
 </div>
@@ -692,8 +704,8 @@ or directory associated with the package.</p>
 <p>See also the <a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a> and
 <a class="reference internal" href="#action-pkg-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code></span></a> actions.</p>
 </section>
-<section id="pkg-var-exec-cmd-var">
-<span id="action-pkg-exec"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code><a class="headerlink" href="#pkg-var-exec-cmd-var" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-exec">
+<span id="pkg-var-exec-cmd-var"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code><a class="headerlink" href="#action-pkg-exec" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
@@ -711,7 +723,7 @@ directory without having to manually venture to a package's output
 directory. Packages will need to be processed to at least the patch stage
 before a provided command is issued.</p>
 <p>An example is as follows:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>libfoo-exec<span class="w"> </span><span class="s2">&quot;mycmd arg1 arg2&quot;</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>libfoo-exec<span class="w"> </span><span class="s2">"mycmd arg1 arg2"</span>
 </pre></div>
 </div>
 <p>Alternatively, arguments can be passed using the format:</p>
@@ -722,8 +734,8 @@ before a provided command is issued.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code></span></a> (environment) and
 <a class="reference internal" href="../script-helpers/#vars-releng-args"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng_args</span></code></span></a> (configuration).</p>
 </section>
-<section id="pkg-var-extract">
-<span id="action-pkg-extract"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-extract</span></code><a class="headerlink" href="#pkg-var-extract" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-extract">
+<span id="pkg-var-extract"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-extract</span></code><a class="headerlink" href="#action-pkg-extract" title="Link to this heading">¶</a></h3>
 <p>Performs the extraction stage for the package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-extract
 </pre></div>
@@ -733,8 +745,8 @@ If the provided package name does not exist, a notification will be
 generated.</p>
 <p>See also the <a class="reference internal" href="#action-extract"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">extract</span></code></span></a> action.</p>
 </section>
-<section id="pkg-var-fetch">
-<span id="action-pkg-fetch"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code><a class="headerlink" href="#pkg-var-fetch" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-fetch">
+<span id="pkg-var-fetch"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code><a class="headerlink" href="#action-pkg-fetch" title="Link to this heading">¶</a></h3>
 <p>Performs the fetch stage for the package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-fetch
 </pre></div>
@@ -745,8 +757,8 @@ generated.</p>
 <p>See also the <a class="reference internal" href="#action-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fetch</span></code></span></a> and
 <a class="reference internal" href="#action-pkg-fetch-full"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch-full</span></code></span></a> actions.</p>
 </section>
-<section id="pkg-var-fetch-full">
-<span id="action-pkg-fetch-full"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch-full</span></code><a class="headerlink" href="#pkg-var-fetch-full" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-fetch-full">
+<span id="pkg-var-fetch-full"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch-full</span></code><a class="headerlink" href="#action-pkg-fetch-full" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
@@ -761,8 +773,8 @@ generated.</p>
 <p>See also the <a class="reference internal" href="#action-fetch-full"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code></span></a> and
 <a class="reference internal" href="#action-pkg-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></span></a> actions.</p>
 </section>
-<section id="pkg-var-fresh">
-<span id="action-pkg-fresh"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fresh</span></code><a class="headerlink" href="#pkg-var-fresh" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-fresh">
+<span id="pkg-var-fresh"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fresh</span></code><a class="headerlink" href="#action-pkg-fresh" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.4.</span></p>
 </div>
@@ -776,8 +788,8 @@ before, it will be cleaned ahead of time to start fresh.</p>
 <p>If the provided package name does not exist, a notification will be
 generated.</p>
 </section>
-<section id="pkg-var-install">
-<span id="action-pkg-install"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-install</span></code><a class="headerlink" href="#pkg-var-install" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-install">
+<span id="pkg-var-install"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-install</span></code><a class="headerlink" href="#action-pkg-install" title="Link to this heading">¶</a></h3>
 <p>Performs the installation stage for the package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-install
 </pre></div>
@@ -787,8 +799,8 @@ stage. If a package has any package dependencies, these dependencies will
 be processed before the specified package. If the provided package name
 does not exist, a notification will be generated.</p>
 </section>
-<section id="pkg-var-license">
-<span id="action-pkg-license"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-license</span></code><a class="headerlink" href="#pkg-var-license" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-license">
+<span id="pkg-var-license"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-license</span></code><a class="headerlink" href="#action-pkg-license" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.8.</span></p>
 </div>
@@ -802,8 +814,8 @@ the package itself. Therefore, the package will be fetched/extracted if
 not already done.</p>
 <p>See also the <a class="reference internal" href="#action-licenses"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">licenses</span></code></span></a> action.</p>
 </section>
-<section id="pkg-var-lint">
-<span id="action-pkg-lint"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code><a class="headerlink" href="#pkg-var-lint" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-lint">
+<span id="pkg-var-lint"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code><a class="headerlink" href="#action-pkg-lint" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -813,8 +825,8 @@ not already done.</p>
 </div>
 <p>See also <a class="reference internal" href="../linting/"><span class="doc std std-doc">Linting</span></a> and the <a class="reference internal" href="#action-lint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">lint</span></code></span></a> action.</p>
 </section>
-<section id="pkg-var-patch">
-<span id="action-pkg-patch"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code><a class="headerlink" href="#pkg-var-patch" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-patch">
+<span id="pkg-var-patch"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code><a class="headerlink" href="#action-pkg-patch" title="Link to this heading">¶</a></h3>
 <p>Performs the patch stage for the package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-patch
 </pre></div>
@@ -823,8 +835,8 @@ not already done.</p>
 If the provided package name does not exist, a notification will be generated.</p>
 <p>See also <a class="reference internal" href="../patching/"><span class="doc std std-doc">Patching</span></a> and the <a class="reference internal" href="#action-patch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">patch</span></code></span></a> action.</p>
 </section>
-<section id="pkg-var-printvars">
-<span id="action-pkg-printvars"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code><a class="headerlink" href="#pkg-var-printvars" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-printvars">
+<span id="pkg-var-printvars"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code><a class="headerlink" href="#action-pkg-printvars" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -836,21 +848,21 @@ If the provided package name does not exist, a notification will be generated.</
 the active configuration/execution context.</p>
 <p>See also the <a class="reference internal" href="#action-printvars"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></span></a> action.</p>
 </section>
-<section id="pkg-var-query-query-var">
-<span id="action-pkg-query"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code><a class="headerlink" href="#pkg-var-query-query-var" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-query">
+<span id="pkg-var-query-query-var"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code><a class="headerlink" href="#action-pkg-query" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.4.</span></p>
 </div>
 <p>Invokes a query request for configuration information based on a specific
 package.</p>
 <p>For example, to query the output directory for <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>libfoo-query<span class="w"> </span><span class="s2">&quot;{BUILD_OUTPUT_DIR}&quot;</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>libfoo-query<span class="w"> </span><span class="s2">"{BUILD_OUTPUT_DIR}"</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../querying/"><span class="doc std std-doc">Querying</span></a> and the <a class="reference internal" href="#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span></code></span></a> action.</p>
 </section>
-<section id="pkg-var-rebuild">
-<span id="action-pkg-rebuild"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code><a class="headerlink" href="#pkg-var-rebuild" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-rebuild">
+<span id="pkg-var-rebuild"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code><a class="headerlink" href="#action-pkg-rebuild" title="Link to this heading">¶</a></h3>
 <p>Force a rebuild of a specific package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-rebuild
 </pre></div>
@@ -867,8 +879,8 @@ wishing to perform only the rebuild stage are recommended to use
 <a class="reference internal" href="../../getting-started/rebuilds/"><span class="doc std std-doc">understanding rebuilds</span></a> has been read to
 understand this action's effect.</p>
 </section>
-<section id="pkg-var-rebuild-only">
-<span id="action-pkg-rebuild-only"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code><a class="headerlink" href="#pkg-var-rebuild-only" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-rebuild-only">
+<span id="pkg-var-rebuild-only"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code><a class="headerlink" href="#action-pkg-rebuild-only" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
@@ -887,8 +899,8 @@ installation phase are recommended to use <code class="docutils literal notransl
 <a class="reference internal" href="../../getting-started/rebuilds/"><span class="doc std std-doc">understanding rebuilds</span></a> has been read to
 understand this action's effect.</p>
 </section>
-<section id="pkg-var-reconfigure">
-<span id="action-pkg-reconfigure"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code><a class="headerlink" href="#pkg-var-reconfigure" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-reconfigure">
+<span id="pkg-var-reconfigure"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code><a class="headerlink" href="#action-pkg-reconfigure" title="Link to this heading">¶</a></h3>
 <p>Force a re-configuration of a specific package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-rebuild-reconfigure
 </pre></div>
@@ -906,8 +918,8 @@ perform only the re-configuration stage are recommended to use
 <a class="reference internal" href="../../getting-started/rebuilds/"><span class="doc std std-doc">understanding rebuilds</span></a> has been read to
 understand this action's effect.</p>
 </section>
-<section id="pkg-var-reconfigure-only">
-<span id="action-pkg-reconfigure-only"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure-only</span></code><a class="headerlink" href="#pkg-var-reconfigure-only" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-reconfigure-only">
+<span id="pkg-var-reconfigure-only"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure-only</span></code><a class="headerlink" href="#action-pkg-reconfigure-only" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
@@ -927,8 +939,8 @@ recommended to use <code class="docutils literal notranslate"><span class="pre">
 <a class="reference internal" href="../../getting-started/rebuilds/"><span class="doc std std-doc">understanding rebuilds</span></a> has been read to
 understand this action's effect.</p>
 </section>
-<section id="pkg-var-reinstall">
-<span id="action-pkg-reinstall"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reinstall</span></code><a class="headerlink" href="#pkg-var-reinstall" title="Link to this heading">¶</a></h3>
+<section id="action-pkg-reinstall">
+<span id="pkg-var-reinstall"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reinstall</span></code><a class="headerlink" href="#action-pkg-reinstall" title="Link to this heading">¶</a></h3>
 <p>Force a re-installation of a specific package.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-reinstall
 </pre></div>
@@ -946,8 +958,8 @@ understand this action's effect.</p>
 <section id="option-arguments">
 <h2>Option arguments<a class="headerlink" href="#option-arguments" title="Link to this heading">¶</a></h2>
 <p>The following outlines available options:</p>
-<section id="assets-dir-dir-var">
-<span id="arg-assets-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#assets-dir-dir-var" title="Link to this heading">¶</a></h3>
+<section id="arg-assets-dir">
+<span id="assets-dir-dir-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#arg-assets-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
 </div>
@@ -961,8 +973,8 @@ or <code class="docutils literal notranslate"><span class="pre">--dl-dir</span><
 </div>
 <p>See also <a class="reference internal" href="../environment/#env-releng-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR</span></code></span></a>.</p>
 </section>
-<section id="build-id-id-var">
-<span id="arg-build-id"></span><h3><code class="docutils literal notranslate"><span class="pre">--build-id</span> <span class="pre">&lt;id&gt;</span></code><a class="headerlink" href="#build-id-id-var" title="Link to this heading">¶</a></h3>
+<section id="arg-build-id">
+<span id="build-id-id-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--build-id</span> <span class="pre">&lt;id&gt;</span></code><a class="headerlink" href="#arg-build-id" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
@@ -974,8 +986,8 @@ utilize for identify a given releng-tool run.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></span></a> and
 <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
 </section>
-<section id="build-variant-variant-var">
-<span id="arg-build-variant"></span><h3><code class="docutils literal notranslate"><span class="pre">--build-variant</span> <span class="pre">&lt;variant&gt;</span></code><a class="headerlink" href="#build-variant-variant-var" title="Link to this heading">¶</a></h3>
+<section id="arg-build-variant">
+<span id="build-variant-variant-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--build-variant</span> <span class="pre">&lt;variant&gt;</span></code><a class="headerlink" href="#arg-build-variant" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.3.</span></p>
 </div>
@@ -987,14 +999,14 @@ for identify a variant build.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-build-variant"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code></span></a> and
 <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
 </section>
-<section id="cache-dir-dir-var">
-<span id="arg-cache-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">--cache-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#cache-dir-dir-var" title="Link to this heading">¶</a></h3>
+<section id="arg-cache-dir">
+<span id="cache-dir-dir-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--cache-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#arg-cache-dir" title="Link to this heading">¶</a></h3>
 <p>Directory for distributed version control cache information (defaults to
 <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/cache</span></code>).</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-cache-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR</span></code></span></a>.</p>
 </section>
-<section id="config-file-var">
-<span id="arg-config"></span><h3><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">&lt;file&gt;</span></code><a class="headerlink" href="#config-file-var" title="Link to this heading">¶</a></h3>
+<section id="arg-config">
+<span id="config-file-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">&lt;file&gt;</span></code><a class="headerlink" href="#arg-config" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -1002,31 +1014,31 @@ for identify a variant build.</p>
 <p>See also <a class="reference internal" href="../tips/alternative-extensions/"><span class="doc std std-doc">alternative extensions</span></a> that
 may apply when detecting the default configuration file.</p>
 </section>
-<section id="debug">
-<span id="arg-debug"></span><h3><code class="docutils literal notranslate"><span class="pre">--debug</span></code><a class="headerlink" href="#debug" title="Link to this heading">¶</a></h3>
+<section id="arg-debug">
+<span id="debug"></span><h3><code class="docutils literal notranslate"><span class="pre">--debug</span></code><a class="headerlink" href="#arg-debug" title="Link to this heading">¶</a></h3>
 <p>Show debug-related messages.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-debug"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DEBUG</span></code></span></a>.</p>
 </section>
-<section id="debug-extended">
-<span id="arg-debug-extended"></span><h3><code class="docutils literal notranslate"><span class="pre">--debug-extended</span></code><a class="headerlink" href="#debug-extended" title="Link to this heading">¶</a></h3>
+<section id="arg-debug-extended">
+<span id="debug-extended"></span><h3><code class="docutils literal notranslate"><span class="pre">--debug-extended</span></code><a class="headerlink" href="#arg-debug-extended" title="Link to this heading">¶</a></h3>
 <p>Show extended debug-related messages, such as process execution arguments and
 environment variables.</p>
 </section>
-<section id="development-mode-var-d-mode-var">
-<span id="arg-development"></span><h3><code class="docutils literal notranslate"><span class="pre">--development</span> <span class="pre">[&lt;mode&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">[&lt;mode&gt;]</span></code><a class="headerlink" href="#development-mode-var-d-mode-var" title="Link to this heading">¶</a></h3>
+<section id="arg-development">
+<span id="development-mode-var-d-mode-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--development</span> <span class="pre">[&lt;mode&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">[&lt;mode&gt;]</span></code><a class="headerlink" href="#arg-development" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.13: </span>Support configurable modes.</p>
 </div>
 <p>Enables <a class="reference internal" href="../development-mode/"><span class="doc std std-doc">development mode</span></a>.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-devmode"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DEVMODE</span></code></span></a>.</p>
 </section>
-<section id="dl-dir-dir-var">
-<span id="arg-dl-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">--dl-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#dl-dir-dir-var" title="Link to this heading">¶</a></h3>
+<section id="arg-dl-dir">
+<span id="dl-dir-dir-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--dl-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#arg-dl-dir" title="Link to this heading">¶</a></h3>
 <p>Directory for download archives (defaults to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/dl</span></code>).</p>
 <p>See also <a class="reference internal" href="../environment/#env-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code></span></a> and <a class="reference internal" href="../environment/#env-releng-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR</span></code></span></a>.</p>
 </section>
-<section id="force-f">
-<span id="arg-force"></span><h3><code class="docutils literal notranslate"><span class="pre">--force</span></code>, <code class="docutils literal notranslate"><span class="pre">-F</span></code><a class="headerlink" href="#force-f" title="Link to this heading">¶</a></h3>
+<section id="arg-force">
+<span id="force-f"></span><h3><code class="docutils literal notranslate"><span class="pre">--force</span></code>, <code class="docutils literal notranslate"><span class="pre">-F</span></code><a class="headerlink" href="#arg-force" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.11.</span></p>
 </div>
@@ -1040,12 +1052,12 @@ will have their cache files deleted to be re-fetched.</p></li>
 </ul>
 <p>See also <a class="reference internal" href="../environment/#env-releng-force"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_FORCE</span></code></span></a>.</p>
 </section>
-<section id="help-h">
-<span id="arg-help"></span><h3><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">-h</span></code><a class="headerlink" href="#help-h" title="Link to this heading">¶</a></h3>
+<section id="arg-help">
+<span id="help-h"></span><h3><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">-h</span></code><a class="headerlink" href="#arg-help" title="Link to this heading">¶</a></h3>
 <p>Show a list of all arguments available by releng-tool.</p>
 </section>
-<section id="images-dir-dir-var">
-<span id="arg-images-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">--images-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#images-dir-dir-var" title="Link to this heading">¶</a></h3>
+<section id="arg-images-dir">
+<span id="images-dir-dir-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--images-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#arg-images-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -1053,8 +1065,8 @@ will have their cache files deleted to be re-fetched.</p></li>
 <p>See also <a class="reference internal" href="../environment/#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a> and
 <a class="reference internal" href="../environment/#env-releng-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code></span></a>.</p>
 </section>
-<section id="jobs-jobs-var-j-jobs-var">
-<span id="arg-jobs"></span><h3><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">&lt;jobs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-j</span> <span class="pre">&lt;jobs&gt;</span></code><a class="headerlink" href="#jobs-jobs-var-j-jobs-var" title="Link to this heading">¶</a></h3>
+<section id="arg-jobs">
+<span id="jobs-jobs-var-j-jobs-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">&lt;jobs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-j</span> <span class="pre">&lt;jobs&gt;</span></code><a class="headerlink" href="#arg-jobs" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.9: </span>Added support for negative jobs.</p>
 </div>
@@ -1063,8 +1075,8 @@ will have their cache files deleted to be re-fetched.</p></li>
 provided value from the automatic job detection count (to a minimum of one).</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-parallel-level"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL</span></code></span></a>.</p>
 </section>
-<section id="local-sources-pkg-var-dir-var-l-pkg-var-dir-var">
-<span id="arg-local-sources"></span><h3><code class="docutils literal notranslate"><span class="pre">--local-sources</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-L</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code><a class="headerlink" href="#local-sources-pkg-var-dir-var-l-pkg-var-dir-var" title="Link to this heading">¶</a></h3>
+<section id="arg-local-sources">
+<span id="local-sources-pkg-var-dir-var-l-pkg-var-dir-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--local-sources</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-L</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code><a class="headerlink" href="#arg-local-sources" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.13: </span>Support configurable packages and directories.</p>
 </div>
@@ -1079,8 +1091,8 @@ argument multiple times to override the local-sources configuration. If
 a package-specific override is provided, sources for that package will be
 looked for inside the provided path.</p>
 </section>
-<section id="nocolorout">
-<span id="arg-nocolorout"></span><h3><code class="docutils literal notranslate"><span class="pre">--nocolorout</span></code><a class="headerlink" href="#nocolorout" title="Link to this heading">¶</a></h3>
+<section id="arg-nocolorout">
+<span id="nocolorout"></span><h3><code class="docutils literal notranslate"><span class="pre">--nocolorout</span></code><a class="headerlink" href="#arg-nocolorout" title="Link to this heading">¶</a></h3>
 <p>Explicitly disable colorized output.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -1095,8 +1107,8 @@ looked for inside the provided path.</p>
 running environment.</p>
 </div>
 </section>
-<section id="only-mirror">
-<span id="arg-only-mirror"></span><h3><code class="docutils literal notranslate"><span class="pre">--only-mirror</span></code><a class="headerlink" href="#only-mirror" title="Link to this heading">¶</a></h3>
+<section id="arg-only-mirror">
+<span id="only-mirror"></span><h3><code class="docutils literal notranslate"><span class="pre">--only-mirror</span></code><a class="headerlink" href="#arg-only-mirror" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
 </div>
@@ -1107,13 +1119,13 @@ using their package-defined site. If a developer wishes to enforce a build
 to only download external packages from the configured mirror, this option
 can be provided when invoking releng-tool.</p>
 </section>
-<section id="out-dir-dir-var">
-<span id="arg-out-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">--out-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#out-dir-dir-var" title="Link to this heading">¶</a></h3>
+<section id="arg-out-dir">
+<span id="out-dir-dir-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--out-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#arg-out-dir" title="Link to this heading">¶</a></h3>
 <p>Directory for output (builds, images, etc.; defaults to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output</span></code>).</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-out-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR</span></code></span></a>.</p>
 </section>
-<section id="profile-profile-var-p-profile-var">
-<span id="arg-profile"></span><h3><code class="docutils literal notranslate"><span class="pre">--profile</span> <span class="pre">[&lt;profile&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-P</span> <span class="pre">[&lt;profile&gt;]</span></code><a class="headerlink" href="#profile-profile-var-p-profile-var" title="Link to this heading">¶</a></h3>
+<section id="arg-profile">
+<span id="profile-profile-var-p-profile-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--profile</span> <span class="pre">[&lt;profile&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-P</span> <span class="pre">[&lt;profile&gt;]</span></code><a class="headerlink" href="#arg-profile" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.5.</span></p>
 </div>
@@ -1125,15 +1137,15 @@ semicolon (<code class="docutils literal notranslate"><span class="pre">;</span>
 <p>See also <a class="reference internal" href="../environment/#env-releng-profiles"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code></span></a>, <a class="reference internal" href="../profile/"><span class="doc std std-doc">build profile</span></a>
 and <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
 </section>
-<section id="quiet">
-<span id="arg-quiet"></span><h3><code class="docutils literal notranslate"><span class="pre">--quiet</span></code><a class="headerlink" href="#quiet" title="Link to this heading">¶</a></h3>
+<section id="arg-quiet">
+<span id="quiet"></span><h3><code class="docutils literal notranslate"><span class="pre">--quiet</span></code><a class="headerlink" href="#arg-quiet" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.10.</span></p>
 </div>
 <p>Enable a quiet output.</p>
 </section>
-<section id="quirk-quirk-id-var">
-<span id="arg-quirk"></span><h3><code class="docutils literal notranslate"><span class="pre">--quirk</span> <span class="pre">&lt;quirk-id&gt;</span></code><a class="headerlink" href="#quirk-quirk-id-var" title="Link to this heading">¶</a></h3>
+<section id="arg-quirk">
+<span id="quirk-quirk-id-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--quirk</span> <span class="pre">&lt;quirk-id&gt;</span></code><a class="headerlink" href="#arg-quirk" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.4.</span></p>
 </div>
@@ -1141,16 +1153,16 @@ and <a class="reference internal" href="../tips/passthrough-options/"><span clas
 process. This option can be used multiple times to apply multiple quirks.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-quirks"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS</span></code></span></a>.</p>
 </section>
-<section id="relaxed-args">
-<span id="arg-relaxed-args"></span><h3><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code><a class="headerlink" href="#relaxed-args" title="Link to this heading">¶</a></h3>
+<section id="arg-relaxed-args">
+<span id="relaxed-args"></span><h3><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code><a class="headerlink" href="#arg-relaxed-args" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
 <p>Do not throw an error when releng-tool is provided unknown arguments.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-ignore-unknown-args"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS</span></code></span></a>.</p>
 </section>
-<section id="release">
-<span id="arg-release"></span><h3><code class="docutils literal notranslate"><span class="pre">--release</span></code><a class="headerlink" href="#release" title="Link to this heading">¶</a></h3>
+<section id="arg-release">
+<span id="release"></span><h3><code class="docutils literal notranslate"><span class="pre">--release</span></code><a class="headerlink" href="#arg-release" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
 </div>
@@ -1159,14 +1171,14 @@ sanity check certain configurations are not used for a run that is expected
 to produce a release.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-release"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_RELEASE</span></code></span></a>.</p>
 </section>
-<section id="root-dir-dir-var-r-dir-var">
-<span id="arg-root-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">--root-dir</span> <span class="pre">&lt;dir&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-R</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#root-dir-dir-var-r-dir-var" title="Link to this heading">¶</a></h3>
+<section id="arg-root-dir">
+<span id="root-dir-dir-var-r-dir-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--root-dir</span> <span class="pre">&lt;dir&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-R</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#arg-root-dir" title="Link to this heading">¶</a></h3>
 <p>Directory to process a releng-tool project. By default, the root directory is
 configured to the working directory.</p>
 <p>See also <a class="reference internal" href="../environment/#env-root-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ROOT_DIR</span></code></span></a>.</p>
 </section>
-<section id="sbom-format-fmt-var">
-<span id="arg-sbom-format"></span><h3><code class="docutils literal notranslate"><span class="pre">--sbom-format</span> <span class="pre">&lt;fmt&gt;</span></code><a class="headerlink" href="#sbom-format-fmt-var" title="Link to this heading">¶</a></h3>
+<section id="arg-sbom-format">
+<span id="sbom-format-fmt-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--sbom-format</span> <span class="pre">&lt;fmt&gt;</span></code><a class="headerlink" href="#arg-sbom-format" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
@@ -1216,40 +1228,40 @@ Multiple formats can be provided (comma-separated).</p>
 <p>See also <a class="reference internal" href="#action-sbom"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></span></a> (action) and <a class="reference internal" href="../configuration/#conf-sbom-format"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">sbom_format</span></code></span></a>
 (configuration).</p>
 </section>
-<section id="success-exit-code-code-var">
-<span id="arg-success-exit-code"></span><h3><code class="docutils literal notranslate"><span class="pre">--success-exit-code</span> <span class="pre">&lt;code&gt;</span></code><a class="headerlink" href="#success-exit-code-code-var" title="Link to this heading">¶</a></h3>
+<section id="arg-success-exit-code">
+<span id="success-exit-code-code-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--success-exit-code</span> <span class="pre">&lt;code&gt;</span></code><a class="headerlink" href="#arg-success-exit-code" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.8.</span></p>
 </div>
 <p>Allows overriding the exit code reported on a successful run. By default, a
 successful run will have an exit code of <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
 </section>
-<section id="verbose-v">
-<span id="arg-verbose"></span><h3><code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">-V</span></code><a class="headerlink" href="#verbose-v" title="Link to this heading">¶</a></h3>
+<section id="arg-verbose">
+<span id="verbose-v"></span><h3><code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">-V</span></code><a class="headerlink" href="#arg-verbose" title="Link to this heading">¶</a></h3>
 <p>Show additional messages.</p>
 <p>See also <a class="reference internal" href="../environment/#env-releng-verbose"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_VERBOSE</span></code></span></a>.</p>
 </section>
-<section id="version">
-<span id="arg-version"></span><h3><code class="docutils literal notranslate"><span class="pre">--version</span></code><a class="headerlink" href="#version" title="Link to this heading">¶</a></h3>
+<section id="arg-version">
+<span id="version"></span><h3><code class="docutils literal notranslate"><span class="pre">--version</span></code><a class="headerlink" href="#arg-version" title="Link to this heading">¶</a></h3>
 <p>Show releng-tool's version.</p>
 </section>
-<section id="werror-werror">
-<span id="arg-werror"></span><h3><code class="docutils literal notranslate"><span class="pre">--werror</span></code>, <code class="docutils literal notranslate"><span class="pre">-Werror</span></code><a class="headerlink" href="#werror-werror" title="Link to this heading">¶</a></h3>
+<section id="arg-werror">
+<span id="werror-werror"></span><h3><code class="docutils literal notranslate"><span class="pre">--werror</span></code>, <code class="docutils literal notranslate"><span class="pre">-Werror</span></code><a class="headerlink" href="#arg-werror" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
 <p>Treat warnings from releng-tool as errors.</p>
 </section>
 </section>
-<section id="variable-injection">
-<span id="arg-variable-injection"></span><h2>Variable injection<a class="headerlink" href="#variable-injection" title="Link to this heading">¶</a></h2>
+<section id="arg-variable-injection">
+<span id="variable-injection"></span><h2>Variable injection<a class="headerlink" href="#arg-variable-injection" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
 <p>Users can override a select set of variables by defining them in the command
 line arguments. For example, consider a project that defines a <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>
 package with a version <code class="docutils literal notranslate"><span class="pre">1.0</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.0&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.0'</span>
 </pre></div>
 </div>
 <p>If a user wants to override this a run with <code class="docutils literal notranslate"><span class="pre">1.1</span></code>, the following can be used:</p>
@@ -1321,79 +1333,80 @@ package with a version <code class="docutils literal notranslate"><span class="p
             <ul>
 <li><a class="reference internal" href="#">Arguments</a><ul>
 <li><a class="reference internal" href="#global-actions">Global actions</a><ul>
-<li><a class="reference internal" href="#clean"><code class="docutils literal notranslate"><span class="pre">clean</span></code></a></li>
-<li><a class="reference internal" href="#distclean"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></a></li>
-<li><a class="reference internal" href="#extract"><code class="docutils literal notranslate"><span class="pre">extract</span></code></a></li>
-<li><a class="reference internal" href="#fetch"><code class="docutils literal notranslate"><span class="pre">fetch</span></code></a></li>
-<li><a class="reference internal" href="#fetch-full"><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code></a></li>
-<li><a class="reference internal" href="#init"><code class="docutils literal notranslate"><span class="pre">init</span></code></a></li>
-<li><a class="reference internal" href="#licenses"><code class="docutils literal notranslate"><span class="pre">licenses</span></code></a></li>
-<li><a class="reference internal" href="#lint"><code class="docutils literal notranslate"><span class="pre">lint</span></code></a></li>
-<li><a class="reference internal" href="#mrproper"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></a></li>
-<li><a class="reference internal" href="#patch"><code class="docutils literal notranslate"><span class="pre">patch</span></code></a></li>
-<li><a class="reference internal" href="#printpkgs"><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code></a></li>
-<li><a class="reference internal" href="#printvars"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></a></li>
-<li><a class="reference internal" href="#punch"><code class="docutils literal notranslate"><span class="pre">punch</span></code></a></li>
-<li><a class="reference internal" href="#query-query-var"><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
-<li><a class="reference internal" href="#sbom"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></a></li>
-<li><a class="reference internal" href="#state"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
+<li><a class="reference internal" href="#action-clean"><code class="docutils literal notranslate"><span class="pre">clean</span></code></a></li>
+<li><a class="reference internal" href="#action-distclean"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></a></li>
+<li><a class="reference internal" href="#action-extract"><code class="docutils literal notranslate"><span class="pre">extract</span></code></a></li>
+<li><a class="reference internal" href="#action-fetch"><code class="docutils literal notranslate"><span class="pre">fetch</span></code></a></li>
+<li><a class="reference internal" href="#action-fetch-full"><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code></a></li>
+<li><a class="reference internal" href="#action-init"><code class="docutils literal notranslate"><span class="pre">init</span></code></a></li>
+<li><a class="reference internal" href="#action-licenses"><code class="docutils literal notranslate"><span class="pre">licenses</span></code></a></li>
+<li><a class="reference internal" href="#action-lint"><code class="docutils literal notranslate"><span class="pre">lint</span></code></a></li>
+<li><a class="reference internal" href="#action-mrproper"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></a></li>
+<li><a class="reference internal" href="#action-patch"><code class="docutils literal notranslate"><span class="pre">patch</span></code></a></li>
+<li><a class="reference internal" href="#action-prerequisites"><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code></a></li>
+<li><a class="reference internal" href="#action-printpkgs"><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code></a></li>
+<li><a class="reference internal" href="#action-printvars"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></a></li>
+<li><a class="reference internal" href="#action-punch"><code class="docutils literal notranslate"><span class="pre">punch</span></code></a></li>
+<li><a class="reference internal" href="#action-query"><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
+<li><a class="reference internal" href="#action-sbom"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></a></li>
+<li><a class="reference internal" href="#action-state"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#package-actions">Package actions</a><ul>
-<li><a class="reference internal" href="#pkg-var-build"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-build</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-clean"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-configure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-configure</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-distclean"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-distclean</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-exec-cmd-var"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-extract"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-extract</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-fetch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-fetch-full"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch-full</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-fresh"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fresh</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-install"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-install</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-license"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-license</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-lint"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-patch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-printvars"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-query-query-var"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-rebuild"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-rebuild-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-reconfigure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-reconfigure-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure-only</span></code></a></li>
-<li><a class="reference internal" href="#pkg-var-reinstall"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reinstall</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-build"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-build</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-clean"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-configure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-configure</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-distclean"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-distclean</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-exec"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-extract"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-extract</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-fetch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-fetch-full"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch-full</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-fresh"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fresh</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-install"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-install</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-license"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-license</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-lint"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-patch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-printvars"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-query"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-rebuild"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-rebuild-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-reconfigure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-reconfigure-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure-only</span></code></a></li>
+<li><a class="reference internal" href="#action-pkg-reinstall"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reinstall</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#option-arguments">Option arguments</a><ul>
-<li><a class="reference internal" href="#assets-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#build-id-id-var"><code class="docutils literal notranslate"><span class="pre">--build-id</span> <span class="pre">&lt;id&gt;</span></code></a></li>
-<li><a class="reference internal" href="#build-variant-variant-var"><code class="docutils literal notranslate"><span class="pre">--build-variant</span> <span class="pre">&lt;variant&gt;</span></code></a></li>
-<li><a class="reference internal" href="#cache-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--cache-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#config-file-var"><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">&lt;file&gt;</span></code></a></li>
-<li><a class="reference internal" href="#debug"><code class="docutils literal notranslate"><span class="pre">--debug</span></code></a></li>
-<li><a class="reference internal" href="#debug-extended"><code class="docutils literal notranslate"><span class="pre">--debug-extended</span></code></a></li>
-<li><a class="reference internal" href="#development-mode-var-d-mode-var"><code class="docutils literal notranslate"><span class="pre">--development</span> <span class="pre">[&lt;mode&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">[&lt;mode&gt;]</span></code></a></li>
-<li><a class="reference internal" href="#dl-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--dl-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#force-f"><code class="docutils literal notranslate"><span class="pre">--force</span></code>, <code class="docutils literal notranslate"><span class="pre">-F</span></code></a></li>
-<li><a class="reference internal" href="#help-h"><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">-h</span></code></a></li>
-<li><a class="reference internal" href="#images-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--images-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#jobs-jobs-var-j-jobs-var"><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">&lt;jobs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-j</span> <span class="pre">&lt;jobs&gt;</span></code></a></li>
-<li><a class="reference internal" href="#local-sources-pkg-var-dir-var-l-pkg-var-dir-var"><code class="docutils literal notranslate"><span class="pre">--local-sources</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-L</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code></a></li>
-<li><a class="reference internal" href="#nocolorout"><code class="docutils literal notranslate"><span class="pre">--nocolorout</span></code></a></li>
-<li><a class="reference internal" href="#only-mirror"><code class="docutils literal notranslate"><span class="pre">--only-mirror</span></code></a></li>
-<li><a class="reference internal" href="#out-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--out-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#profile-profile-var-p-profile-var"><code class="docutils literal notranslate"><span class="pre">--profile</span> <span class="pre">[&lt;profile&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-P</span> <span class="pre">[&lt;profile&gt;]</span></code></a></li>
-<li><a class="reference internal" href="#quiet"><code class="docutils literal notranslate"><span class="pre">--quiet</span></code></a></li>
-<li><a class="reference internal" href="#quirk-quirk-id-var"><code class="docutils literal notranslate"><span class="pre">--quirk</span> <span class="pre">&lt;quirk-id&gt;</span></code></a></li>
-<li><a class="reference internal" href="#relaxed-args"><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code></a></li>
-<li><a class="reference internal" href="#release"><code class="docutils literal notranslate"><span class="pre">--release</span></code></a></li>
-<li><a class="reference internal" href="#root-dir-dir-var-r-dir-var"><code class="docutils literal notranslate"><span class="pre">--root-dir</span> <span class="pre">&lt;dir&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-R</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li><a class="reference internal" href="#sbom-format-fmt-var"><code class="docutils literal notranslate"><span class="pre">--sbom-format</span> <span class="pre">&lt;fmt&gt;</span></code></a></li>
-<li><a class="reference internal" href="#success-exit-code-code-var"><code class="docutils literal notranslate"><span class="pre">--success-exit-code</span> <span class="pre">&lt;code&gt;</span></code></a></li>
-<li><a class="reference internal" href="#verbose-v"><code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">-V</span></code></a></li>
-<li><a class="reference internal" href="#version"><code class="docutils literal notranslate"><span class="pre">--version</span></code></a></li>
-<li><a class="reference internal" href="#werror-werror"><code class="docutils literal notranslate"><span class="pre">--werror</span></code>, <code class="docutils literal notranslate"><span class="pre">-Werror</span></code></a></li>
+<li><a class="reference internal" href="#arg-assets-dir"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-build-id"><code class="docutils literal notranslate"><span class="pre">--build-id</span> <span class="pre">&lt;id&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-build-variant"><code class="docutils literal notranslate"><span class="pre">--build-variant</span> <span class="pre">&lt;variant&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-cache-dir"><code class="docutils literal notranslate"><span class="pre">--cache-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-config"><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">&lt;file&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-debug"><code class="docutils literal notranslate"><span class="pre">--debug</span></code></a></li>
+<li><a class="reference internal" href="#arg-debug-extended"><code class="docutils literal notranslate"><span class="pre">--debug-extended</span></code></a></li>
+<li><a class="reference internal" href="#arg-development"><code class="docutils literal notranslate"><span class="pre">--development</span> <span class="pre">[&lt;mode&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">[&lt;mode&gt;]</span></code></a></li>
+<li><a class="reference internal" href="#arg-dl-dir"><code class="docutils literal notranslate"><span class="pre">--dl-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-force"><code class="docutils literal notranslate"><span class="pre">--force</span></code>, <code class="docutils literal notranslate"><span class="pre">-F</span></code></a></li>
+<li><a class="reference internal" href="#arg-help"><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">-h</span></code></a></li>
+<li><a class="reference internal" href="#arg-images-dir"><code class="docutils literal notranslate"><span class="pre">--images-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-jobs"><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">&lt;jobs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-j</span> <span class="pre">&lt;jobs&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-local-sources"><code class="docutils literal notranslate"><span class="pre">--local-sources</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-L</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code></a></li>
+<li><a class="reference internal" href="#arg-nocolorout"><code class="docutils literal notranslate"><span class="pre">--nocolorout</span></code></a></li>
+<li><a class="reference internal" href="#arg-only-mirror"><code class="docutils literal notranslate"><span class="pre">--only-mirror</span></code></a></li>
+<li><a class="reference internal" href="#arg-out-dir"><code class="docutils literal notranslate"><span class="pre">--out-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-profile"><code class="docutils literal notranslate"><span class="pre">--profile</span> <span class="pre">[&lt;profile&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-P</span> <span class="pre">[&lt;profile&gt;]</span></code></a></li>
+<li><a class="reference internal" href="#arg-quiet"><code class="docutils literal notranslate"><span class="pre">--quiet</span></code></a></li>
+<li><a class="reference internal" href="#arg-quirk"><code class="docutils literal notranslate"><span class="pre">--quirk</span> <span class="pre">&lt;quirk-id&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-relaxed-args"><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code></a></li>
+<li><a class="reference internal" href="#arg-release"><code class="docutils literal notranslate"><span class="pre">--release</span></code></a></li>
+<li><a class="reference internal" href="#arg-root-dir"><code class="docutils literal notranslate"><span class="pre">--root-dir</span> <span class="pre">&lt;dir&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-R</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-sbom-format"><code class="docutils literal notranslate"><span class="pre">--sbom-format</span> <span class="pre">&lt;fmt&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-success-exit-code"><code class="docutils literal notranslate"><span class="pre">--success-exit-code</span> <span class="pre">&lt;code&gt;</span></code></a></li>
+<li><a class="reference internal" href="#arg-verbose"><code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">-V</span></code></a></li>
+<li><a class="reference internal" href="#arg-version"><code class="docutils literal notranslate"><span class="pre">--version</span></code></a></li>
+<li><a class="reference internal" href="#arg-werror"><code class="docutils literal notranslate"><span class="pre">--werror</span></code>, <code class="docutils literal notranslate"><span class="pre">-Werror</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#variable-injection">Variable injection</a></li>
+<li><a class="reference internal" href="#arg-variable-injection">Variable injection</a></li>
 </ul>
 </li>
 </ul>
@@ -1409,6 +1422,8 @@ package with a version <code class="docutils literal notranslate"><span class="p
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

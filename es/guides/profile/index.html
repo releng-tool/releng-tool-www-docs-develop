@@ -9,6 +9,7 @@
         <title>Profile - documentación de releng-tool -</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -444,29 +446,33 @@ conditional event should be performed. To continue with this example, if
 looking to add an additional package when using this profile tag, the following
 can be added in a project’s <code class="docutils literal notranslate"><span class="pre">releng-tool.rt</span></code> file:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extra_packages</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;example&#39;</span><span class="p">,</span>
+    <span class="s1">'example'</span><span class="p">,</span>
 <span class="p">]</span>
 
-<span class="k">if</span> <span class="s1">&#39;awesome-mode&#39;</span> <span class="ow">in</span> <span class="n">RELENG_PROFILES</span><span class="p">:</span>
-    <span class="n">extra_packages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;awesome-mods&#39;</span><span class="p">)</span>
+<span class="k">if</span> <span class="s1">'awesome-mode'</span> <span class="ow">in</span> <span class="n">RELENG_PROFILES</span><span class="p">:</span>
+    <span class="n">extra_packages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'awesome-mods'</span><span class="p">)</span>
 
 <span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;package-a&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;package-b&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;package-c&#39;</span><span class="p">,</span>
+        <span class="s1">'package-a'</span><span class="p">,</span>
+        <span class="s1">'package-b'</span><span class="p">,</span>
+        <span class="s1">'package-c'</span><span class="p">,</span>
         <span class="o">*</span><span class="n">extra_packages</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>Multiple profile tags can be provided as well:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">profile</span> <span class="n">awesome</span><span class="o">-</span><span class="n">mode</span> <span class="o">--</span><span class="n">profile</span> <span class="n">another</span><span class="o">-</span><span class="n">example</span>
- <span class="p">(</span><span class="ow">or</span><span class="p">)</span>
-<span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">profile</span> <span class="n">awesome</span><span class="o">-</span><span class="n">mode</span><span class="p">,</span><span class="n">another</span><span class="o">-</span><span class="n">example</span>
- <span class="p">(</span><span class="ow">or</span><span class="p">)</span>
-<span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">profile</span> <span class="s2">&quot;awesome-mode;another-example&quot;</span>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool --profile awesome-mode --profile another-example
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool --profile awesome-mode,another-example
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool --profile "awesome-mode;another-example"
 </pre></div>
 </div>
 <p>The script environment provides a list of known profile tags. However, if
@@ -545,6 +551,8 @@ equivalent:</p>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../_static/translations.js?v=f85f4cfb"></script>
     </body>

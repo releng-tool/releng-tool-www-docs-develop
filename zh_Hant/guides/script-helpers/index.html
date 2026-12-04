@@ -9,6 +9,7 @@
         <title>Script helpers - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -441,7 +443,7 @@ are listed below:</p>
 <p>Logs a debug message to standard out with a trailing new line. By default,
 debug messages will not be output to standard out unless the instance is
 configured with debugging enabled.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;this is a debug message&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">debug</span><span class="p">(</span><span class="s1">'this is a debug message'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -464,7 +466,7 @@ generating a formatted message</p></li>
 </div>
 <p>Logs an error message to standard error with a trailing new line and (if
 enabled) a red colorization.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">err</span><span class="p">(</span><span class="s1">&#39;this is an error message&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">err</span><span class="p">(</span><span class="s1">'this is an error message'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -492,7 +494,7 @@ generating a formatted message</p></li>
 </div>
 <p>Logs a hint message to standard out with a trailing new line and (if
 enabled) a cyan colorization.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hint</span><span class="p">(</span><span class="s1">&#39;this is a hint message&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hint</span><span class="p">(</span><span class="s1">'this is a hint message'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -516,7 +518,7 @@ generating a formatted message</p></li>
 <p><span class="versionmodified changed">Changed in version 2.10: </span>Added support for <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">expand</span></code>.</p>
 </div>
 <p>Logs a (normal) message to standard out with a trailing new line.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">log</span><span class="p">(</span><span class="s1">&#39;this is a message&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">log</span><span class="p">(</span><span class="s1">'this is a message'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -540,7 +542,7 @@ generating a formatted message</p></li>
 </div>
 <p>Logs a notification message to standard out with a trailing new line and (if
 enabled) an inverted colorization.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">note</span><span class="p">(</span><span class="s1">&#39;this is a note message&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">note</span><span class="p">(</span><span class="s1">'this is a note message'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -569,7 +571,7 @@ generating a formatted message</p></li>
 <p>Attempts to read one or more files provided to this call. For each file, it
 will be read and printed out to the standard output.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_cat</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_cat</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -615,16 +617,16 @@ system exit (<code class="docutils literal notranslate"><span class="pre">System
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># (stage)</span>
 <span class="c1"># my-file</span>
-<span class="n">releng_copy</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;my-file2&#39;</span><span class="p">)</span>
+<span class="n">releng_copy</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-file2'</span><span class="p">)</span>
 <span class="c1"># (stage)</span>
 <span class="c1"># my-file</span>
 <span class="c1"># my-file2</span>
-<span class="n">releng_copy</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory/&#39;</span><span class="p">)</span>
+<span class="n">releng_copy</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-directory/'</span><span class="p">)</span>
 <span class="c1"># (stage)</span>
 <span class="c1"># my-directory/my-file</span>
 <span class="c1"># my-file</span>
 <span class="c1"># my-file2</span>
-<span class="n">releng_copy</span><span class="p">(</span><span class="s1">&#39;my-directory/&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory2/&#39;</span><span class="p">)</span>
+<span class="n">releng_copy</span><span class="p">(</span><span class="s1">'my-directory/'</span><span class="p">,</span> <span class="s1">'my-directory2/'</span><span class="p">)</span>
 <span class="c1"># (stage)</span>
 <span class="c1"># my-directory/my-file</span>
 <span class="c1"># my-directory2/my-file</span>
@@ -679,16 +681,16 @@ for any reason, this call will issue a system exit (<code class="docutils litera
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># (stage)</span>
 <span class="c1"># my-file</span>
-<span class="n">releng_copy_into</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory&#39;</span><span class="p">)</span>
+<span class="n">releng_copy_into</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-directory'</span><span class="p">)</span>
 <span class="c1"># (stage)</span>
 <span class="c1"># my-directory/my-file</span>
 <span class="c1"># my-file</span>
-<span class="n">releng_copy_into</span><span class="p">(</span><span class="s1">&#39;my-directory&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory2&#39;</span><span class="p">)</span>
+<span class="n">releng_copy_into</span><span class="p">(</span><span class="s1">'my-directory'</span><span class="p">,</span> <span class="s1">'my-directory2'</span><span class="p">)</span>
 <span class="c1"># (stage)</span>
 <span class="c1"># my-directory/my-file</span>
 <span class="c1"># my-directory2/my-file</span>
 <span class="c1"># my-file</span>
-<span class="n">releng_copy_into</span><span class="p">(</span><span class="s1">&#39;my-directory&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory3&#39;</span><span class="p">,</span> <span class="n">nested</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">releng_copy_into</span><span class="p">(</span><span class="s1">'my-directory'</span><span class="p">,</span> <span class="s1">'my-directory3'</span><span class="p">,</span> <span class="n">nested</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># (stage)</span>
 <span class="c1"># my-directory/my-file</span>
 <span class="c1"># my-directory2/my-file</span>
@@ -725,10 +727,10 @@ has failed</p>
 <p>Ensures a provided variable is defined in the caller's global context.
 If not, the variable will be defined with the provided default value.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">val</span> <span class="o">=</span> <span class="n">releng_define</span><span class="p">(</span><span class="s1">&#39;MY_DEFINE&#39;</span><span class="p">,</span> <span class="s1">&#39;default-value&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">val</span> <span class="o">=</span> <span class="n">releng_define</span><span class="p">(</span><span class="s1">'MY_DEFINE'</span><span class="p">,</span> <span class="s1">'default-value'</span><span class="p">)</span>
 <span class="n">log</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="c1"># (or)</span>
-<span class="n">releng_define</span><span class="p">(</span><span class="s1">&#39;MY_DEFINE&#39;</span><span class="p">,</span> <span class="s1">&#39;default-value&#39;</span><span class="p">)</span>
+<span class="n">releng_define</span><span class="p">(</span><span class="s1">'MY_DEFINE'</span><span class="p">,</span> <span class="s1">'default-value'</span><span class="p">)</span>
 <span class="n">log</span><span class="p">(</span><span class="n">MY_DEFINE</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -763,13 +765,13 @@ be removed. A caller can also set <code class="docutils literal notranslate"><sp
 an already configured environment variable.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># get an environment variable</span>
-<span class="n">value</span> <span class="o">=</span> <span class="n">releng_env</span><span class="p">(</span><span class="s1">&#39;KEY&#39;</span><span class="p">)</span>
+<span class="n">value</span> <span class="o">=</span> <span class="n">releng_env</span><span class="p">(</span><span class="s1">'KEY'</span><span class="p">)</span>
 
 <span class="c1"># set an environment variable</span>
-<span class="n">releng_env</span><span class="p">(</span><span class="s1">&#39;KEY&#39;</span><span class="p">,</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">)</span>
+<span class="n">releng_env</span><span class="p">(</span><span class="s1">'KEY'</span><span class="p">,</span> <span class="s1">'VALUE'</span><span class="p">)</span>
 
 <span class="c1"># set an environment variable if it is not already set</span>
-<span class="n">releng_env</span><span class="p">(</span><span class="s1">&#39;KEY&#39;</span><span class="p">,</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">releng_env</span><span class="p">(</span><span class="s1">'KEY'</span><span class="p">,</span> <span class="s1">'VALUE'</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -825,7 +827,7 @@ critical flag is enabled (i.e. <code class="docutils literal notranslate"><span 
 examination. If a list is provided in the call argument <code class="docutils literal notranslate"><span class="pre">capture</span></code>, the
 list will be populated with the output provided from an invoked process.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_execute</span><span class="p">([</span><span class="s1">&#39;echo&#39;</span><span class="p">,</span> <span class="s1">&#39;$TEST&#39;</span><span class="p">],</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;TEST&#39;</span><span class="p">:</span> <span class="s1">&#39;this is a test&#39;</span><span class="p">})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_execute</span><span class="p">([</span><span class="s1">'echo'</span><span class="p">,</span> <span class="s1">'$TEST'</span><span class="p">],</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s1">'TEST'</span><span class="p">:</span> <span class="s1">'this is a test'</span><span class="p">})</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -882,7 +884,7 @@ caller can adjust the working directory of the executed command by
 explicitly setting the directory in <code class="docutils literal notranslate"><span class="pre">cwd</span></code>. The execution request will
 return the command's return code as well as any captured output.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rv</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">releng_execute_rv</span><span class="p">(</span><span class="s1">&#39;echo&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;2&#39;</span><span class="p">,</span> <span class="s1">&#39;3&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rv</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">releng_execute_rv</span><span class="p">(</span><span class="s1">'echo'</span><span class="p">,</span> <span class="s1">'1'</span><span class="p">,</span> <span class="s1">'2'</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">)</span>
 <span class="c1"># rv: 1</span>
 <span class="c1"># out: 1 2 3</span>
 </pre></div>
@@ -900,7 +902,7 @@ the original environment values and update select values which match in the
 updated environment request. When <code class="docutils literal notranslate"><span class="pre">env</span></code> and <code class="docutils literal notranslate"><span class="pre">env_update</span></code> are both
 provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated the options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
 instead of the original environment of the caller.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">releng_execute_rv</span><span class="p">(</span><span class="s1">&#39;echo&#39;</span><span class="p">,</span> <span class="s1">&#39;env-$TEST&#39;</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;TEST&#39;</span><span class="p">:</span> <span class="s1">&#39;test&#39;</span><span class="p">})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">releng_execute_rv</span><span class="p">(</span><span class="s1">'echo'</span><span class="p">,</span> <span class="s1">'env-$TEST'</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s1">'TEST'</span><span class="p">:</span> <span class="s1">'test'</span><span class="p">})</span>
 <span class="c1"># out: env-test</span>
 </pre></div>
 </div>
@@ -936,10 +938,10 @@ instead of the original environment of the caller.</p>
 <p>Allows a caller to verify the existence of a file on the file system. This
 call will return <code class="docutils literal notranslate"><span class="pre">True</span></code> if the path exists; <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_exists</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">):</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">&#39;the file exists&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_exists</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">):</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'the file exists'</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">&#39;the file does not exist&#39;</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'the file does not exist'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -970,7 +972,7 @@ be <code class="docutils literal notranslate"><span class="pre">1</span></code>.
 In any case, if the caller explicitly sets a code value, the provided code
 value will be used.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_exit</span><span class="p">(</span><span class="s1">&#39;there was an error performing this task&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_exit</span><span class="p">(</span><span class="s1">'there was an error performing this task'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1005,8 +1007,8 @@ duplicate entries.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="o">...</span>
 
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">&#39;MY_ENV&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;my-environment-variable&#39;</span>
-<span class="n">value</span> <span class="o">=</span> <span class="n">releng_expand</span><span class="p">(</span><span class="s1">&#39;$MY_ENV&#39;</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'MY_ENV'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'my-environment-variable'</span>
+<span class="n">value</span> <span class="o">=</span> <span class="n">releng_expand</span><span class="p">(</span><span class="s1">'$MY_ENV'</span><span class="p">)</span>
 <span class="n">log</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 <span class="c1"># will output: my-environment-variable</span>
 </pre></div>
@@ -1044,15 +1046,15 @@ will be relative to the caller's script, unless an absolute path is
 provided. The executed script will be initialized with globals matching
 the caller's script.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># load &quot;my-other-script&quot; found alongside the current script</span>
-<span class="n">releng_include</span><span class="p">(</span><span class="s1">&#39;my-other-script&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># load "my-other-script" found alongside the current script</span>
+<span class="n">releng_include</span><span class="p">(</span><span class="s1">'my-other-script'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Changes to the global context can be imported into the caller's context
 by enabling the <code class="docutils literal notranslate"><span class="pre">source</span></code> argument. For example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># script &quot;my-var-script&quot; defines &quot;HELLO=&#39;world&#39;&quot;</span>
-<span class="n">releng_include</span><span class="p">(</span><span class="s1">&#39;my-var-script&#39;</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="c1"># prints &quot;world&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># script "my-var-script" defines "HELLO='world'"</span>
+<span class="n">releng_include</span><span class="p">(</span><span class="s1">'my-var-script'</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># prints "world"</span>
 <span class="n">log</span><span class="p">(</span><span class="n">HELLO</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1163,14 +1165,14 @@ if the message to be built may include a performance cost.</p>
 to the configured standard output stream. If no directory is provided,
 the working directory will be used.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_ls</span><span class="p">(</span><span class="s1">&#39;my-dir/&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_ls</span><span class="p">(</span><span class="s1">'my-dir/'</span><span class="p">)</span>
 <span class="c1"># another-dir/</span>
 <span class="c1"># file-a.txt</span>
 <span class="c1"># second-file.tgz</span>
 </pre></div>
 </div>
 <p>Or when using the <code class="docutils literal notranslate"><span class="pre">recursive</span></code> argument.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_ls</span><span class="p">(</span><span class="s1">&#39;test-dir/&#39;</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_ls</span><span class="p">(</span><span class="s1">'test-dir/'</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># another-dir/</span>
 <span class="c1"># another-dir/sub-dir/</span>
 <span class="c1"># another-dir/sub-dir/file-b.txt</span>
@@ -1219,17 +1221,17 @@ created, this method will return <code class="docutils literal notranslate"><spa
 detected, an error message will be output to standard error (unless
 <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_mkdir</span><span class="p">(</span><span class="s1">&#39;my-directory&#39;</span><span class="p">):</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">&#39;directory was created&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_mkdir</span><span class="p">(</span><span class="s1">'my-directory'</span><span class="p">):</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'directory was created'</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">&#39;directory was not created&#39;</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'directory was not created'</span><span class="p">)</span>
 
-<span class="n">target_dir</span> <span class="o">=</span> <span class="n">releng_mkdir</span><span class="p">(</span><span class="n">TARGET_DIR</span><span class="p">,</span> <span class="s1">&#39;sub-folder&#39;</span><span class="p">)</span>
+<span class="n">target_dir</span> <span class="o">=</span> <span class="n">releng_mkdir</span><span class="p">(</span><span class="n">TARGET_DIR</span><span class="p">,</span> <span class="s1">'sub-folder'</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">target_dir</span><span class="p">:</span>
     <span class="c1"># output] target directory: &lt;target&gt;/sub-folder</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">&#39;target directory:&#39;</span><span class="p">,</span> <span class="n">target_dir</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'target directory:'</span><span class="p">,</span> <span class="n">target_dir</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">&#39;directory was not created&#39;</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'directory was not created'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1282,9 +1284,9 @@ be moved for any reason, this call will issue a system exit
 <span class="c1"># my-directory/another-file</span>
 <span class="c1"># my-file</span>
 <span class="c1"># my-file2</span>
-<span class="n">releng_move</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;my-file3&#39;</span><span class="p">)</span>
-<span class="n">releng_move</span><span class="p">(</span><span class="s1">&#39;my-directory/&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory2/&#39;</span><span class="p">)</span>
-<span class="n">releng_move</span><span class="p">(</span><span class="s1">&#39;my-file2&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory2/&#39;</span><span class="p">)</span>
+<span class="n">releng_move</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-file3'</span><span class="p">)</span>
+<span class="n">releng_move</span><span class="p">(</span><span class="s1">'my-directory/'</span><span class="p">,</span> <span class="s1">'my-directory2/'</span><span class="p">)</span>
+<span class="n">releng_move</span><span class="p">(</span><span class="s1">'my-file2'</span><span class="p">,</span> <span class="s1">'my-directory2/'</span><span class="p">)</span>
 <span class="c1"># (output)</span>
 <span class="c1"># my-directory2/another-file</span>
 <span class="c1"># my-directory2/my-file2</span>
@@ -1342,10 +1344,10 @@ be moved for any reason, this call will issue a system exit
 <span class="c1"># my-directory2/another-file2</span>
 <span class="c1"># my-file</span>
 <span class="c1"># my-file2</span>
-<span class="n">releng_move_into</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;my-file3&#39;</span><span class="p">)</span>
-<span class="n">releng_move_into</span><span class="p">(</span><span class="s1">&#39;my-directory&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory3&#39;</span><span class="p">)</span>
-<span class="n">releng_move_into</span><span class="p">(</span><span class="s1">&#39;my-file2&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory3&#39;</span><span class="p">)</span>
-<span class="n">releng_move_into</span><span class="p">(</span><span class="s1">&#39;my-directory2&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory3&#39;</span><span class="p">,</span> <span class="n">nested</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">releng_move_into</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-file3'</span><span class="p">)</span>
+<span class="n">releng_move_into</span><span class="p">(</span><span class="s1">'my-directory'</span><span class="p">,</span> <span class="s1">'my-directory3'</span><span class="p">)</span>
+<span class="n">releng_move_into</span><span class="p">(</span><span class="s1">'my-file2'</span><span class="p">,</span> <span class="s1">'my-directory3'</span><span class="p">)</span>
+<span class="n">releng_move_into</span><span class="p">(</span><span class="s1">'my-directory2'</span><span class="p">,</span> <span class="s1">'my-directory3'</span><span class="p">,</span> <span class="n">nested</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># (output)</span>
 <span class="c1"># my-directory3/my-directory2/another-file2</span>
 <span class="c1"># my-directory3/another-file</span>
@@ -1397,7 +1399,7 @@ reason, this call will issue a system exit (<code class="docutils literal notran
 <p>If the provided path is already registered, the call is ignored and will
 return as if a registration was made (<code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">&#39;my-other-folder&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-other-folder'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1439,7 +1441,7 @@ issue a system exit (<code class="docutils literal notranslate"><span class="pre
 <p>If the provided path is already registered, the call is ignored and will
 return as if a registration was made (<code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_python_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">&#39;my-other-folder&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_python_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-other-folder'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1475,9 +1477,9 @@ method has no effect. In the event that a file or directory could not be
 removed due to an error other than unable to be found, an error message will
 be output to standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_remove</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_remove</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">)</span>
 <span class="c1"># (or)</span>
-<span class="n">releng_remove</span><span class="p">(</span><span class="s1">&#39;my-directory/&#39;</span><span class="p">)</span>
+<span class="n">releng_remove</span><span class="p">(</span><span class="s1">'my-directory/'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1512,7 +1514,7 @@ will be raised if the critical flag is set; otherwise this call will
 return <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ensure we are using releng-tool v1</span>
-<span class="n">releng_require_version</span><span class="p">(</span><span class="s1">&#39;1.0.0&#39;</span><span class="p">)</span>
+<span class="n">releng_require_version</span><span class="p">(</span><span class="s1">'1.0.0'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1546,13 +1548,13 @@ be useful for scripts which contain a large number of actions. A step
 operation accepts a name value which would typically be unique for a
 given package. Consider the following example when used in the context
 of a build script helper:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">&#39;first-step&#39;</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">'first-step'</span><span class="p">):</span>
     <span class="c1"># invoked only once on success</span>
 
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">&#39;second-step&#39;</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">'second-step'</span><span class="p">):</span>
     <span class="c1"># invoked only once on success</span>
 
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">&#39;third-step&#39;</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">'third-step'</span><span class="p">):</span>
     <span class="c1"># invoked only once on success</span>
 </pre></div>
 </div>
@@ -1565,12 +1567,12 @@ scope will be stepped over.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">force</span></code> argument can be set depending on the stage, if desired. For
 example, when running in a build script, utilizing <code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code> may
 be ideal:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">&#39;subbuild&#39;</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="n">RELENG_REBUILD</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">'subbuild'</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="n">RELENG_REBUILD</span><span class="p">):</span>
     <span class="c1"># invoked only once on success</span>
 </pre></div>
 </div>
 <p>Likewise with <code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code> in configuration scripts:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">&#39;cfg-stage-1&#39;</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="n">RELENG_RECONFIGURE</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">'cfg-stage-1'</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="n">RELENG_RECONFIGURE</span><span class="p">):</span>
     <span class="c1"># invoked only once on success</span>
 </pre></div>
 </div>
@@ -1626,19 +1628,19 @@ set to <code class="docutils literal notranslate"><span class="pre">True</span><
 reason, this call will issue a system exit (<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># my-link -&gt; my-file</span>
-<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;my-link&#39;</span><span class="p">)</span>
+<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-link'</span><span class="p">)</span>
 
 <span class="c1"># my-link -&gt; container/my-file</span>
-<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">&#39;container/my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;my-link&#39;</span><span class="p">)</span>
+<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">'container/my-file'</span><span class="p">,</span> <span class="s1">'my-link'</span><span class="p">)</span>
 
 <span class="c1"># some/folder/my-link -&gt; ../../my-file</span>
-<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;some/folder/my-link&#39;</span><span class="p">)</span>
+<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'some/folder/my-link'</span><span class="p">)</span>
 
 <span class="c1"># my-file -&gt; container/my-file</span>
-<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;container&#39;</span><span class="p">,</span> <span class="n">lpd</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'container'</span><span class="p">,</span> <span class="n">lpd</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># some-path/my-link -&gt; &lt;workdir&gt;/folder/my-file</span>
-<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">&#39;folder/my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;some-path/my-link&#39;</span><span class="p">,</span> <span class="n">relative</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">releng_symlink</span><span class="p">(</span><span class="s1">'folder/my-file'</span><span class="p">,</span> <span class="s1">'some-path/my-link'</span><span class="p">,</span> <span class="n">relative</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1723,10 +1725,10 @@ working directory (defaults to <code class="docutils literal notranslate"><span 
 does not exist, it will be created. This utility call operates in the same
 fashion as the <code class="docutils literal notranslate"><span class="pre">touch</span></code> system command.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_touch</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">):</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">&#39;file was created&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_touch</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">):</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'file was created'</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">&#39;file was not created&#39;</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'file was not created'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1758,8 +1760,8 @@ directory does not exist, it will created. If the directory could not be
 created, an <code class="docutils literal notranslate"><span class="pre">FailedToPrepareWorkingDirectoryError</span></code> exception will be
 thrown.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_wd</span><span class="p">(</span><span class="s1">&#39;my-directory/&#39;</span><span class="p">):</span>
-    <span class="c1"># invoked in &#39;my-directory&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_wd</span><span class="p">(</span><span class="s1">'my-directory/'</span><span class="p">):</span>
+    <span class="c1"># invoked in 'my-directory'</span>
 
 <span class="c1"># invoked in original working directory</span>
 </pre></div>
@@ -1783,7 +1785,7 @@ thrown.</p>
 </div>
 <p>Logs a success message to standard error with a trailing new line and (if
 enabled) a green colorization.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">success</span><span class="p">(</span><span class="s1">&#39;this is a success message&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">success</span><span class="p">(</span><span class="s1">'this is a success message'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1806,7 +1808,7 @@ generating a formatted message</p></li>
 <p>Logs a verbose message to standard out with a trailing new line and (if
 enabled) an inverted colorization. By default, verbose messages will not be
 output to standard out unless the instance is configured with verbosity.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">verbose</span><span class="p">(</span><span class="s1">&#39;this is a verbose message&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">verbose</span><span class="p">(</span><span class="s1">'this is a verbose message'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1829,7 +1831,7 @@ generating a formatted message</p></li>
 </div>
 <p>Logs a warning message to standard error with a trailing new line and (if
 enabled) a purple colorization.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;this is a warning message&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">warn</span><span class="p">(</span><span class="s1">'this is a warning message'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1851,8 +1853,8 @@ generating a formatted message</p></li>
 <h2>Available variables<a class="headerlink" href="#available-variables" title="Link to this heading">¶</a></h2>
 <p>The following variables are registered in the global context for any
 project or package definition/script.</p>
-<section id="releng-args">
-<span id="vars-releng-args"></span><h3><code class="docutils literal notranslate"><span class="pre">releng_args</span></code><a class="headerlink" href="#releng-args" title="Link to this heading">¶</a></h3>
+<section id="vars-releng-args">
+<span id="releng-args"></span><h3><code class="docutils literal notranslate"><span class="pre">releng_args</span></code><a class="headerlink" href="#vars-releng-args" title="Link to this heading">¶</a></h3>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.5: </span>Variable no longer populated when <a class="reference internal" href="../arguments/#action-pkg-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">action-pkg-exec</span></code></span></a> is set.</p>
 </div>
@@ -1871,7 +1873,7 @@ arguments. For example, if trying to add a new flag <code class="docutils litera
 the following can be added into a project's <code class="docutils literal notranslate"><span class="pre">releng-tool.rt</span></code> definition:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
 <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
-<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--custom&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;store_true&#39;</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--custom'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">)</span>
 <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">releng_args</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">custom</span><span class="p">)</span>
 </pre></div>
@@ -1881,10 +1883,10 @@ the following can be added into a project's <code class="docutils literal notran
 </pre></div>
 </div>
 </section>
-<section id="releng-version">
-<span id="vars-releng-version"></span><h3><code class="docutils literal notranslate"><span class="pre">releng_version</span></code><a class="headerlink" href="#releng-version" title="Link to this heading">¶</a></h3>
+<section id="vars-releng-version">
+<span id="releng-version"></span><h3><code class="docutils literal notranslate"><span class="pre">releng_version</span></code><a class="headerlink" href="#vars-releng-version" title="Link to this heading">¶</a></h3>
 <p>The version of releng-tool.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Using version </span><span class="si">{</span><span class="n">releng_version</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Using version </span><span class="si">{</span><span class="n">releng_version</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -2021,8 +2023,8 @@ example, import a specific function:</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#available-variables">Available variables</a><ul>
-<li><a class="reference internal" href="#releng-args"><code class="docutils literal notranslate"><span class="pre">releng_args</span></code></a></li>
-<li><a class="reference internal" href="#releng-version"><code class="docutils literal notranslate"><span class="pre">releng_version</span></code></a></li>
+<li><a class="reference internal" href="#vars-releng-args"><code class="docutils literal notranslate"><span class="pre">releng_args</span></code></a></li>
+<li><a class="reference internal" href="#vars-releng-version"><code class="docutils literal notranslate"><span class="pre">releng_version</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#imported-python-modules-functions-etc">Imported Python modules/functions/etc.</a></li>
@@ -2042,6 +2044,8 @@ example, import a specific function:</p>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

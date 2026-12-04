@@ -9,6 +9,7 @@
         <title>Advanced package options - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -429,8 +431,8 @@
 <h1>Advanced package options<a class="headerlink" href="#advanced-package-options" title="Link to this heading">¶</a></h1>
 <p>The following outlines more advanced configuration options available for
 packages.</p>
-<section id="libfoo-build-subdir">
-<span id="pkg-opt-build-subdir"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code><a class="headerlink" href="#libfoo-build-subdir" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-build-subdir">
+<span id="libfoo-build-subdir"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code><a class="headerlink" href="#pkg-opt-build-subdir" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -438,12 +440,12 @@ packages.</p>
 Sources for a package may be nested inside one or more directories. A package
 can specify the sub-directory where the configuration, build and installation
 processes are invoked from.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_SUBDIR</span> <span class="o">=</span> <span class="s1">&#39;subdir&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_SUBDIR</span> <span class="o">=</span> <span class="s1">'subdir'</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-devmode-ignore-cache">
-<span id="pkg-opt-devmode-ignore-cache"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_IGNORE_CACHE</span></code><a class="headerlink" href="#libfoo-devmode-ignore-cache" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-devmode-ignore-cache">
+<span id="libfoo-devmode-ignore-cache"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_IGNORE_CACHE</span></code><a class="headerlink" href="#pkg-opt-devmode-ignore-cache" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.3.</span></p>
 </div>
@@ -467,8 +469,8 @@ of this option as disabled (<code class="docutils literal notranslate"><span cla
 option by default (<code class="docutils literal notranslate"><span class="pre">True</span></code>) if the target revision is a branch.</p>
 <p>See also <a class="reference internal" href="../../configuration/#conf-default-devmode-ignore-cache"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></span></a>.</p>
 </section>
-<section id="libfoo-devmode-patches">
-<span id="pkg-opt-devmode-patches"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_PATCHES</span></code><a class="headerlink" href="#libfoo-devmode-patches" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-devmode-patches">
+<span id="libfoo-devmode-patches"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_PATCHES</span></code><a class="headerlink" href="#pkg-opt-devmode-patches" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.9.</span></p>
 </div>
@@ -485,23 +487,23 @@ flag can be set:</p>
 </pre></div>
 </div>
 <p>A developer can provide a pattern of patches to include:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_PATCHES</span> <span class="o">=</span> <span class="s1">&#39;*variable-shift*&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_PATCHES</span> <span class="o">=</span> <span class="s1">'*variable-shift*'</span>
 </pre></div>
 </div>
 <p>Or multiple patterns:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_PATCHES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;007-add-mode-x.patch&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;*-experimental-shuffle-*&#39;</span><span class="p">,</span>
+    <span class="s1">'007-add-mode-x.patch'</span><span class="p">,</span>
+    <span class="s1">'*-experimental-shuffle-*'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 <p>A developer can also configure the inclusion or patterns based on the
 specific development mode being operated on:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_PATCHES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;custom-mode-2&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="s1">&#39;custom-mode-3&#39;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="s1">&#39;002-disable-help.patch&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;*-ui-tweaks-*&#39;</span><span class="p">,</span>
+    <span class="s1">'custom-mode-2'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s1">'custom-mode-3'</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s1">'002-disable-help.patch'</span><span class="p">,</span>
+        <span class="s1">'*-ui-tweaks-*'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">}</span>
 </pre></div>
@@ -509,22 +511,22 @@ specific development mode being operated on:</p>
 <p>See also <a class="reference internal" href="#pkg-opt-ignore-patches"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_IGNORE_PATCHES</span></code></span></a> and
 <a class="reference internal" href="../../patching/"><span class="doc std std-doc">patching</span></a>.</p>
 </section>
-<section id="libfoo-devmode-revision">
-<span id="pkg-opt-devmode-revision"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_REVISION</span></code><a class="headerlink" href="#libfoo-devmode-revision" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-devmode-revision">
+<span id="libfoo-devmode-revision"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_REVISION</span></code><a class="headerlink" href="#pkg-opt-devmode-revision" title="Link to this heading">¶</a></h2>
 <p>Specifies a development revision for a package. When a project is being
 built in <a class="reference internal" href="../../development-mode/"><span class="doc std std-doc">development mode</span></a>, the development
 revision is used over the configured <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a>
 value. If a development revision is not defined for a project, a package
 will still use the configured <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> while
 in development mode.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_REVISION</span> <span class="o">=</span> <span class="s1">&#39;feature/alpha&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_REVISION</span> <span class="o">=</span> <span class="s1">'feature/alpha'</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> and
 <a class="reference internal" href="../common-pkg-options/#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a>.</p>
 </section>
-<section id="libfoo-devmode-skip-integrity-check">
-<span id="pkg-opt-devmode-skip-integrity-check"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_SKIP_INTEGRITY_CHECK</span></code><a class="headerlink" href="#libfoo-devmode-skip-integrity-check" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-devmode-skip-integrity-check">
+<span id="libfoo-devmode-skip-integrity-check"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_SKIP_INTEGRITY_CHECK</span></code><a class="headerlink" href="#pkg-opt-devmode-skip-integrity-check" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.8.</span></p>
 </div>
@@ -540,8 +542,8 @@ instead configure this option if not needing an integrity check.</p>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-exclude-sbom">
-<span id="pkg-opt-exclude-sbom"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXCLUDE_SBOM</span></code><a class="headerlink" href="#libfoo-exclude-sbom" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-exclude-sbom">
+<span id="libfoo-exclude-sbom"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXCLUDE_SBOM</span></code><a class="headerlink" href="#pkg-opt-exclude-sbom" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.1.</span></p>
 </div>
@@ -552,8 +554,8 @@ software build of materials (SBOM).</p>
 </div>
 <p>See also the <a class="reference internal" href="../../arguments/#action-sbom"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></span></a> action.</p>
 </section>
-<section id="libfoo-extension">
-<span id="pkg-opt-extension"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTENSION</span></code><a class="headerlink" href="#libfoo-extension" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-extension">
+<span id="libfoo-extension"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTENSION</span></code><a class="headerlink" href="#pkg-opt-extension" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.8: </span>Support an empty extension value.</p>
 </div>
@@ -563,12 +565,12 @@ releng-tool attempts to determine the most ideal extension for this cache file;
 however some cases the detected extension may be incorrect. To deal with this
 situation, a developer can explicitly specify the extension value using this
 option.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_EXTENSION</span> <span class="o">=</span> <span class="s1">&#39;tgz&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_EXTENSION</span> <span class="o">=</span> <span class="s1">'tgz'</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-external">
-<span id="pkg-opt-external"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTERNAL</span></code><a class="headerlink" href="#libfoo-external" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-external">
+<span id="libfoo-external"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTERNAL</span></code><a class="headerlink" href="#pkg-opt-external" title="Link to this heading">¶</a></h2>
 <p>Flag value to indicate that a package is an external package. External
 packages will generate warnings if <a class="reference internal" href="../hash-file/"><span class="doc std std-doc">hashes</span></a>, an
 <a class="reference internal" href="../ascii-armor/"><span class="doc std std-doc">ASCII-armor</span></a> or <a class="reference internal" href="../../licenses/"><span class="doc std std-doc">licenses</span></a> are missing. By
@@ -579,50 +581,50 @@ be internal.</p>
 </div>
 <p>See also <a class="reference internal" href="../../intern-extern-pkgs/"><span class="doc std std-doc">internal and external packages</span></a>.</p>
 </section>
-<section id="libfoo-extopt">
-<span id="pkg-opt-extopt"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTOPT</span></code><a class="headerlink" href="#libfoo-extopt" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-extopt">
+<span id="libfoo-extopt"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTOPT</span></code><a class="headerlink" href="#pkg-opt-extopt" title="Link to this heading">¶</a></h2>
 <p>Specifies extension-specific options. Packages wishing to take advantage of
 extension-specific capabilities can forward options to extensions by defining
 a dictionary of values.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_EXTOPT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;option-a&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="s1">&#39;option-b&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="s1">'option-a'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s1">'option-b'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-extract-type">
-<span id="pkg-opt-extract-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTRACT_TYPE</span></code><a class="headerlink" href="#libfoo-extract-type" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-extract-type">
+<span id="libfoo-extract-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTRACT_TYPE</span></code><a class="headerlink" href="#pkg-opt-extract-type" title="Link to this heading">¶</a></h2>
 <p>Specifies a custom extraction type for a package. If a configured extension
 supports a custom extraction capability, the registered extraction type can
 be explicitly registered in this option.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_EXTRACT_TYPE</span> <span class="o">=</span> <span class="s1">&#39;ext-custom-extract&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_EXTRACT_TYPE</span> <span class="o">=</span> <span class="s1">'ext-custom-extract'</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-fetch-opts">
-<span id="pkg-opt-fetch-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_FETCH_OPTS</span></code><a class="headerlink" href="#libfoo-fetch-opts" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-fetch-opts">
+<span id="libfoo-fetch-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_FETCH_OPTS</span></code><a class="headerlink" href="#pkg-opt-fetch-opts" title="Link to this heading">¶</a></h2>
 <p>Provides a means to pass command line options into the fetch process. This
 option can be defined as a dictionary of string pairs or a list with strings
 – either way defined will generate argument values which may be included
 in a fetch event. This field is optional. Not all site types may support
 this option.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_FETCH_OPTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
-
-<span class="c1"># (or)</span>
-
-<span class="n">LIBFOO_FETCH_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="c1"># adds &quot;--some-option&quot; to the command</span>
-    <span class="s1">&#39;--some-option&#39;</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_FETCH_OPTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># adds "--some-option" to the command</span>
+    <span class="s1">'--some-option'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-fixed-jobs">
-<span id="pkg-opt-fixed-jobs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_FIXED_JOBS</span></code><a class="headerlink" href="#libfoo-fixed-jobs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-fixed-jobs">
+<span id="libfoo-fixed-jobs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_FIXED_JOBS</span></code><a class="headerlink" href="#pkg-opt-fixed-jobs" title="Link to this heading">¶</a></h2>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>It is recommended to use <a class="reference internal" href="#pkg-opt-max-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></span></a> instead.</p>
@@ -638,8 +640,8 @@ be used to exceed the jobs count (although not recommended in most scenarios).</
 <p>See also the <a class="reference internal" href="../../arguments/#arg-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--jobs</span></code> argument</span></a> and
 <a class="reference internal" href="#pkg-opt-max-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></span></a>.</p>
 </section>
-<section id="libfoo-force-revision">
-<span id="pkg-opt-force-revision"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code><a class="headerlink" href="#libfoo-force-revision" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-force-revision">
+<span id="libfoo-force-revision"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code><a class="headerlink" href="#pkg-opt-force-revision" title="Link to this heading">¶</a></h2>
 <div class="admonition caution">
 <p class="admonition-title">Caution</p>
 <p>This option is not recommended for use inside a package definition.</p>
@@ -658,7 +660,7 @@ case is to help override a specific revision for projects that may utilize
 both regular and development revisions. A user may be in a situation where
 the active runtime mode may vary but wants a consistent revision to use no
 matter what mode is configured.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="n">LIBFOO_FORCE_REVISION</span><span class="o">=</span><span class="s2">&quot;1.2.3&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="n">LIBFOO_FORCE_REVISION</span><span class="o">=</span><span class="s2">"1.2.3"</span>
 </pre></div>
 </div>
 <p>Forced revisions can also be pulled from the environment when not running in
@@ -667,8 +669,8 @@ a <a class="reference internal" href="../../release-mode/"><span class="doc std 
 <a class="reference internal" href="#pkg-opt-devmode-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_REVISION</span></code></span></a>,
 <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> and <a class="reference internal" href="../../configuration/#conf-revisions"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">revisions</span></code></span></a>.</p>
 </section>
-<section id="libfoo-git-config">
-<span id="pkg-opt-git-config"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code><a class="headerlink" href="#libfoo-git-config" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-git-config">
+<span id="libfoo-git-config"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code><a class="headerlink" href="#pkg-opt-git-config" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.</span></p>
 </div>
@@ -680,13 +682,13 @@ a <a class="reference internal" href="../../release-mode/"><span class="doc std 
 initialized. By default, no repository-specific configurations are
 introduced (i.e. all Git calls will use the global configuration set).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_GIT_CONFIG</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;core.example&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="s1">'core.example'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-git-depth">
-<span id="pkg-opt-git-depth"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_DEPTH</span></code><a class="headerlink" href="#libfoo-git-depth" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-git-depth">
+<span id="libfoo-git-depth"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_DEPTH</span></code><a class="headerlink" href="#pkg-opt-git-depth" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.4.</span></p>
 </div>
@@ -705,8 +707,23 @@ repository will be fetched.</p>
 <p>See also <a class="reference internal" href="#pkg-opt-git-refspecs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code></span></a> and
 <a class="reference internal" href="../../quirks/quirks/"><span class="doc std std-doc">configuration quirks</span></a>.</p>
 </section>
-<section id="libfoo-git-refspecs">
-<span id="pkg-opt-git-refspecs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code><a class="headerlink" href="#libfoo-git-refspecs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-git-object-format">
+<span id="libfoo-git-object-format"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_OBJECT_FORMAT</span></code><a class="headerlink" href="#pkg-opt-git-object-format" title="Link to this heading">¶</a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Explicitly configure which object format to use when interacting with a
+configured Git site. By default, origins are queried for a reported object
+format for a package. This will be used when preparing a local Git cache for
+a package before fetching.</p>
+<p>If users wish to explicitly configure the object format to use for a local
+repository, this configuration may be set.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_GIT_OBJECT_FORMAT</span> <span class="o">=</span> <span class="s1">'sha256'</span>
+</pre></div>
+</div>
+</section>
+<section id="pkg-opt-git-refspecs">
+<span id="libfoo-git-refspecs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code><a class="headerlink" href="#pkg-opt-git-refspecs" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.4.</span></p>
 </div>
@@ -715,12 +732,12 @@ a Git fetch request will acquire all <code class="docutils literal notranslate">
 developer wishes use revisions from different refspecs (for example, a pull
 request), a developer can specify the additional refspecs to acquire when
 fetching.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_GIT_REFSPECS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;pull/*&#39;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_GIT_REFSPECS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'pull/*'</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-git-submodules">
-<span id="pkg-opt-git-submodules"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code><a class="headerlink" href="#libfoo-git-submodules" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-git-submodules">
+<span id="libfoo-git-submodules"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code><a class="headerlink" href="#pkg-opt-git-submodules" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.8.</span></p>
 </div>
@@ -738,8 +755,8 @@ package and reference its contents instead.</p>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-git-verify-revision">
-<span id="pkg-opt-git-verify-revision"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_VERIFY_REVISION</span></code><a class="headerlink" href="#libfoo-git-verify-revision" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-git-verify-revision">
+<span id="libfoo-git-verify-revision"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_VERIFY_REVISION</span></code><a class="headerlink" href="#pkg-opt-git-verify-revision" title="Link to this heading">¶</a></h2>
 <p>Flag value to indicate whether the target revision is required to be signed
 before it can be used. When this value is set, the configured revision for a
 repository will not be extracted unless the GPG signature is verified. This
@@ -749,8 +766,8 @@ system or if the target revision is not signed.</p>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-host-provides">
-<span id="pkg-opt-host-provides"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_HOST_PROVIDES</span></code><a class="headerlink" href="#libfoo-host-provides" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-host-provides">
+<span id="libfoo-host-provides"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_HOST_PROVIDES</span></code><a class="headerlink" href="#pkg-opt-host-provides" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -765,21 +782,21 @@ preventing a build from running. This option allows a developer to hint
 at what tools a host package may provide. By specifying the name of a tool
 in this option, an initial prerequisites check will not fail if a tool is
 not available at the start of a run.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_HOST_PROVIDES</span> <span class="o">=</span> <span class="s1">&#39;some-tool&#39;</span>
-
-<span class="c1"># (or)</span>
-
-<span class="n">LIBFOO_HOST_PROVIDES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;tool-a&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;tool-b&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;tool-c&#39;</span><span class="p">,</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_HOST_PROVIDES</span> <span class="o">=</span> <span class="s1">'some-tool'</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_HOST_PROVIDES</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'tool-a'</span><span class="p">,</span>
+    <span class="s1">'tool-b'</span><span class="p">,</span>
+    <span class="s1">'tool-c'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../common-pkg-options/#pkg-opt-install-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_TYPE</span></code></span></a>.</p>
 </section>
-<section id="libfoo-ignore-patches">
-<span id="pkg-opt-ignore-patches"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_IGNORE_PATCHES</span></code><a class="headerlink" href="#libfoo-ignore-patches" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-ignore-patches">
+<span id="libfoo-ignore-patches"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_IGNORE_PATCHES</span></code><a class="headerlink" href="#pkg-opt-ignore-patches" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.9.</span></p>
 </div>
@@ -794,16 +811,16 @@ By default, this option is disabled with a value of <code class="docutils litera
 </div>
 <p>Developers can also configure patterns of patches to ignore:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_IGNORE_PATCHES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;*-new-engine-*&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;006-custom-int.patch&#39;</span><span class="p">,</span>
+    <span class="s1">'*-new-engine-*'</span><span class="p">,</span>
+    <span class="s1">'006-custom-int.patch'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#pkg-opt-devmode-patches"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_PATCHES</span></code></span></a> and
 <a class="reference internal" href="../../patching/"><span class="doc std std-doc">patching</span></a>.</p>
 </section>
-<section id="libfoo-internal">
-<span id="pkg-opt-internal"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INTERNAL</span></code><a class="headerlink" href="#libfoo-internal" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-internal">
+<span id="libfoo-internal"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INTERNAL</span></code><a class="headerlink" href="#pkg-opt-internal" title="Link to this heading">¶</a></h2>
 <p>Flag value to indicate that a package is an internal package. Internal
 packages will not generate warnings if <a class="reference internal" href="../hash-file/"><span class="doc std std-doc">hashes</span></a>, an
 <a class="reference internal" href="../ascii-armor/"><span class="doc std std-doc">ASCII-armor</span></a> or <a class="reference internal" href="../../licenses/"><span class="doc std std-doc">licenses</span></a> are missing.
@@ -816,8 +833,8 @@ configured to be internal.</p>
 </div>
 <p>See also <a class="reference internal" href="../../intern-extern-pkgs/"><span class="doc std std-doc">internal and external packages</span></a>.</p>
 </section>
-<section id="libfoo-max-jobs">
-<span id="pkg-opt-max-jobs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code><a class="headerlink" href="#libfoo-max-jobs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-max-jobs">
+<span id="libfoo-max-jobs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code><a class="headerlink" href="#pkg-opt-max-jobs" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.8.</span></p>
 </div>
@@ -836,8 +853,8 @@ the total number of cores, the following can be used:</p>
 <p>See also the <a class="reference internal" href="../../arguments/#arg-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--jobs</span></code> argument</span></a> and
 <a class="reference internal" href="#pkg-opt-fixed-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FIXED_JOBS</span></code></span></a>.</p>
 </section>
-<section id="libfoo-network-isolation">
-<span id="pkg-opt-network-isolation"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code><a class="headerlink" href="#libfoo-network-isolation" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-network-isolation">
+<span id="libfoo-network-isolation"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code><a class="headerlink" href="#pkg-opt-network-isolation" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
 </div>
@@ -848,8 +865,8 @@ the total number of cores, the following can be used:</p>
 </div>
 <p>See also <a class="reference internal" href="../../configuration/#conf-network-isolation"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">network_isolation</span></code></span></a>.</p>
 </section>
-<section id="libfoo-no-extraction">
-<span id="pkg-opt-no-extraction"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code><a class="headerlink" href="#libfoo-no-extraction" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-no-extraction">
+<span id="libfoo-no-extraction"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code><a class="headerlink" href="#pkg-opt-no-extraction" title="Link to this heading">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code> is configured for a package, the package cannot
@@ -878,8 +895,8 @@ copy of the project’s license file. Specifying <code class="docutils literal n
 projects with the no-extraction flag enabled will result in a warning. By
 default, this option is disabled with a value of <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 </section>
-<section id="libfoo-only-devmode">
-<span id="pkg-opt-only-devmode"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code><a class="headerlink" href="#libfoo-only-devmode" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-only-devmode">
+<span id="libfoo-only-devmode"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code><a class="headerlink" href="#pkg-opt-only-devmode" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.9.</span></p>
 </div>
@@ -901,14 +918,14 @@ default, this option is disabled with a value of <code class="docutils literal n
 For example, if looking to target two specific development modes, the
 following may be used:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_ONLY_DEVMODE</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;mode-a&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;mode-c&#39;</span><span class="p">,</span>
+    <span class="s1">'mode-a'</span><span class="p">,</span>
+    <span class="s1">'mode-c'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-patch-subdir">
-<span id="pkg-opt-patch-subdir"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PATCH_SUBDIR</span></code><a class="headerlink" href="#libfoo-patch-subdir" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-patch-subdir">
+<span id="libfoo-patch-subdir"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PATCH_SUBDIR</span></code><a class="headerlink" href="#pkg-opt-patch-subdir" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.15.</span></p>
 </div>
@@ -921,13 +938,13 @@ option can be useful for packages which utilize
 <a class="reference internal" href="#pkg-opt-build-subdir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></span></a> to work in a container
 directory for sources which contain multiple modules, but has prepared
 patches tailored for the specific module being targeted.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PATCH_SUBDIR</span> <span class="o">=</span> <span class="s1">&#39;subdir&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PATCH_SUBDIR</span> <span class="o">=</span> <span class="s1">'subdir'</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#pkg-opt-build-subdir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></span></a>.</p>
 </section>
-<section id="libfoo-preextract">
-<span id="pkg-opt-preextract"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code><a class="headerlink" href="#libfoo-preextract" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-preextract">
+<span id="libfoo-preextract"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code><a class="headerlink" href="#pkg-opt-preextract" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -950,43 +967,43 @@ respective definition. The processed order of packages will still be driven by
 any <a class="reference internal" href="../common-pkg-options/#pkg-opt-needs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></span></a> options set (that do not result in a
 cyclic error) and the order defined by <a class="reference internal" href="../../configuration/#conf-packages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">packages</span></code></span></a>.</p>
 </section>
-<section id="libfoo-prefix">
-<span id="pkg-opt-prefix"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREFIX</span></code><a class="headerlink" href="#libfoo-prefix" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-prefix">
+<span id="libfoo-prefix"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREFIX</span></code><a class="headerlink" href="#pkg-opt-prefix" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Specifies the sysroot prefix value to use for the package. An explicitly
 provided prefix value will override the project-defined or default sysroot
 prefix value.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PREFIX</span> <span class="o">=</span> <span class="s1">&#39;/usr&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PREFIX</span> <span class="o">=</span> <span class="s1">'/usr'</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../../environment/#env-prefix"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PREFIX</span></code></span></a> and <a class="reference internal" href="../../configuration/#conf-sysroot-prefix"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code></span></a>.</p>
 </section>
-<section id="libfoo-revision">
-<span id="pkg-opt-revision"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code><a class="headerlink" href="#libfoo-revision" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-revision">
+<span id="libfoo-revision"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code><a class="headerlink" href="#pkg-opt-revision" title="Link to this heading">¶</a></h2>
 <p>Specifies a revision value for a package. When a package fetches content
 using source management tools, the revision value is used to determine
 which sources should be acquired (e.g. a tag). If a revision is not
 defined package, a package will use the configured
 <a class="reference internal" href="../common-pkg-options/#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;libfoo-v2.1&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'libfoo-v2.1'</span>
 </pre></div>
 </div>
 <p>For users planning to take advantage of
 <a class="reference internal" href="../../development-mode/"><span class="doc std std-doc">development mode</span></a> capabilities, multiple
 revisions can be configured based off the mode:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">DEFAULT_REVISION</span><span class="p">:</span> <span class="s1">&#39;libfoo-v2.1&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;develop&#39;</span><span class="p">:</span> <span class="s1">&#39;main&#39;</span><span class="p">,</span>
+    <span class="n">DEFAULT_REVISION</span><span class="p">:</span> <span class="s1">'libfoo-v2.1'</span><span class="p">,</span>
+    <span class="s1">'develop'</span><span class="p">:</span> <span class="s1">'main'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#pkg-opt-devmode-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_REVISION</span></code></span></a>,
 <a class="reference internal" href="../common-pkg-options/#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a> and <a class="reference internal" href="../../configuration/#conf-revisions"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">revisions</span></code></span></a>.</p>
 </section>
-<section id="libfoo-strip-count">
-<span id="pkg-opt-strip-count"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_STRIP_COUNT</span></code><a class="headerlink" href="#libfoo-strip-count" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-strip-count">
+<span id="libfoo-strip-count"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_STRIP_COUNT</span></code><a class="headerlink" href="#pkg-opt-strip-count" title="Link to this heading">¶</a></h2>
 <p>Specifies the strip count to use when attempting to extract sources from an
 archive. By default, the extraction process will strip a single directory
 from an archive (value: <code class="docutils literal notranslate"><span class="pre">1</span></code>). If a package’s archive has no container
@@ -996,8 +1013,8 @@ contains multiple container directories, a higher strip count can be set.</p>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-vcs-type">
-<span id="pkg-opt-vcs-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code><a class="headerlink" href="#libfoo-vcs-type" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-vcs-type">
+<span id="libfoo-vcs-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code><a class="headerlink" href="#pkg-opt-vcs-type" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.4: </span>Support added for <code class="docutils literal notranslate"><span class="pre">local</span></code>.</p>
 </div>
@@ -1053,7 +1070,7 @@ what the site value is configured as.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">svn</span></code> (<a class="reference internal" href="../site-definitions/#site-svn"><span class="std std-ref">SVN</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">url</span></code> (<a class="reference internal" href="../site-definitions/#site-url"><span class="std std-ref">URL</span></a>)</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VCS_TYPE</span> <span class="o">=</span> <span class="s1">&#39;git&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VCS_TYPE</span> <span class="o">=</span> <span class="s1">'git'</span>
 </pre></div>
 </div>
 <p>If a project registers a custom extension which provides a custom VCS
@@ -1062,8 +1079,8 @@ type, the extension type can be set in this option.</p>
 <a class="reference internal" href="../../development-mode/"><span class="doc std std-doc">development mode</span></a> capabilities with mode-specific
 sites, users can provide an explicit VCS type based off a configured mode:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VCS_TYPE</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">DEFAULT_REVISION</span><span class="p">:</span> <span class="s1">&#39;git&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;legacy&#39;</span><span class="p">:</span> <span class="s1">&#39;cvs&#39;</span><span class="p">,</span>
+    <span class="n">DEFAULT_REVISION</span><span class="p">:</span> <span class="s1">'git'</span><span class="p">,</span>
+    <span class="s1">'legacy'</span><span class="p">:</span> <span class="s1">'cvs'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -1176,37 +1193,38 @@ outside the releng-tool project.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Advanced package options</a><ul>
-<li><a class="reference internal" href="#libfoo-build-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_IGNORE_CACHE</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-devmode-patches"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_PATCHES</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-devmode-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_REVISION</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-devmode-skip-integrity-check"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_SKIP_INTEGRITY_CHECK</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-exclude-sbom"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXCLUDE_SBOM</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-extension"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTENSION</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-external"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTERNAL</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-extopt"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTOPT</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-extract-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTRACT_TYPE</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-fetch-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FETCH_OPTS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-fixed-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FIXED_JOBS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-force-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-git-config"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-git-depth"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_DEPTH</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-git-refspecs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-git-submodules"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-git-verify-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_VERIFY_REVISION</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-host-provides"><code class="docutils literal notranslate"><span class="pre">LIBFOO_HOST_PROVIDES</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-ignore-patches"><code class="docutils literal notranslate"><span class="pre">LIBFOO_IGNORE_PATCHES</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-internal"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INTERNAL</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-max-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-network-isolation"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-no-extraction"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-only-devmode"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-patch-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PATCH_SUBDIR</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-preextract"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-prefix"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREFIX</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-strip-count"><code class="docutils literal notranslate"><span class="pre">LIBFOO_STRIP_COUNT</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-vcs-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-build-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_IGNORE_CACHE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-devmode-patches"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_PATCHES</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-devmode-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_REVISION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-devmode-skip-integrity-check"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_SKIP_INTEGRITY_CHECK</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-exclude-sbom"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXCLUDE_SBOM</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-extension"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTENSION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-external"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTERNAL</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-extopt"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTOPT</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-extract-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTRACT_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-fetch-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FETCH_OPTS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-fixed-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FIXED_JOBS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-force-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-git-config"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-git-depth"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_DEPTH</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-git-object-format"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_OBJECT_FORMAT</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-git-refspecs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-git-submodules"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-git-verify-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_VERIFY_REVISION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-host-provides"><code class="docutils literal notranslate"><span class="pre">LIBFOO_HOST_PROVIDES</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-ignore-patches"><code class="docutils literal notranslate"><span class="pre">LIBFOO_IGNORE_PATCHES</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-internal"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INTERNAL</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-max-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-network-isolation"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-no-extraction"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-only-devmode"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-patch-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PATCH_SUBDIR</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-preextract"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-prefix"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREFIX</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-strip-count"><code class="docutils literal notranslate"><span class="pre">LIBFOO_STRIP_COUNT</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-vcs-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1222,6 +1240,8 @@ outside the releng-tool project.</p>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

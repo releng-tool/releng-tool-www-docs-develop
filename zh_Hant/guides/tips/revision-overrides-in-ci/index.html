@@ -9,6 +9,7 @@
         <title>Revision Overrides in CI - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -493,11 +495,11 @@ definition examples:</p>
 <span class="w">  </span><span class="nt">workflow_dispatch</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">inputs</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">LIBA_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">liba</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">liba</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 <span class="w">      </span><span class="nt">LIBB_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">libb</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">libb</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 <span class="w">      </span><span class="nt">MY_APP_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">my-application</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">my-application</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 
 <span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">test</span><span class="p">:</span>
@@ -515,14 +517,14 @@ definition examples:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">LIBA_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">liba</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">liba</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 <span class="w">    </span><span class="nt">LIBB_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">libb</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">libb</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 <span class="w">    </span><span class="nt">MY_APP_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">my-application</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">my-application</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 <span class="nn">---</span>
 
 <span class="nt">variables</span><span class="p">:</span>
@@ -538,11 +540,11 @@ definition examples:</p>
 <input class="tab-input" id="tab-set--1-input--3" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--3">GitLab (Variables)</label><div class="tab-content docutils">
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">variables</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">LIBA_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">liba</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">liba</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 <span class="w">  </span><span class="nt">LIBB_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">libb</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">libb</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 <span class="w">  </span><span class="nt">MY_APP_FORCE_REVISION</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">my-application</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value.&quot;</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Force</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">revision</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">my-application</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">provided</span><span class="nv"> </span><span class="s">value."</span>
 
 <span class="nt">test</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">releng-tool</span>
@@ -554,18 +556,18 @@ definition examples:</p>
 <span class="w">    </span><span class="n">agent</span><span class="w"> </span><span class="n">any</span>
 
 <span class="w">    </span><span class="n">parameters</span><span class="w"> </span><span class="o">{</span>
-<span class="w">        </span><span class="n">string</span><span class="o">(</span><span class="nl">name:</span><span class="w"> </span><span class="s1">&#39;LIBA_FORCE_REVISION&#39;</span><span class="o">,</span><span class="w"> </span>
-<span class="w">               </span><span class="nl">description:</span><span class="w"> </span><span class="s1">&#39;Force the revision of liba to the provided value.&#39;</span><span class="o">)</span>
-<span class="w">        </span><span class="n">string</span><span class="o">(</span><span class="nl">name:</span><span class="w"> </span><span class="s1">&#39;LIBB_FORCE_REVISION&#39;</span><span class="o">,</span><span class="w"> </span>
-<span class="w">               </span><span class="nl">description:</span><span class="w"> </span><span class="s1">&#39;Force the revision of libb to the provided value.&#39;</span><span class="o">)</span>
-<span class="w">        </span><span class="n">string</span><span class="o">(</span><span class="nl">name:</span><span class="w"> </span><span class="s1">&#39;MY_APP_FORCE_REVISION&#39;</span><span class="o">,</span><span class="w"> </span>
-<span class="w">               </span><span class="nl">description:</span><span class="w"> </span><span class="s1">&#39;Force the revision of my-application to the provided value.&#39;</span><span class="o">)</span>
+<span class="w">        </span><span class="n">string</span><span class="o">(</span><span class="nl">name:</span><span class="w"> </span><span class="s1">'LIBA_FORCE_REVISION'</span><span class="o">,</span><span class="w"> </span>
+<span class="w">               </span><span class="nl">description:</span><span class="w"> </span><span class="s1">'Force the revision of liba to the provided value.'</span><span class="o">)</span>
+<span class="w">        </span><span class="n">string</span><span class="o">(</span><span class="nl">name:</span><span class="w"> </span><span class="s1">'LIBB_FORCE_REVISION'</span><span class="o">,</span><span class="w"> </span>
+<span class="w">               </span><span class="nl">description:</span><span class="w"> </span><span class="s1">'Force the revision of libb to the provided value.'</span><span class="o">)</span>
+<span class="w">        </span><span class="n">string</span><span class="o">(</span><span class="nl">name:</span><span class="w"> </span><span class="s1">'MY_APP_FORCE_REVISION'</span><span class="o">,</span><span class="w"> </span>
+<span class="w">               </span><span class="nl">description:</span><span class="w"> </span><span class="s1">'Force the revision of my-application to the provided value.'</span><span class="o">)</span>
 <span class="w">    </span><span class="o">}</span>
 
 <span class="w">    </span><span class="n">stages</span><span class="w"> </span><span class="o">{</span>
-<span class="w">        </span><span class="n">stage</span><span class="o">(</span><span class="s1">&#39;Test&#39;</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Test'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">            </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
-<span class="w">                </span><span class="n">sh</span><span class="w"> </span><span class="s1">&#39;releng-tool&#39;</span>
+<span class="w">                </span><span class="n">sh</span><span class="w"> </span><span class="s1">'releng-tool'</span>
 <span class="w">            </span><span class="o">}</span>
 <span class="w">        </span><span class="o">}</span>
 <span class="w">    </span><span class="o">}</span>
@@ -581,8 +583,10 @@ will be ignored.</p>
 <p>Developers can utilize <a class="reference internal" href="../../arguments/#action-printvars"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></span></a> to easily list all
 applicable force-revision variables for a project:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>printvars<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>FORCE_REVISION
-<span class="w"> </span><span class="o">(</span>or<span class="o">)</span>
-releng-tool<span class="w"> </span>printvars<span class="w"> </span><span class="p">|</span><span class="w"> </span>findstr<span class="w"> </span>FORCE_REVISION
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>printvars<span class="w"> </span><span class="p">|</span><span class="w"> </span>findstr<span class="w"> </span>FORCE_REVISION
 </pre></div>
 </div>
 </div>
@@ -645,6 +649,8 @@ releng-tool<span class="w"> </span>printvars<span class="w"> </span><span class=
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

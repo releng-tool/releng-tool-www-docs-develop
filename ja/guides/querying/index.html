@@ -9,6 +9,7 @@
         <title>Querying - releng-tool ドキュメント</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -440,15 +442,17 @@ as output directories for a project or a specific package.</p>
 <p>Users can request to output <a class="reference external" href="https://peps.python.org/pep-3101/">PEP 3101</a>-compatible formatted strings
 for certain variables. For example, to query for the project's
 <a class="reference internal" href="../environment/#env-output-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code></span></a> value, the following can be used:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query &quot;{OUTPUT_DIR}&quot;
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query "{OUTPUT_DIR}"
 </pre></div>
 </div>
 <p>The same applies for package-specific options. For example, to query a
 package's <a class="reference internal" href="../environment/#env-pkg-var-output-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;PKG_NAME&gt;_BUILD_OUTPUT_DIR</span></code></span></a>, either one
 of the following can be used:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query &quot;{LIBFOO_BUILD_OUTPUT_DIR}&quot;
- (or)
-releng-tool libfoo-query &quot;{BUILD_OUTPUT_DIR}&quot;
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query "{LIBFOO_BUILD_OUTPUT_DIR}"
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool libfoo-query "{BUILD_OUTPUT_DIR}"
 </pre></div>
 </div>
 <p>If a non-format string is provided, a sub-string matching is performed. For
@@ -523,6 +527,8 @@ can be used:</p>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../_static/translations.js?v=4755f45a"></script>
     </body>

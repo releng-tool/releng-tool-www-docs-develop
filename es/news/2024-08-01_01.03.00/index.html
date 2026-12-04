@@ -9,6 +9,7 @@
         <title>1.3 (2024-08-19) - documentación de releng-tool -</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -433,8 +435,8 @@
 <a class="reference internal" href="../../guides/configuration/#conf-environment"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">environment</span></code></span></a> configuration option. A user can use a
 dictionary to define environment variables to apply to all stages of a run:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">environment</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;MY_ENV_1&#39;</span><span class="p">:</span> <span class="s1">&#39;First example&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;MY_ENV_2&#39;</span><span class="p">:</span> <span class="s1">&#39;Another example&#39;</span><span class="p">,</span>
+    <span class="s1">'MY_ENV_1'</span><span class="p">:</span> <span class="s1">'First example'</span><span class="p">,</span>
+    <span class="s1">'MY_ENV_2'</span><span class="p">:</span> <span class="s1">'Another example'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -443,7 +445,7 @@ dictionary to define environment variables to apply to all stages of a run:</p>
 <h2>Support for Cargo packages<a class="headerlink" href="#support-for-cargo-packages" title="Link to this heading">¶</a></h2>
 <p>Support has been added for <a class="reference external" href="https://doc.rust-lang.org/cargo/">Cargo</a>-based packages. A package can now
 configure <a class="reference internal" href="../../guides/packages/common-pkg-options/#pkg-opt-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_TYPE</span></code></span></a> to <code class="docutils literal notranslate"><span class="pre">cargo</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">&#39;cargo&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'cargo'</span>
 </pre></div>
 </div>
 <p>Dependencies for Cargo packages will be vendored into the local cache
@@ -454,8 +456,8 @@ directory.</p>
 <p>releng-tool now supports a <a class="reference internal" href="../../guides/packages/common-pkg-options/#pkg-opt-needs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></span></a> option for
 packages:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_NEEDS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;liba&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;libb&#39;</span><span class="p">,</span>
+    <span class="s1">'liba'</span><span class="p">,</span>
+    <span class="s1">'libb'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -545,6 +547,8 @@ the interim.</p>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../_static/translations.js?v=f85f4cfb"></script>
     </body>

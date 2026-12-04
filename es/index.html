@@ -9,6 +9,7 @@
         <title>documentación de releng-tool -</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -479,7 +481,7 @@ between the staging/target area with the host system.</p>
 <li class="toctree-l1"><a class="reference internal" href="requirements/">Requisitos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install/">Installation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="install/#quick-start">Quick-start</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install/#optional-python-dependencies">Optional Python Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install/#python-dependencies">Optional Python Dependencies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="install/#development">Development</a></li>
 </ul>
 </li>
@@ -530,425 +532,427 @@ between the staging/target area with the host system.</p>
 <li class="toctree-l1"><a class="reference internal" href="guides/guides/">Guías de usuario</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="guides/arguments/">Arguments</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="guides/arguments/#global-actions">Global actions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#clean"><code class="docutils literal notranslate"><span class="pre">clean</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#distclean"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#extract"><code class="docutils literal notranslate"><span class="pre">extract</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#fetch"><code class="docutils literal notranslate"><span class="pre">fetch</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#fetch-full"><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#init"><code class="docutils literal notranslate"><span class="pre">init</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#licenses"><code class="docutils literal notranslate"><span class="pre">licenses</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#lint"><code class="docutils literal notranslate"><span class="pre">lint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#mrproper"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#patch"><code class="docutils literal notranslate"><span class="pre">patch</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#printpkgs"><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#printvars"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#punch"><code class="docutils literal notranslate"><span class="pre">punch</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#query-query-var"><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#sbom"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#state"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-clean"><code class="docutils literal notranslate"><span class="pre">clean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-distclean"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-extract"><code class="docutils literal notranslate"><span class="pre">extract</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-fetch"><code class="docutils literal notranslate"><span class="pre">fetch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-fetch-full"><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-init"><code class="docutils literal notranslate"><span class="pre">init</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-licenses"><code class="docutils literal notranslate"><span class="pre">licenses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-lint"><code class="docutils literal notranslate"><span class="pre">lint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-mrproper"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-patch"><code class="docutils literal notranslate"><span class="pre">patch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-prerequisites"><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-printpkgs"><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-printvars"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-punch"><code class="docutils literal notranslate"><span class="pre">punch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-query"><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-sbom"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-state"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/arguments/#package-actions">Package actions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-build"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-build</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-clean"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-configure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-configure</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-distclean"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-distclean</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-exec-cmd-var"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-extract"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-extract</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-fetch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-fetch-full"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch-full</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-fresh"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fresh</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-install"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-install</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-license"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-license</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-lint"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-patch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-printvars"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-query-query-var"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-rebuild"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-rebuild-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-reconfigure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-reconfigure-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure-only</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#pkg-var-reinstall"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reinstall</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-build"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-build</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-clean"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-clean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-configure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-configure</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-distclean"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-distclean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-exec"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-extract"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-extract</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-fetch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-fetch-full"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch-full</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-fresh"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fresh</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-install"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-install</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-license"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-license</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-lint"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-patch"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-printvars"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-query"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-rebuild"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-rebuild-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-reconfigure"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-reconfigure-only"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure-only</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#action-pkg-reinstall"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reinstall</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/arguments/#option-arguments">Option arguments</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#assets-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#build-id-id-var"><code class="docutils literal notranslate"><span class="pre">--build-id</span> <span class="pre">&lt;id&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#build-variant-variant-var"><code class="docutils literal notranslate"><span class="pre">--build-variant</span> <span class="pre">&lt;variant&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#cache-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--cache-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#config-file-var"><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">&lt;file&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#debug"><code class="docutils literal notranslate"><span class="pre">--debug</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#debug-extended"><code class="docutils literal notranslate"><span class="pre">--debug-extended</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#development-mode-var-d-mode-var"><code class="docutils literal notranslate"><span class="pre">--development</span> <span class="pre">[&lt;mode&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">[&lt;mode&gt;]</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#dl-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--dl-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#force-f"><code class="docutils literal notranslate"><span class="pre">--force</span></code>, <code class="docutils literal notranslate"><span class="pre">-F</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#help-h"><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">-h</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#images-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--images-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#jobs-jobs-var-j-jobs-var"><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">&lt;jobs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-j</span> <span class="pre">&lt;jobs&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#local-sources-pkg-var-dir-var-l-pkg-var-dir-var"><code class="docutils literal notranslate"><span class="pre">--local-sources</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-L</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#nocolorout"><code class="docutils literal notranslate"><span class="pre">--nocolorout</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#only-mirror"><code class="docutils literal notranslate"><span class="pre">--only-mirror</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#out-dir-dir-var"><code class="docutils literal notranslate"><span class="pre">--out-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#profile-profile-var-p-profile-var"><code class="docutils literal notranslate"><span class="pre">--profile</span> <span class="pre">[&lt;profile&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-P</span> <span class="pre">[&lt;profile&gt;]</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#quiet"><code class="docutils literal notranslate"><span class="pre">--quiet</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#quirk-quirk-id-var"><code class="docutils literal notranslate"><span class="pre">--quirk</span> <span class="pre">&lt;quirk-id&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#relaxed-args"><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#release"><code class="docutils literal notranslate"><span class="pre">--release</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#root-dir-dir-var-r-dir-var"><code class="docutils literal notranslate"><span class="pre">--root-dir</span> <span class="pre">&lt;dir&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-R</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#sbom-format-fmt-var"><code class="docutils literal notranslate"><span class="pre">--sbom-format</span> <span class="pre">&lt;fmt&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#success-exit-code-code-var"><code class="docutils literal notranslate"><span class="pre">--success-exit-code</span> <span class="pre">&lt;code&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#verbose-v"><code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">-V</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#version"><code class="docutils literal notranslate"><span class="pre">--version</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#werror-werror"><code class="docutils literal notranslate"><span class="pre">--werror</span></code>, <code class="docutils literal notranslate"><span class="pre">-Werror</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-assets-dir"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-build-id"><code class="docutils literal notranslate"><span class="pre">--build-id</span> <span class="pre">&lt;id&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-build-variant"><code class="docutils literal notranslate"><span class="pre">--build-variant</span> <span class="pre">&lt;variant&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-cache-dir"><code class="docutils literal notranslate"><span class="pre">--cache-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-config"><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">&lt;file&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-debug"><code class="docutils literal notranslate"><span class="pre">--debug</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-debug-extended"><code class="docutils literal notranslate"><span class="pre">--debug-extended</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-development"><code class="docutils literal notranslate"><span class="pre">--development</span> <span class="pre">[&lt;mode&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">[&lt;mode&gt;]</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-dl-dir"><code class="docutils literal notranslate"><span class="pre">--dl-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-force"><code class="docutils literal notranslate"><span class="pre">--force</span></code>, <code class="docutils literal notranslate"><span class="pre">-F</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-help"><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">-h</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-images-dir"><code class="docutils literal notranslate"><span class="pre">--images-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-jobs"><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">&lt;jobs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-j</span> <span class="pre">&lt;jobs&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-local-sources"><code class="docutils literal notranslate"><span class="pre">--local-sources</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-L</span> <span class="pre">[[&lt;pkg&gt;:]&lt;dir&gt;]</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-nocolorout"><code class="docutils literal notranslate"><span class="pre">--nocolorout</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-only-mirror"><code class="docutils literal notranslate"><span class="pre">--only-mirror</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-out-dir"><code class="docutils literal notranslate"><span class="pre">--out-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-profile"><code class="docutils literal notranslate"><span class="pre">--profile</span> <span class="pre">[&lt;profile&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">-P</span> <span class="pre">[&lt;profile&gt;]</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-quiet"><code class="docutils literal notranslate"><span class="pre">--quiet</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-quirk"><code class="docutils literal notranslate"><span class="pre">--quirk</span> <span class="pre">&lt;quirk-id&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-relaxed-args"><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-release"><code class="docutils literal notranslate"><span class="pre">--release</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-root-dir"><code class="docutils literal notranslate"><span class="pre">--root-dir</span> <span class="pre">&lt;dir&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-R</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-sbom-format"><code class="docutils literal notranslate"><span class="pre">--sbom-format</span> <span class="pre">&lt;fmt&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-success-exit-code"><code class="docutils literal notranslate"><span class="pre">--success-exit-code</span> <span class="pre">&lt;code&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-verbose"><code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">-V</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-version"><code class="docutils literal notranslate"><span class="pre">--version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/arguments/#arg-werror"><code class="docutils literal notranslate"><span class="pre">--werror</span></code>, <code class="docutils literal notranslate"><span class="pre">-Werror</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="guides/arguments/#variable-injection">Variable injection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="guides/arguments/#arg-variable-injection">Variable injection</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="guides/configuration/">Configuración</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="guides/configuration/#modern-vs-classic">Modern vs Classic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="guides/configuration/#conf-modern-v-classic">Modern vs Classic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/configuration/#common-options">Common options</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#default-internal"><code class="docutils literal notranslate"><span class="pre">default_internal</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#environment"><code class="docutils literal notranslate"><span class="pre">environment</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#extensions"><code class="docutils literal notranslate"><span class="pre">extensions</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#external-packages"><code class="docutils literal notranslate"><span class="pre">external_packages</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#license-header"><code class="docutils literal notranslate"><span class="pre">license_header</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#network-isolation"><code class="docutils literal notranslate"><span class="pre">network_isolation</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#packages"><code class="docutils literal notranslate"><span class="pre">packages</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#prerequisites"><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#revisions"><code class="docutils literal notranslate"><span class="pre">revisions</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#sbom-format"><code class="docutils literal notranslate"><span class="pre">sbom_format</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#sysroot-prefix"><code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#url-mirror"><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-internal"><code class="docutils literal notranslate"><span class="pre">default_internal</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-environment"><code class="docutils literal notranslate"><span class="pre">environment</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-extensions"><code class="docutils literal notranslate"><span class="pre">extensions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-external-packages"><code class="docutils literal notranslate"><span class="pre">external_packages</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-license-header"><code class="docutils literal notranslate"><span class="pre">license_header</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-network-isolation"><code class="docutils literal notranslate"><span class="pre">network_isolation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-packages"><code class="docutils literal notranslate"><span class="pre">packages</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-prerequisites"><code class="docutils literal notranslate"><span class="pre">prerequisites</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-revisions"><code class="docutils literal notranslate"><span class="pre">revisions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-sbom-format"><code class="docutils literal notranslate"><span class="pre">sbom_format</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-sysroot-prefix"><code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-url-mirror"><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/configuration/#advanced-options">Advanced options</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#cache-ext"><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#default-cmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#default-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#default-meson-build-type"><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#default-xmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_xmake_build_type</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#extra-license-exceptions"><code class="docutils literal notranslate"><span class="pre">extra_license_exceptions</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#extra-licenses"><code class="docutils literal notranslate"><span class="pre">extra_licenses</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#lint-max-version"><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#override-extract-tools"><code class="docutils literal notranslate"><span class="pre">override_extract_tools</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#quirks"><code class="docutils literal notranslate"><span class="pre">quirks</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#urlopen-context"><code class="docutils literal notranslate"><span class="pre">urlopen_context</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#vsdevcmd"><code class="docutils literal notranslate"><span class="pre">vsdevcmd</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#vsdevcmd-products"><code class="docutils literal notranslate"><span class="pre">vsdevcmd_products</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-cache-ext"><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-cmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-meson-build-type"><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-xmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_xmake_build_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-extra-license-exceptions"><code class="docutils literal notranslate"><span class="pre">extra_license_exceptions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-extra-licenses"><code class="docutils literal notranslate"><span class="pre">extra_licenses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-lint-max-version"><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-override-extract-tools"><code class="docutils literal notranslate"><span class="pre">override_extract_tools</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-quirks"><code class="docutils literal notranslate"><span class="pre">quirks</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-urlopen-context"><code class="docutils literal notranslate"><span class="pre">urlopen_context</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-vsdevcmd"><code class="docutils literal notranslate"><span class="pre">vsdevcmd</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-vsdevcmd-products"><code class="docutils literal notranslate"><span class="pre">vsdevcmd_products</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="guides/environment/">Environment variables</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="guides/environment/#common">Common</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#build-dir"><code class="docutils literal notranslate"><span class="pre">BUILD_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#cache-dir"><code class="docutils literal notranslate"><span class="pre">CACHE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#dl-dir"><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#host-bin-dir"><code class="docutils literal notranslate"><span class="pre">HOST_BIN_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#host-dir"><code class="docutils literal notranslate"><span class="pre">HOST_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#host-include-dir"><code class="docutils literal notranslate"><span class="pre">HOST_INCLUDE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#host-lib-dir"><code class="docutils literal notranslate"><span class="pre">HOST_LIB_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#host-share-dir"><code class="docutils literal notranslate"><span class="pre">HOST_SHARE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#images-dir"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#license-dir"><code class="docutils literal notranslate"><span class="pre">LICENSE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#njobs"><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#njobsconf"><code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#output-dir"><code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-build-base-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-build-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-build-output-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_OUTPUT_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-cache-dir"><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-cache-file"><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_FILE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-defdir"><code class="docutils literal notranslate"><span class="pre">PKG_DEFDIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-devmode"><code class="docutils literal notranslate"><span class="pre">PKG_DEVMODE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-internal"><code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-localsrcs"><code class="docutils literal notranslate"><span class="pre">PKG_LOCALSRCS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-name"><code class="docutils literal notranslate"><span class="pre">PKG_NAME</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-revision"><code class="docutils literal notranslate"><span class="pre">PKG_REVISION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-site"><code class="docutils literal notranslate"><span class="pre">PKG_SITE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-version"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#prefix"><code class="docutils literal notranslate"><span class="pre">PREFIX</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#prefixed-host-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_HOST_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#prefixed-staging-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_STAGING_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#prefixed-target-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_TARGET_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-build-id"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-build-variant"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-clean"><code class="docutils literal notranslate"><span class="pre">RELENG_CLEAN</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-debug"><code class="docutils literal notranslate"><span class="pre">RELENG_DEBUG</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-devmode"><code class="docutils literal notranslate"><span class="pre">RELENG_DEVMODE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-distclean"><code class="docutils literal notranslate"><span class="pre">RELENG_DISTCLEAN</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-exec"><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-force"><code class="docutils literal notranslate"><span class="pre">RELENG_FORCE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-host-os-linux"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_LINUX</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-host-os-macos"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-host-os-windows"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-input-action"><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-localsrcs"><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-mrproper"><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-profiles"><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-query"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-rebuild"><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-reconfigure"><code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-reinstall"><code class="docutils literal notranslate"><span class="pre">RELENG_REINSTALL</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-release"><code class="docutils literal notranslate"><span class="pre">RELENG_RELEASE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-script"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-script-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-target-pkg"><code class="docutils literal notranslate"><span class="pre">RELENG_TARGET_PKG</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-verbose"><code class="docutils literal notranslate"><span class="pre">RELENG_VERBOSE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-version"><code class="docutils literal notranslate"><span class="pre">RELENG_VERSION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#root-dir"><code class="docutils literal notranslate"><span class="pre">ROOT_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#staging-bin-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_BIN_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#staging-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#staging-include-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_INCLUDE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#staging-lib-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_LIB_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#staging-share-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_SHARE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#symbols-dir"><code class="docutils literal notranslate"><span class="pre">SYMBOLS_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#target-bin-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_BIN_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#target-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#target-include-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_INCLUDE_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#target-lib-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_LIB_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#target-share-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_SHARE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-build-dir"><code class="docutils literal notranslate"><span class="pre">BUILD_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-cache-dir"><code class="docutils literal notranslate"><span class="pre">CACHE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-dl-dir"><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-host-bin-dir"><code class="docutils literal notranslate"><span class="pre">HOST_BIN_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-host-dir"><code class="docutils literal notranslate"><span class="pre">HOST_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-host-include-dir"><code class="docutils literal notranslate"><span class="pre">HOST_INCLUDE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-host-lib-dir"><code class="docutils literal notranslate"><span class="pre">HOST_LIB_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-host-share-dir"><code class="docutils literal notranslate"><span class="pre">HOST_SHARE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-images-dir"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-license-dir"><code class="docutils literal notranslate"><span class="pre">LICENSE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-njobs"><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-njobsconf"><code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-output-dir"><code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-build-base-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-build-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-build-output-dir"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_OUTPUT_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-cache-dir"><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-cache-file"><code class="docutils literal notranslate"><span class="pre">PKG_CACHE_FILE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-defdir"><code class="docutils literal notranslate"><span class="pre">PKG_DEFDIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-devmode"><code class="docutils literal notranslate"><span class="pre">PKG_DEVMODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-internal"><code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-localsrcs"><code class="docutils literal notranslate"><span class="pre">PKG_LOCALSRCS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-name"><code class="docutils literal notranslate"><span class="pre">PKG_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-revision"><code class="docutils literal notranslate"><span class="pre">PKG_REVISION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-site"><code class="docutils literal notranslate"><span class="pre">PKG_SITE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-version"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-prefix"><code class="docutils literal notranslate"><span class="pre">PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-prefixed-host-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_HOST_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-prefixed-staging-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_STAGING_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-prefixed-target-dir"><code class="docutils literal notranslate"><span class="pre">PREFIXED_TARGET_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-build-id"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-build-variant"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-clean"><code class="docutils literal notranslate"><span class="pre">RELENG_CLEAN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-debug"><code class="docutils literal notranslate"><span class="pre">RELENG_DEBUG</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-devmode"><code class="docutils literal notranslate"><span class="pre">RELENG_DEVMODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-distclean"><code class="docutils literal notranslate"><span class="pre">RELENG_DISTCLEAN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-exec"><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-force"><code class="docutils literal notranslate"><span class="pre">RELENG_FORCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-host-os-linux"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_LINUX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-host-os-macos"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-host-os-windows"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-input-action"><code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-localsrcs"><code class="docutils literal notranslate"><span class="pre">RELENG_LOCALSRCS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-mrproper"><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-profiles"><code class="docutils literal notranslate"><span class="pre">RELENG_PROFILES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-query"><code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-rebuild"><code class="docutils literal notranslate"><span class="pre">RELENG_REBUILD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-reconfigure"><code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-reinstall"><code class="docutils literal notranslate"><span class="pre">RELENG_REINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-release"><code class="docutils literal notranslate"><span class="pre">RELENG_RELEASE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-script"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-script-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-target-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_TARGET_PKG</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-verbose"><code class="docutils literal notranslate"><span class="pre">RELENG_VERBOSE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-version"><code class="docutils literal notranslate"><span class="pre">RELENG_VERSION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-root-dir"><code class="docutils literal notranslate"><span class="pre">ROOT_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-staging-bin-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_BIN_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-staging-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-staging-include-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_INCLUDE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-staging-lib-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_LIB_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-staging-share-dir"><code class="docutils literal notranslate"><span class="pre">STAGING_SHARE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-symbols-dir"><code class="docutils literal notranslate"><span class="pre">SYMBOLS_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-target-bin-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_BIN_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-target-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-target-include-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_INCLUDE_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-target-lib-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_LIB_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-target-share-dir"><code class="docutils literal notranslate"><span class="pre">TARGET_SHARE_DIR</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/environment/#package-specific-variables">Package-specific variables</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-var-build-dir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-var-build-output-dir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_OUTPUT_DIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-var-defdir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_DEFDIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-var-name"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_NAME</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-var-revision"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_REVISION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#pkg-var-version"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_VERSION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-var-build-dir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-var-output-dir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_BUILD_OUTPUT_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-var-defdir"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_DEFDIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-var-name"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-var-revision"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_REVISION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-pkg-var-version"><code class="docutils literal notranslate"><span class="pre">&lt;PKG&gt;_VERSION</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/environment/#script-only-variables">Script-only variables</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-generated-licenses"><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_LICENSES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-generated-sboms"><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_SBOMS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-generated-licenses"><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_LICENSES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-generated-sboms"><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_SBOMS</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/environment/#other-variables">Other variables</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-assets-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-assets-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR=&lt;dir&gt;</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-build-id-set"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID=&lt;id&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-build-id-no-implicit"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID_NO_IMPLICIT=1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-build-id-no-implicit"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID_NO_IMPLICIT=1</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-build-variant-set"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT=&lt;variant&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-cache-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-delayed-start"><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-dl-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-global-output-container-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-global-output-container-no-images"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-ignore-running-as-root"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-ignore-unknown-args"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-images-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-output-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-parallel-level"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#releng-quirks"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#tool-overrides">Tool overrides</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-cache-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-delayed-start"><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-dl-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-global-out-container-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-global-out-container-no-images"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-ignore-running-as-root"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-ignore-unknown-args"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-images-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-out-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-parallel-level"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-quirks"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-tool-overrides">Tool overrides</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="guides/packages/packages/">Packages</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/common-pkg-options/">Common options</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#libfoo-install-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_TYPE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#libfoo-license"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#libfoo-license-files"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#libfoo-needs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#libfoo-site"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#libfoo-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_TYPE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#libfoo-version"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#pkg-opt-install-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_TYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#pkg-opt-license"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#pkg-opt-license-files"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#pkg-opt-needs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#pkg-opt-site"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#pkg-opt-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_TYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/common-pkg-options/#pkg-opt-version"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/advanced-pkg-options/">Advanced options</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-build-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_IGNORE_CACHE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-devmode-patches"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_PATCHES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-devmode-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_REVISION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-devmode-skip-integrity-check"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_SKIP_INTEGRITY_CHECK</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-exclude-sbom"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXCLUDE_SBOM</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-extension"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTENSION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-external"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTERNAL</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-extopt"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTOPT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-extract-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTRACT_TYPE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-fetch-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FETCH_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-fixed-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FIXED_JOBS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-force-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-git-config"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-git-depth"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_DEPTH</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-git-refspecs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-git-submodules"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-git-verify-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_VERIFY_REVISION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-host-provides"><code class="docutils literal notranslate"><span class="pre">LIBFOO_HOST_PROVIDES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-ignore-patches"><code class="docutils literal notranslate"><span class="pre">LIBFOO_IGNORE_PATCHES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-internal"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INTERNAL</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-max-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-network-isolation"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-no-extraction"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-only-devmode"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-patch-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PATCH_SUBDIR</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-preextract"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-prefix"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREFIX</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-strip-count"><code class="docutils literal notranslate"><span class="pre">LIBFOO_STRIP_COUNT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#libfoo-vcs-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-build-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_IGNORE_CACHE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-devmode-patches"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_PATCHES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-devmode-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_REVISION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-devmode-skip-integrity-check"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEVMODE_SKIP_INTEGRITY_CHECK</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-exclude-sbom"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXCLUDE_SBOM</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-extension"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTENSION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-external"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTERNAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-extopt"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTOPT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-extract-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_EXTRACT_TYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-fetch-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FETCH_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-fixed-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FIXED_JOBS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-force-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-git-config"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-git-depth"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_DEPTH</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-git-object-format"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_OBJECT_FORMAT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-git-refspecs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-git-submodules"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-git-verify-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_VERIFY_REVISION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-host-provides"><code class="docutils literal notranslate"><span class="pre">LIBFOO_HOST_PROVIDES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-ignore-patches"><code class="docutils literal notranslate"><span class="pre">LIBFOO_IGNORE_PATCHES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-internal"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INTERNAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-max-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-network-isolation"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-no-extraction"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-only-devmode"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-patch-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PATCH_SUBDIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-preextract"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-prefix"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-revision"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-strip-count"><code class="docutils literal notranslate"><span class="pre">LIBFOO_STRIP_COUNT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-vcs-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/system-pkg-options/">System-specific options</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/system-pkg-options/#libfoo-vsdevcmd"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VSDEVCMD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/system-pkg-options/#libfoo-vsdevcmd-products"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VSDEVCMD_PRODUCTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/system-pkg-options/#pkg-opt-vsdevcmd"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VSDEVCMD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/system-pkg-options/#pkg-opt-vsdevcmd-products"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VSDEVCMD_PRODUCTS</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/bootstrapping/">Bootstrapping</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/post-processing/">Post-processing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/site-definitions/">Site definitions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#breezy-site">Breezy site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#cvs-site">CVS site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#file-site">File site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#git-site">Git site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#local-site">Local site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#lore-site">Lore site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#mercurial-site">Mercurial site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#perforce-site">Perforce site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#rsync-site">rsync site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#scp-site">SCP site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#svn-site">SVN site</a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#url-site-default">URL site (default)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-breezy">Breezy site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-cvs">CVS site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-file">File site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-git">Git site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-local">Local site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-lore">Lore site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-mercurial">Mercurial site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-perforce">Perforce site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-rsync">rsync site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-scp">SCP site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-svn">SVN site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/site-definitions/#site-url">URL site (default)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/hash-file/">Hash file</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/ascii-armor/">ASCII armor</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-script/">Script package (default)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-autotools/">Autotools package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-autotools-autoreconf"><code class="docutils literal notranslate"><span class="pre">LIBFOO_AUTOTOOLS_AUTORECONF</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-autoreconf"><code class="docutils literal notranslate"><span class="pre">LIBFOO_AUTOTOOLS_AUTORECONF</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-autotools/#pkg-opt-autotools-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-cargo/">Cargo package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-cargo-name"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-cargo-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-name"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-cmake/">CMake package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-cmake-build-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CMAKE_BUILD_TYPE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-cmake-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CMAKE_NOINSTALL</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-build-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CMAKE_BUILD_TYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CMAKE_NOINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cmake/#pkg-opt-cmake-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-make/">Make package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-make-configure"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAKE_CONFIGURE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#libfoo-make-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAKE_NOINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-configure"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAKE_CONFIGURE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-make/#pkg-opt-make-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAKE_NOINSTALL</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-meson/">Meson package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-meson-build-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MESON_BUILD_TYPE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#libfoo-meson-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MESON_NOINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-build-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MESON_BUILD_TYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-meson/#pkg-opt-meson-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MESON_NOINSTALL</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-python/">Python package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-python-dist-path"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_DIST_PATH</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-python-installer-interpreter"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_INTERPRETER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-python-installer-launcher-kind"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_LAUNCHER_KIND</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-python-installer-scheme"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_SCHEME</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-python-interpreter"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INTERPRETER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#libfoo-python-setup-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_SETUP_TYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-dist-path"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_DIST_PATH</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-installer-interpreter"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_INTERPRETER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-installer-launcher-kind"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_LAUNCHER_KIND</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-installer-scheme"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_SCHEME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-interpreter"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INTERPRETER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-python/#pkg-opt-python-setup-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_SETUP_TYPE</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-scons/">SCons package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#libfoo-scons-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SCONS_NOINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-scons/#pkg-opt-scons-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SCONS_NOINSTALL</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-waf/">Waf package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#libfoo-waf-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_WAF_NOINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-waf/#pkg-opt-waf-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_WAF_NOINSTALL</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/pkg-type-xmake/">Xmake package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-xmake-build-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_XMAKE_BUILD_TYPE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#libfoo-xmake-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_XMAKE_NOINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-build-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_XMAKE_BUILD_TYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-xmake/#pkg-opt-xmake-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_XMAKE_NOINSTALL</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/hacking/">Package hacking</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/packages/deprecated-pkg-options/">Deprecated options</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/deprecated-pkg-options/#libfoo-dependencies"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEPENDENCIES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/deprecated-pkg-options/#libfoo-remote-config"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/packages/deprecated-pkg-options/#libfoo-remote-scripts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/deprecated-pkg-options/#pkg-opt-dependencies"><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEPENDENCIES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/deprecated-pkg-options/#pkg-opt-remote-config"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/deprecated-pkg-options/#pkg-opt-remote-scripts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -996,8 +1000,8 @@ between the staging/target area with the host system.</p>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/script-helpers/#available-variables">Available variables</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="guides/script-helpers/#releng-args"><code class="docutils literal notranslate"><span class="pre">releng_args</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/script-helpers/#releng-version"><code class="docutils literal notranslate"><span class="pre">releng_version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/script-helpers/#vars-releng-args"><code class="docutils literal notranslate"><span class="pre">releng_args</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/script-helpers/#vars-releng-version"><code class="docutils literal notranslate"><span class="pre">releng_version</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/script-helpers/#imported-python-modules-functions-etc">Imported Python modules/functions/etc.</a></li>
@@ -1050,6 +1054,7 @@ between the staging/target area with the host system.</p>
 <li class="toctree-l5"><a class="reference internal" href="guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l5"><a class="reference internal" href="guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l5"><a class="reference internal" href="guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l5"><a class="reference internal" href="guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l5"><a class="reference internal" href="guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l5"><a class="reference internal" href="guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l5"><a class="reference internal" href="guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -1163,6 +1168,8 @@ between the staging/target area with the host system.</p>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=6dbb43f8"></script>
     <script src="_static/tabs.js?v=3ee01567"></script>
     <script src="_static/translations.js?v=f85f4cfb"></script>
     </body>

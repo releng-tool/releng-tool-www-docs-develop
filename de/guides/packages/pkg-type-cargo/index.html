@@ -9,6 +9,7 @@
         <title>Cargo package - releng-tool Dokumentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -435,7 +437,7 @@
 </div>
 <p>A Cargo package provides support for processing a <a class="reference external" href="https://doc.rust-lang.org/cargo/">Cargo</a> supported
 module.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">&#39;cargo&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'cargo'</span>
 </pre></div>
 </div>
 <p>During the configuration stage of a Cargo package, <code class="docutils literal notranslate"><span class="pre">cargo</span></code> will be invoked to
@@ -519,22 +521,22 @@ path (<code class="docutils literal notranslate"><span class="pre">--root</span>
 <a class="reference internal" href="#pkg-opt-cargo-noinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></span></a>.</p>
 </div>
 </div>
-<section id="libfoo-build-defs">
-<span id="pkg-opt-cargo-build-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code><a class="headerlink" href="#libfoo-build-defs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-build-defs">
+<span id="libfoo-build-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code><a class="headerlink" href="#pkg-opt-cargo-build-defs" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
 can is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;-Doption=value&quot; to the command</span>
-    <span class="s1">&#39;option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "-Doption=value" to the command</span>
+    <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-build-env">
-<span id="pkg-opt-cargo-build-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code><a class="headerlink" href="#libfoo-build-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-build-env">
+<span id="libfoo-build-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code><a class="headerlink" href="#pkg-opt-cargo-build-env" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -543,13 +545,13 @@ option is defined as a dictionary with key-value pairs where the key is the
 environment name and the value is the environment variable’s value. This
 field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-build-opts">
-<span id="pkg-opt-cargo-build-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code><a class="headerlink" href="#libfoo-build-opts" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-build-opts">
+<span id="libfoo-build-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code><a class="headerlink" href="#pkg-opt-cargo-build-opts" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -558,23 +560,23 @@ option can be defined as a dictionary of string pairs or a list with
 strings – either way defined will generate argument values to include in
 the build event. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
-    <span class="c1"># adds &quot;--flag&quot; to the command</span>
-    <span class="s1">&#39;--flag&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
+    <span class="c1"># adds "--flag" to the command</span>
+    <span class="s1">'--flag'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
 <span class="p">}</span>
-
-<span class="c1"># (or)</span>
-
-<span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="c1"># adds &quot;--some-option&quot; to the command</span>
-    <span class="s1">&#39;--some-option&#39;</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># adds "--some-option" to the command</span>
+    <span class="s1">'--some-option'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-cargo-name">
-<span id="pkg-opt-cargo-name"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code><a class="headerlink" href="#libfoo-cargo-name" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-name">
+<span id="libfoo-cargo-name"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code><a class="headerlink" href="#pkg-opt-cargo-name" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.4.</span></p>
 </div>
@@ -582,12 +584,12 @@ the build event. This field is optional.</p>
 Cargo name is assumed to be the same as the package name used in releng-tool.
 If the names do not match, it is recommended to explicitly set the package
 name as it will be used to patch package dependencies together.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CARGO_NAME</span> <span class="o">=</span> <span class="s1">&#39;example-name&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CARGO_NAME</span> <span class="o">=</span> <span class="s1">'example-name'</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-cargo-noinstall">
-<span id="pkg-opt-cargo-noinstall"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code><a class="headerlink" href="#libfoo-cargo-noinstall" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-noinstall">
+<span id="libfoo-cargo-noinstall"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code><a class="headerlink" href="#pkg-opt-cargo-noinstall" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.4.</span></p>
 </div>
@@ -599,8 +601,8 @@ By default, the installation stage is invoked with a value of <code class="docut
 </pre></div>
 </div>
 </section>
-<section id="libfoo-env">
-<span id="pkg-opt-cargo-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code><a class="headerlink" href="#libfoo-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-env">
+<span id="libfoo-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code><a class="headerlink" href="#pkg-opt-cargo-env" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.17.</span></p>
 </div>
@@ -612,14 +614,14 @@ package. This option is defined as a dictionary with key-value pairs where
 the key is the environment name and the value is the environment variable’s
 value. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../../configuration/#conf-environment"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">environment</span></code></span></a>.</p>
 </section>
-<section id="libfoo-install-defs">
-<span id="pkg-opt-cargo-install-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code><a class="headerlink" href="#libfoo-install-defs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-install-defs">
+<span id="libfoo-install-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code><a class="headerlink" href="#pkg-opt-cargo-install-defs" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -627,14 +629,14 @@ value. This field is optional.</p>
 option can is defined as a dictionary of string pairs. This field is
 optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option=value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option=value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-install-env">
-<span id="pkg-opt-cargo-install-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code><a class="headerlink" href="#libfoo-install-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-install-env">
+<span id="libfoo-install-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code><a class="headerlink" href="#pkg-opt-cargo-install-env" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -643,13 +645,13 @@ This option is defined as a dictionary with key-value pairs where the key is
 the environment name and the value is the environment variable’s value. This
 field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-install-opts">
-<span id="pkg-opt-cargo-install-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code><a class="headerlink" href="#libfoo-install-opts" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-cargo-install-opts">
+<span id="libfoo-install-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code><a class="headerlink" href="#pkg-opt-cargo-install-opts" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -658,17 +660,17 @@ This option can be defined as a dictionary of string pairs or a list with
 strings – either way defined will generate argument values to include in
 the installation event. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_OPTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
-    <span class="c1"># adds &quot;--flag&quot; to the command</span>
-    <span class="s1">&#39;--flag&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
+    <span class="c1"># adds "--flag" to the command</span>
+    <span class="s1">'--flag'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
 <span class="p">}</span>
-
-<span class="c1"># (or)</span>
-
-<span class="n">LIBFOO_INSTALL_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="c1"># adds &quot;--some-option&quot; to the command</span>
-    <span class="s1">&#39;--some-option&#39;</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_OPTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># adds "--some-option" to the command</span>
+    <span class="s1">'--some-option'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -735,15 +737,15 @@ the installation event. This field is optional.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Cargo package</a><ul>
-<li><a class="reference internal" href="#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-cargo-name"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-cargo-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-name"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -759,6 +761,8 @@ the installation event. This field is optional.</p>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../../_static/translations.js?v=9bf55d28"></script>
     </body>

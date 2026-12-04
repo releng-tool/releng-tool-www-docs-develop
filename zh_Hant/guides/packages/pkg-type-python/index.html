@@ -9,6 +9,7 @@
         <title>Python package - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -429,8 +431,8 @@
 <h1>Python package<a class="headerlink" href="#python-package" title="Link to this heading">¶</a></h1>
 <p>A Python package provides support for processing a <a class="reference external" href="https://www.python.org/">Python</a>
 supported module.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">&#39;python&#39;</span>
-<span class="n">LIBFOO_PYTHON_SETUP_TYPE</span> <span class="o">=</span> <span class="s1">&#39;setuptools&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'python'</span>
+<span class="n">LIBFOO_PYTHON_SETUP_TYPE</span> <span class="o">=</span> <span class="s1">'setuptools'</span>
 </pre></div>
 </div>
 <p>Only the build and installation phases are used when processing the sources
@@ -458,7 +460,7 @@ information.</p>
 <p>A developer can override what Python interpreter to use by
 configuring the <a class="reference internal" href="#pkg-opt-python-interpreter"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INTERPRETER</span></code></span></a>
 option in a package:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INTERPRETER</span> <span class="o">=</span> <span class="s1">&#39;/opt/my-custom-python-build/python&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INTERPRETER</span> <span class="o">=</span> <span class="s1">'/opt/my-custom-python-build/python'</span>
 </pre></div>
 </div>
 <p>The following shows the default arguments used in a package's build stage based
@@ -503,7 +505,7 @@ Python package to set. See also the
 </div>
 <p>However, if <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> does not exist, the <code class="docutils literal notranslate"><span class="pre">setuptools</span></code> module will be
 imported and <code class="docutils literal notranslate"><span class="pre">setup()</span></code> will be triggered:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python -c &quot;import setuptools; setuptools.setup()&quot; --no-user-cfg bdist_wheel
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python -c "import setuptools; setuptools.setup()" --no-user-cfg bdist_wheel
 </pre></div>
 </div>
 </div>
@@ -514,22 +516,22 @@ imported and <code class="docutils literal notranslate"><span class="pre">setup(
 </div>
 </div>
 </div>
-<section id="libfoo-build-defs">
-<span id="pkg-opt-python-build-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code><a class="headerlink" href="#libfoo-build-defs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-build-defs">
+<span id="libfoo-build-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code><a class="headerlink" href="#pkg-opt-python-build-defs" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
 can is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option=value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option=value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-build-env">
-<span id="pkg-opt-python-build-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code><a class="headerlink" href="#libfoo-build-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-build-env">
+<span id="libfoo-build-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code><a class="headerlink" href="#pkg-opt-python-build-env" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -538,13 +540,13 @@ option is defined as a dictionary with key-value pairs where the key is the
 environment name and the value is the environment variable's value. This
 field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-build-opts">
-<span id="pkg-opt-python-build-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code><a class="headerlink" href="#libfoo-build-opts" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-build-opts">
+<span id="libfoo-build-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code><a class="headerlink" href="#pkg-opt-python-build-opts" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -553,23 +555,23 @@ option can be defined as a dictionary of string pairs or a list with
 strings -- either way defined will generate argument values to include in
 the build event. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
-    <span class="c1"># adds &quot;--flag&quot; to the command</span>
-    <span class="s1">&#39;--flag&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
+    <span class="c1"># adds "--flag" to the command</span>
+    <span class="s1">'--flag'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
 <span class="p">}</span>
-
-<span class="c1"># (or)</span>
-
-<span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="c1"># adds &quot;--some-option&quot; to the command</span>
-    <span class="s1">&#39;--some-option&#39;</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># adds "--some-option" to the command</span>
+    <span class="s1">'--some-option'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-env">
-<span id="pkg-opt-python-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code><a class="headerlink" href="#libfoo-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-env">
+<span id="libfoo-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code><a class="headerlink" href="#pkg-opt-python-env" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.17.</span></p>
 </div>
@@ -581,14 +583,14 @@ package. This option is defined as a dictionary with key-value pairs where
 the key is the environment name and the value is the environment variable's
 value. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../../configuration/#conf-environment"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">environment</span></code></span></a>.</p>
 </section>
-<section id="libfoo-python-dist-path">
-<span id="pkg-opt-python-dist-path"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_DIST_PATH</span></code><a class="headerlink" href="#libfoo-python-dist-path" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-dist-path">
+<span id="libfoo-python-dist-path"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_DIST_PATH</span></code><a class="headerlink" href="#pkg-opt-python-dist-path" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
 </div>
@@ -603,12 +605,12 @@ fail to find and install the package.</p>
 <p>This option informs releng-tool what container folder hosts the provided
 wheel package. For example, if the Python package configures itself to
 output into <code class="docutils literal notranslate"><span class="pre">build/dist</span></code>, the following configuration can be used:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_DIST_PATH</span> <span class="o">=</span> <span class="s1">&#39;build/dist&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_DIST_PATH</span> <span class="o">=</span> <span class="s1">'build/dist'</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-python-installer-interpreter">
-<span id="pkg-opt-python-installer-interpreter"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_INTERPRETER</span></code><a class="headerlink" href="#libfoo-python-installer-interpreter" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-installer-interpreter">
+<span id="libfoo-python-installer-interpreter"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_INTERPRETER</span></code><a class="headerlink" href="#pkg-opt-python-installer-interpreter" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.3.</span></p>
 </div>
@@ -636,7 +638,7 @@ Python package defines project scripts).</p>
 </div>
 <p>An example using a custom interpreter <code class="docutils literal notranslate"><span class="pre">/opt/custom/python</span></code> for project
 scripts can be done using:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_INTERPRETER</span> <span class="o">=</span> <span class="s1">&#39;/opt/custom/python&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_INTERPRETER</span> <span class="o">=</span> <span class="s1">'/opt/custom/python'</span>
 </pre></div>
 </div>
 <p>Which should generate project scripts with a shebang:</p>
@@ -647,8 +649,8 @@ scripts can be done using:</p>
 <p>Before the introduction of this variable, the interpreter used would
 be configured to the same interpreter used by releng-tool.</p>
 </section>
-<section id="libfoo-python-installer-launcher-kind">
-<span id="pkg-opt-python-installer-launcher-kind"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_LAUNCHER_KIND</span></code><a class="headerlink" href="#libfoo-python-installer-launcher-kind" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-installer-launcher-kind">
+<span id="libfoo-python-installer-launcher-kind"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_LAUNCHER_KIND</span></code><a class="headerlink" href="#pkg-opt-python-installer-launcher-kind" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
 </div>
@@ -666,12 +668,12 @@ Options may include:</p>
 </ul>
 <p>For example, to explicitly build POSIX executable scripts, the following
 configuration can be defined:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_SCHEME</span> <span class="o">=</span> <span class="s1">&#39;posix&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_SCHEME</span> <span class="o">=</span> <span class="s1">'posix'</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-python-installer-scheme">
-<span id="pkg-opt-python-installer-scheme"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_SCHEME</span></code><a class="headerlink" href="#libfoo-python-installer-scheme" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-installer-scheme">
+<span id="libfoo-python-installer-scheme"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_SCHEME</span></code><a class="headerlink" href="#pkg-opt-python-installer-scheme" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
 </div>
@@ -714,42 +716,42 @@ releng-tool uses the following scheme entries:</p>
 </div>
 <p>A package can be configured with a scheme <code class="docutils literal notranslate"><span class="pre">native</span></code> to use the default
 install target based on the native system:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_SCHEME</span> <span class="o">=</span> <span class="s1">&#39;native&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_SCHEME</span> <span class="o">=</span> <span class="s1">'native'</span>
 </pre></div>
 </div>
 <p>Packages can also use schemes supported by Python's <a class="reference external" href="https://docs.python.org/3/library/sysconfig.html"><code class="docutils literal notranslate"><span class="pre">sysconfig</span></code></a>
 module. For example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_SCHEME</span> <span class="o">=</span> <span class="s1">&#39;posix_prefix&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_SCHEME</span> <span class="o">=</span> <span class="s1">'posix_prefix'</span>
 </pre></div>
 </div>
 <p>A package may also define a custom scheme:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_SCHEME</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;data&#39;</span><span class="p">:</span>        <span class="s1">&#39;&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;include&#39;</span><span class="p">:</span>     <span class="s1">&#39;include/python&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;platinclude&#39;</span><span class="p">:</span> <span class="s1">&#39;include/python&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;platlib&#39;</span><span class="p">:</span>     <span class="s1">&#39;lib/python&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;platstdlib&#39;</span><span class="p">:</span>  <span class="s1">&#39;lib/python&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;purelib&#39;</span><span class="p">:</span>     <span class="s1">&#39;lib/python&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;scripts&#39;</span><span class="p">:</span>     <span class="s1">&#39;bin&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;stdlib&#39;</span><span class="p">:</span>      <span class="s1">&#39;lib/python&#39;</span><span class="p">,</span>
+    <span class="s1">'data'</span><span class="p">:</span>        <span class="s1">''</span><span class="p">,</span>
+    <span class="s1">'include'</span><span class="p">:</span>     <span class="s1">'include/python'</span><span class="p">,</span>
+    <span class="s1">'platinclude'</span><span class="p">:</span> <span class="s1">'include/python'</span><span class="p">,</span>
+    <span class="s1">'platlib'</span><span class="p">:</span>     <span class="s1">'lib/python'</span><span class="p">,</span>
+    <span class="s1">'platstdlib'</span><span class="p">:</span>  <span class="s1">'lib/python'</span><span class="p">,</span>
+    <span class="s1">'purelib'</span><span class="p">:</span>     <span class="s1">'lib/python'</span><span class="p">,</span>
+    <span class="s1">'scripts'</span><span class="p">:</span>     <span class="s1">'bin'</span><span class="p">,</span>
+    <span class="s1">'stdlib'</span><span class="p">:</span>      <span class="s1">'lib/python'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-python-interpreter">
-<span id="pkg-opt-python-interpreter"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INTERPRETER</span></code><a class="headerlink" href="#libfoo-python-interpreter" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-interpreter">
+<span id="libfoo-python-interpreter"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INTERPRETER</span></code><a class="headerlink" href="#pkg-opt-python-interpreter" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Defines a specific Python interpreter when processing the build and
 installation stages for a package. If not specified, the system's Python
 interpreter will be used. This field is optional.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INTERPRETER</span> <span class="o">=</span> <span class="s1">&#39;&lt;path&gt;&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INTERPRETER</span> <span class="o">=</span> <span class="s1">'&lt;path&gt;'</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-python-setup-type">
-<span id="pkg-opt-python-setup-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_SETUP_TYPE</span></code><a class="headerlink" href="#libfoo-python-setup-type" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-python-setup-type">
+<span id="libfoo-python-setup-type"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_SETUP_TYPE</span></code><a class="headerlink" href="#pkg-opt-python-setup-type" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -803,7 +805,7 @@ The following outlines available setup types in releng-tool:</p>
 </table>
 </div>
 <p>For example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_SETUP_TYPE</span> <span class="o">=</span> <span class="s1">&#39;setuptools&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_SETUP_TYPE</span> <span class="o">=</span> <span class="s1">'setuptools'</span>
 </pre></div>
 </div>
 <p>Host environments are required to pre-install needed packages in their
@@ -878,16 +880,16 @@ with <code class="docutils literal notranslate"><span class="pre">bdist_wheel</s
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Python package</a><ul>
-<li><a class="reference internal" href="#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-python-dist-path"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_DIST_PATH</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-python-installer-interpreter"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_INTERPRETER</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-python-installer-launcher-kind"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_LAUNCHER_KIND</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-python-installer-scheme"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_SCHEME</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-python-interpreter"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INTERPRETER</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-python-setup-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_SETUP_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-dist-path"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_DIST_PATH</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-installer-interpreter"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_INTERPRETER</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-installer-launcher-kind"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_LAUNCHER_KIND</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-installer-scheme"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INSTALLER_SCHEME</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-interpreter"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INTERPRETER</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-python-setup-type"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_SETUP_TYPE</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -903,6 +905,8 @@ with <code class="docutils literal notranslate"><span class="pre">bdist_wheel</s
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

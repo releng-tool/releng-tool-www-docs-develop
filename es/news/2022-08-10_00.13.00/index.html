@@ -9,6 +9,7 @@
         <title>0.13 (2022-08-10) - documentación de releng-tool -</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -459,8 +461,8 @@ setup types:</p>
 </ul>
 <p>For example, if a Python package wishes to use Setuptools, the following
 can be used:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">&#39;python&#39;</span>
-<span class="n">LIBFOO_PYTHON_SETUP_TYPE</span> <span class="o">=</span> <span class="s1">&#39;setuptools&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'python'</span>
+<span class="n">LIBFOO_PYTHON_SETUP_TYPE</span> <span class="o">=</span> <span class="s1">'setuptools'</span>
 </pre></div>
 </div>
 <p>For PEP 517 build systems, the <a class="reference external" href="https://installer.readthedocs.io">installer</a>
@@ -476,8 +478,8 @@ first enabling development mode:</p>
 </div>
 <p>For example, with development mode enabled, a <code class="docutils literal notranslate"><span class="pre">LIBFOO</span></code> package would instead
 fetch sources from the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch with the following package configuration:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_REVISION</span> <span class="o">=</span> <span class="s1">&#39;main&#39;</span>
-<span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;v3.0&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_REVISION</span> <span class="o">=</span> <span class="s1">'main'</span>
+<span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'v3.0'</span>
 </pre></div>
 </div>
 <p>Developers may wish to have more than one alternative mode to target for,
@@ -492,12 +494,12 @@ configured with <code class="docutils literal notranslate"><span class="pre">tes
 will use as well as other possible tweaks. For example, with the following
 package definition:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">DEFAULT_SITE</span><span class="p">:</span> <span class="s1">&#39;https://pkgs.example.com/releases/libfoo-$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">.tar.gz&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;test&#39;</span><span class="p">:</span> <span class="s1">&#39;https://git.example.com/libfoo.git&#39;</span><span class="p">,</span>
+    <span class="n">DEFAULT_SITE</span><span class="p">:</span> <span class="s1">'https://pkgs.example.com/releases/libfoo-$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">.tar.gz'</span><span class="p">,</span>
+    <span class="s1">'test'</span><span class="p">:</span> <span class="s1">'https://git.example.com/libfoo.git'</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;test&#39;</span><span class="p">:</span> <span class="s1">&#39;main&#39;</span><span class="p">,</span>
+    <span class="s1">'test'</span><span class="p">:</span> <span class="s1">'main'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -559,7 +561,7 @@ for users who wish to avoid scenarios using <code class="docutils literal notran
 destination directory exists or avoiding the need to add a trailing file
 separator at the end of the destination target. An example of this new call
 is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_copy_into</span><span class="p">(</span><span class="s1">&#39;my-file&#39;</span><span class="p">,</span> <span class="s1">&#39;my-directory&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_copy_into</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-directory'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -663,6 +665,8 @@ certificates instead. For example:</p>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../_static/translations.js?v=f85f4cfb"></script>
     </body>

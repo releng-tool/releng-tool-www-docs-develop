@@ -9,6 +9,7 @@
         <title>Tutorial “A toolchain example” - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -503,34 +505,34 @@ specifics of the project configuration in <code class="docutils literal notransl
 following contents to the configuration:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;htop&#39;</span><span class="p">,</span>
+        <span class="s1">'htop'</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 
 <span class="c1"># location of the toolchain to use</span>
-<span class="n">MY_TOOLCHAIN_ROOT</span> <span class="o">=</span> <span class="s1">&#39;/opt/aarch64--glibc--stable-2022.08-1&#39;</span>
+<span class="n">MY_TOOLCHAIN_ROOT</span> <span class="o">=</span> <span class="s1">'/opt/aarch64--glibc--stable-2022.08-1'</span>
 <span class="n">MY_TOOLCHAIN_SYSROOT</span> <span class="o">=</span> <span class="n">releng_join</span><span class="p">(</span>
-    <span class="n">MY_TOOLCHAIN_ROOT</span><span class="p">,</span> <span class="s1">&#39;aarch64-buildroot-linux-gnu/sysroot&#39;</span><span class="p">)</span>
+    <span class="n">MY_TOOLCHAIN_ROOT</span><span class="p">,</span> <span class="s1">'aarch64-buildroot-linux-gnu/sysroot'</span><span class="p">)</span>
 
 <span class="c1"># flag buildroot toolchain to be strict with includes</span>
-<span class="n">releng_env</span><span class="p">(</span><span class="s1">&#39;BR_COMPILER_PARANOID_UNSAFE_PATH&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">)</span>
+<span class="n">releng_env</span><span class="p">(</span><span class="s1">'BR_COMPILER_PARANOID_UNSAFE_PATH'</span><span class="p">,</span> <span class="s1">'1'</span><span class="p">)</span>
 
 <span class="n">MY_TOOLCHAIN_CONF_ENV</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># configure compiler/linker options</span>
-    <span class="s1">&#39;CC&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_ROOT</span><span class="si">}</span><span class="s1">/bin/aarch64-linux-gcc&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;CXX&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_ROOT</span><span class="si">}</span><span class="s1">/bin/aarch64-linux-g++&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;CFLAGS&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -I$</span><span class="se">{{</span><span class="s1">STAGING_INCLUDE_DIR</span><span class="se">}}</span><span class="s1">&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;CXXLAGS&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -I$</span><span class="se">{{</span><span class="s1">STAGING_INCLUDE_DIR</span><span class="se">}}</span><span class="s1">&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;LDFLAGS&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -L$</span><span class="se">{{</span><span class="s1">STAGING_LIB_DIR</span><span class="se">}}</span><span class="s1">&#39;</span><span class="p">,</span>
+    <span class="s1">'CC'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_ROOT</span><span class="si">}</span><span class="s1">/bin/aarch64-linux-gcc'</span><span class="p">,</span>
+    <span class="s1">'CXX'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_ROOT</span><span class="si">}</span><span class="s1">/bin/aarch64-linux-g++'</span><span class="p">,</span>
+    <span class="s1">'CFLAGS'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -I$</span><span class="se">{{</span><span class="s1">STAGING_INCLUDE_DIR</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span>
+    <span class="s1">'CXXLAGS'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -I$</span><span class="se">{{</span><span class="s1">STAGING_INCLUDE_DIR</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span>
+    <span class="s1">'LDFLAGS'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -L$</span><span class="se">{{</span><span class="s1">STAGING_LIB_DIR</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span>
     <span class="c1"># configure pkg-config to use staging directory</span>
-    <span class="s1">&#39;PKG_CONFIG_DIR&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;PKG_CONFIG_LIBDIR&#39;</span><span class="p">:</span> <span class="s1">&#39;$</span><span class="si">{STAGING_LIB_DIR}</span><span class="s1">/pkgconfig&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;PKG_CONFIG_SYSROOT_DIR&#39;</span><span class="p">:</span> <span class="s1">&#39;$</span><span class="si">{STAGING_DIR}</span><span class="s1">&#39;</span><span class="p">,</span>
+    <span class="s1">'PKG_CONFIG_DIR'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="s1">'PKG_CONFIG_LIBDIR'</span><span class="p">:</span> <span class="s1">'$</span><span class="si">{STAGING_LIB_DIR}</span><span class="s1">/pkgconfig'</span><span class="p">,</span>
+    <span class="s1">'PKG_CONFIG_SYSROOT_DIR'</span><span class="p">:</span> <span class="s1">'$</span><span class="si">{STAGING_DIR}</span><span class="s1">'</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="n">MY_TOOLCHAIN_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># configure for cross compiling</span>
-    <span class="s1">&#39;--host&#39;</span><span class="p">:</span> <span class="s1">&#39;aarch64-buildroot-linux&#39;</span><span class="p">,</span>
+    <span class="s1">'--host'</span><span class="p">:</span> <span class="s1">'aarch64-buildroot-linux'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -562,24 +564,24 @@ definitions/hashes for each package.</p>
 <h2>The libnl package<a class="headerlink" href="#the-libnl-package" title="Link to this heading">¶</a></h2>
 <p>Update the <code class="docutils literal notranslate"><span class="pre">libnl</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/libnl/libnl.rt</span></code>) with
 the following contents:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBNL_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">&#39;staging&#39;</span>
-<span class="n">LIBNL_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;LGPL-2.1-or-later&#39;</span><span class="p">]</span>
-<span class="n">LIBNL_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;COPYING&#39;</span><span class="p">]</span>
-<span class="n">LIBNL_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/thom311/libnl/releases/download/libnl3_7_0/libnl-3.7.0.tar.gz&#39;</span>
-<span class="n">LIBNL_TYPE</span> <span class="o">=</span> <span class="s1">&#39;autotools&#39;</span>
-<span class="n">LIBNL_VERSION</span> <span class="o">=</span> <span class="s1">&#39;3.7.0&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBNL_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'staging'</span>
+<span class="n">LIBNL_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'LGPL-2.1-or-later'</span><span class="p">]</span>
+<span class="n">LIBNL_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'COPYING'</span><span class="p">]</span>
+<span class="n">LIBNL_SITE</span> <span class="o">=</span> <span class="s1">'https://github.com/thom311/libnl/releases/download/libnl3_7_0/libnl-3.7.0.tar.gz'</span>
+<span class="n">LIBNL_TYPE</span> <span class="o">=</span> <span class="s1">'autotools'</span>
+<span class="n">LIBNL_VERSION</span> <span class="o">=</span> <span class="s1">'3.7.0'</span>
 
 <span class="n">LIBNL_CONF_ENV</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_ENV</span>
 <span class="n">LIBNL_CONF_DEFS</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_DEFS</span>
 
 <span class="n">LIBNL_CONF_OPTS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="c1"># static lib</span>
-    <span class="s1">&#39;--enable-static&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-shared&#39;</span><span class="p">,</span>
+    <span class="s1">'--enable-static'</span><span class="p">,</span>
+    <span class="s1">'--disable-shared'</span><span class="p">,</span>
     <span class="c1"># disable features that are not required</span>
-    <span class="s1">&#39;--disable-cli&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-debug&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-pthreads&#39;</span><span class="p">,</span>
+    <span class="s1">'--disable-cli'</span><span class="p">,</span>
+    <span class="s1">'--disable-debug'</span><span class="p">,</span>
+    <span class="s1">'--disable-pthreads'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -640,35 +642,35 @@ changes between versions.</p>
 <h2>The ncurses package<a class="headerlink" href="#the-ncurses-package" title="Link to this heading">¶</a></h2>
 <p>Update the <code class="docutils literal notranslate"><span class="pre">ncurses</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/ncurses/ncurses.rt</span></code>)
 with the following contents:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">NCURSES_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">&#39;staging&#39;</span>
-<span class="n">NCURSES_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;X11&#39;</span><span class="p">]</span>
-<span class="n">NCURSES_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;COPYING&#39;</span><span class="p">]</span>
-<span class="n">NCURSES_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://invisible-mirror.net/archives/ncurses/ncurses-$</span><span class="si">{NCURSES_VERSION}</span><span class="s1">.tar.gz&#39;</span>
-<span class="n">NCURSES_TYPE</span> <span class="o">=</span> <span class="s1">&#39;autotools&#39;</span>
-<span class="n">NCURSES_VERSION</span> <span class="o">=</span> <span class="s1">&#39;6.4&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">NCURSES_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'staging'</span>
+<span class="n">NCURSES_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'X11'</span><span class="p">]</span>
+<span class="n">NCURSES_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'COPYING'</span><span class="p">]</span>
+<span class="n">NCURSES_SITE</span> <span class="o">=</span> <span class="s1">'https://invisible-mirror.net/archives/ncurses/ncurses-$</span><span class="si">{NCURSES_VERSION}</span><span class="s1">.tar.gz'</span>
+<span class="n">NCURSES_TYPE</span> <span class="o">=</span> <span class="s1">'autotools'</span>
+<span class="n">NCURSES_VERSION</span> <span class="o">=</span> <span class="s1">'6.4'</span>
 
 <span class="n">NCURSES_CONF_ENV</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_ENV</span>
 <span class="n">NCURSES_CONF_DEFS</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_DEFS</span>
 
 <span class="n">NCURSES_CONF_OPTS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="c1"># static lib</span>
-    <span class="s1">&#39;--with-normal&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-shared&#39;</span><span class="p">,</span>
+    <span class="s1">'--with-normal'</span><span class="p">,</span>
+    <span class="s1">'--without-shared'</span><span class="p">,</span>
     <span class="c1"># disable features that are not required</span>
-    <span class="s1">&#39;--disable-db-install&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-ada&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-curses-h&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-cxx&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-cxx-binding&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-debug&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-gpm&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-manpages&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-progs&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-sysmouse&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-tack&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-tclib&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-termlib&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--without-tests&#39;</span><span class="p">,</span>
+    <span class="s1">'--disable-db-install'</span><span class="p">,</span>
+    <span class="s1">'--without-ada'</span><span class="p">,</span>
+    <span class="s1">'--without-curses-h'</span><span class="p">,</span>
+    <span class="s1">'--without-cxx'</span><span class="p">,</span>
+    <span class="s1">'--without-cxx-binding'</span><span class="p">,</span>
+    <span class="s1">'--without-debug'</span><span class="p">,</span>
+    <span class="s1">'--without-gpm'</span><span class="p">,</span>
+    <span class="s1">'--without-manpages'</span><span class="p">,</span>
+    <span class="s1">'--without-progs'</span><span class="p">,</span>
+    <span class="s1">'--without-sysmouse'</span><span class="p">,</span>
+    <span class="s1">'--without-tack'</span><span class="p">,</span>
+    <span class="s1">'--without-tclib'</span><span class="p">,</span>
+    <span class="s1">'--without-termlib'</span><span class="p">,</span>
+    <span class="s1">'--without-tests'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -698,29 +700,29 @@ provide a hash of the license document.</p>
 <p>Update the <code class="docutils literal notranslate"><span class="pre">htop</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/htop/htop.rt</span></code>) with the
 following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">HTOP_NEEDS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;libnl&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;ncurses&#39;</span><span class="p">,</span>
+    <span class="s1">'libnl'</span><span class="p">,</span>
+    <span class="s1">'ncurses'</span><span class="p">,</span>
 <span class="p">]</span>
 
-<span class="n">HTOP_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;GPL-2.0-or-later&#39;</span><span class="p">]</span>
-<span class="n">HTOP_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;COPYING&#39;</span><span class="p">]</span>
-<span class="n">HTOP_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/htop-dev/htop/releases/download/$</span><span class="si">{HTOP_VERSION}</span><span class="s1">/htop-$</span><span class="si">{HTOP_VERSION}</span><span class="s1">.tar.xz&#39;</span>
-<span class="n">HTOP_TYPE</span> <span class="o">=</span> <span class="s1">&#39;autotools&#39;</span>
-<span class="n">HTOP_VERSION</span> <span class="o">=</span> <span class="s1">&#39;3.2.2&#39;</span>
+<span class="n">HTOP_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'GPL-2.0-or-later'</span><span class="p">]</span>
+<span class="n">HTOP_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'COPYING'</span><span class="p">]</span>
+<span class="n">HTOP_SITE</span> <span class="o">=</span> <span class="s1">'https://github.com/htop-dev/htop/releases/download/$</span><span class="si">{HTOP_VERSION}</span><span class="s1">/htop-$</span><span class="si">{HTOP_VERSION}</span><span class="s1">.tar.xz'</span>
+<span class="n">HTOP_TYPE</span> <span class="o">=</span> <span class="s1">'autotools'</span>
+<span class="n">HTOP_VERSION</span> <span class="o">=</span> <span class="s1">'3.2.2'</span>
 
 <span class="n">HTOP_CONF_ENV</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_ENV</span>
 <span class="n">HTOP_CONF_DEFS</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_DEFS</span>
 
 <span class="n">HTOP_CONF_OPTS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="c1"># disable features that are not required</span>
-    <span class="s1">&#39;--disable-capabilities&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-dependency-tracking&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-hwloc&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-openvz&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-pcp&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-sensors&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-unicode&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;--disable-vserver&#39;</span><span class="p">,</span>
+    <span class="s1">'--disable-capabilities'</span><span class="p">,</span>
+    <span class="s1">'--disable-dependency-tracking'</span><span class="p">,</span>
+    <span class="s1">'--disable-hwloc'</span><span class="p">,</span>
+    <span class="s1">'--disable-openvz'</span><span class="p">,</span>
+    <span class="s1">'--disable-pcp'</span><span class="p">,</span>
+    <span class="s1">'--disable-sensors'</span><span class="p">,</span>
+    <span class="s1">'--disable-unicode'</span><span class="p">,</span>
+    <span class="s1">'--disable-vserver'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -842,6 +844,8 @@ that can be copied over to and run on an aarch64-running target.</p>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

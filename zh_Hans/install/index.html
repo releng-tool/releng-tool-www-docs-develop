@@ -9,6 +9,7 @@
         <title>安装 - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -427,37 +429,52 @@
         <article role="main" id="furo-main-content">
           <section id="installation">
 <h1>安装<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
-<p>The recommended method of installing/upgrading releng-tool is using
-<a class="reference external" href="https://pipx.pypa.io/">pipx</a>:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pipx<span class="w"> </span>install<span class="w"> </span>releng-tool
-<span class="w"> </span><span class="o">(</span>or<span class="o">)</span>
-python<span class="w"> </span>-m<span class="w"> </span>pipx<span class="w"> </span>install<span class="w"> </span>releng-tool
+<p>releng-tool can be installed using various package installers or tooling which
+supports installing Python packages.</p>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">pipx</label><div class="tab-content docutils">
+<p>Install or upgrade releng-tool using <a class="reference external" href="https://pipx.pypa.io/">pipx</a> with one of the following:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pipx<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>releng-tool
 </pre></div>
 </div>
-<p>If pipx is not available, users may use <a class="reference external" href="https://pip.pypa.io/">pip</a> instead:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pipx<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>releng-tool
+</pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>py<span class="w"> </span>-m<span class="w"> </span>pipx<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>releng-tool
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">pip</label><div class="tab-content docutils">
+<p>Install or upgrade releng-tool using <a class="reference external" href="https://pip.pypa.io/">pip</a> with one of the following:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>releng-tool
-<span class="w"> </span><span class="o">(</span>or<span class="o">)</span>
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>releng-tool
 </pre></div>
 </div>
-<p>To verify the package has been installed, the following command can be used:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>--version
-<span class="w"> </span><span class="o">(</span>or<span class="o">)</span>
-python<span class="w"> </span>-m<span class="w"> </span>releng-tool<span class="w"> </span>--version
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>releng-tool
 </pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>py<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>releng-tool
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--3" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--3">uv</label><div class="tab-content docutils">
+<p>Install or upgrade releng-tool using <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>releng-tool
+</pre></div>
+</div>
+</div>
 </div>
 <section id="quick-start">
 <h2>快速开始<a class="headerlink" href="#quick-start" title="Link to this heading">¶</a></h2>
 <p>The following provides a series of steps to assist in preparing a new
 environment to use this package.</p>
 <div class="tab-set docutils">
-<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Linux</label><div class="tab-content docutils">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Linux</label><div class="tab-content docutils">
 <p>While the use of <a class="reference external" href="https://www.python.org/">Python</a>/<a class="reference external" href="https://pipx.pypa.io/">pipx</a> is almost consistent between
 Linux distributions, below is a series of helpful steps to install
 this package under specific distributions of Linux. From a terminal,
 invoke the following commands:</p>
 <div class="tab-set docutils">
-<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Alpine</label><div class="tab-content docutils">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Alpine</label><div class="tab-content docutils">
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>apk<span class="w"> </span>add<span class="w"> </span>pipx
 <span class="gp"># </span>pipx<span class="w"> </span>install<span class="w"> </span>--global<span class="w"> </span>releng-tool
 <span class="gp"># </span>releng-tool<span class="w"> </span>--version
@@ -472,7 +489,7 @@ invoke the following commands:</p>
 </pre></div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Arch</label><div class="tab-content docutils">
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Arch</label><div class="tab-content docutils">
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>pacman<span class="w"> </span>-S<span class="w"> </span>python-pipx
 <span class="gp"># </span>pipx<span class="w"> </span>install<span class="w"> </span>--global<span class="w"> </span>releng-tool
 <span class="gp"># </span>releng-tool<span class="w"> </span>--version
@@ -488,7 +505,7 @@ invoke the following commands:</p>
 </div>
 <p>This package is also <a class="reference external" href="https://aur.archlinux.org/packages/releng-tool/">available on AUR</a>.</p>
 </div>
-<input class="tab-input" id="tab-set--0-input--3" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--3">Debian</label><div class="tab-content docutils">
+<input class="tab-input" id="tab-set--1-input--3" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--3">Debian</label><div class="tab-content docutils">
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>pipx
 <span class="gp"># </span>pipx<span class="w"> </span>install<span class="w"> </span>--global<span class="w"> </span>releng-tool
 <span class="gp"># </span>releng-tool<span class="w"> </span>--version
@@ -503,7 +520,7 @@ invoke the following commands:</p>
 </pre></div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--0-input--4" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--4">Fedora</label><div class="tab-content docutils">
+<input class="tab-input" id="tab-set--1-input--4" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--4">Fedora</label><div class="tab-content docutils">
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>pipx
 <span class="gp"># </span>pipx<span class="w"> </span>install<span class="w"> </span>--global<span class="w"> </span>releng-tool
 <span class="gp"># </span>releng-tool<span class="w"> </span>--version
@@ -518,7 +535,7 @@ invoke the following commands:</p>
 </pre></div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--0-input--5" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--5">openSUSE</label><div class="tab-content docutils">
+<input class="tab-input" id="tab-set--1-input--5" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--5">openSUSE</label><div class="tab-content docutils">
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>zypper<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3-pipx
 <span class="gp"># </span>pipx<span class="w"> </span>install<span class="w"> </span>--global<span class="w"> </span>releng-tool
 <span class="gp"># </span>releng-tool<span class="w"> </span>--version
@@ -533,7 +550,7 @@ invoke the following commands:</p>
 </pre></div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--0-input--6" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--6">Ubuntu 24</label><div class="tab-content docutils">
+<input class="tab-input" id="tab-set--1-input--6" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--6">Ubuntu 24</label><div class="tab-content docutils">
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>pipx
 <span class="gp"># </span>pipx<span class="w"> </span>ensurepath
 <span class="gp"># </span>pipx<span class="w"> </span>install<span class="w"> </span>releng-tool
@@ -550,7 +567,7 @@ invoke the following commands:</p>
 </pre></div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--0-input--7" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--7">Ubuntu 26</label><div class="tab-content docutils">
+<input class="tab-input" id="tab-set--1-input--7" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--7">Ubuntu 26</label><div class="tab-content docutils">
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>pipx
 <span class="gp"># </span>pipx<span class="w"> </span>install<span class="w"> </span>--global<span class="w"> </span>releng-tool
 <span class="gp"># </span>releng-tool<span class="w"> </span>--version
@@ -567,7 +584,7 @@ invoke the following commands:</p>
 </div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">OS X</label><div class="tab-content docutils">
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">OS X</label><div class="tab-content docutils">
 <p>From a terminal, invoke the following commands if using <code class="docutils literal notranslate"><span class="pre">pipx</span></code>:</p>
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>brew<span class="w"> </span>install<span class="w"> </span>pipx
 <span class="gp">$ </span>pipx<span class="w"> </span>ensurepath
@@ -584,7 +601,7 @@ invoke the following commands:</p>
 </pre></div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--1-input--3" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--3">Windows</label><div class="tab-content docutils">
+<input class="tab-input" id="tab-set--2-input--3" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--3">Windows</label><div class="tab-content docutils">
 <p>请先下载最新版本的 [Python][python]：</p>
 <blockquote>
 <div><p>Python — Downloads <br />
@@ -597,11 +614,17 @@ invoke the following commands:</p>
 <span class="go">releng-tool ~version~</span>
 </pre></div>
 </div>
+<p>Or if using the Python install manager:</p>
+<div class="highlight-doscon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;</span> py -m pip install -U releng-tool
+<span class="gp">&gt;</span> py -m releng-tool --version
+<span class="go">releng-tool ~version~</span>
+</pre></div>
+</div>
 </div>
 </div>
 </section>
-<section id="optional-python-dependencies">
-<span id="python-dependencies"></span><h2>Optional Python Dependencies<a class="headerlink" href="#optional-python-dependencies" title="Link to this heading">¶</a></h2>
+<section id="python-dependencies">
+<span id="optional-python-dependencies"></span><h2>Optional Python Dependencies<a class="headerlink" href="#python-dependencies" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The following only applies to releng-tool installations performed using
@@ -692,14 +715,16 @@ found in the running interpreter (if even different). Users could either:</p>
 <p>To install the most recent development sources, the following
 <a class="reference external" href="https://pipx.pypa.io/">pipx</a>/<a class="reference external" href="https://pip.pypa.io/">pip</a> command can be used:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pipx<span class="w"> </span>install<span class="w"> </span>git+https://github.com/releng-tool/releng-tool.git
-<span class="w"> </span><span class="o">(</span>or<span class="o">)</span>
-pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/releng-tool/releng-tool.git
 </pre></div>
 </div>
-<p>Or, if looking to install with optional dependencies:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pipx<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;releng-tool[all]@git+https://github.com/releng-tool/releng-tool.git&quot;</span>
-<span class="w"> </span><span class="o">(</span>or<span class="o">)</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;releng-tool[all]@git+https://github.com/releng-tool/releng-tool.git&quot;</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/releng-tool/releng-tool.git
+</pre></div>
+</div>
+<p>Or, if looking to install with all optional dependencies:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pipx<span class="w"> </span>install<span class="w"> </span><span class="s2">"releng-tool[all]@git+https://github.com/releng-tool/releng-tool.git"</span>
+</pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"releng-tool[all]@git+https://github.com/releng-tool/releng-tool.git"</span>
 </pre></div>
 </div>
 </section>
@@ -766,7 +791,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot
             <ul>
 <li><a class="reference internal" href="#">安装</a><ul>
 <li><a class="reference internal" href="#quick-start">快速开始</a></li>
-<li><a class="reference internal" href="#optional-python-dependencies">Optional Python Dependencies</a></li>
+<li><a class="reference internal" href="#python-dependencies">Optional Python Dependencies</a></li>
 <li><a class="reference internal" href="#development">发展</a></li>
 </ul>
 </li>
@@ -783,6 +808,8 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

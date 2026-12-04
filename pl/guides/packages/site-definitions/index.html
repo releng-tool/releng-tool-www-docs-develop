@@ -9,6 +9,7 @@
         <title>Site definitions - releng-tool - dokumentacja</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -436,16 +438,18 @@ documentation provided by the extension.</p>
 Git sources); however, this is optional if a package wishes to use the
 <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-vcs-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></span></a> option.</p>
 </div>
-<section id="breezy-site">
-<span id="site-breezy"></span><h2>Breezy site<a class="headerlink" href="#breezy-site" title="Link to this heading">¶</a></h2>
+<section id="site-breezy">
+<span id="breezy-site"></span><h2>Breezy site<a class="headerlink" href="#site-breezy" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.4.</span></p>
 </div>
 <p>To define a <a class="reference external" href="https://www.breezy-vcs.org/">Breezy</a>-based location, the site value must be
 prefixed with a <code class="docutils literal notranslate"><span class="pre">brz+</span></code> value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;brz+https://example.com/project/trunk&#39;</span>
-<span class="c1"># (or)</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;brz+lp:&lt;project&gt;&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'brz+https://example.com/project/trunk'</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'brz+lp:&lt;project&gt;'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a path which will be provided to a <code class="docutils literal notranslate"><span class="pre">brz</span> <span class="pre">export</span></code>
@@ -455,29 +459,29 @@ fetch stage will be skipped unless the archive is manually removed.</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Tagged Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.0 tag:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;tag:v$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;brz+https://example.com/project/trunk&#39;</span>
-<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.0&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'tag:v$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'brz+https://example.com/project/trunk'</span>
+<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.0'</span>
 </pre></div>
 </div>
 </div>
 <input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Branch Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning the latest trunk branch:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;-1&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;brz+https://example.com/project/trunk&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'-1'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'brz+https://example.com/project/trunk'</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="cvs-site">
-<span id="site-cvs"></span><h2>CVS site<a class="headerlink" href="#cvs-site" title="Link to this heading">¶</a></h2>
+<section id="site-cvs">
+<span id="cvs-site"></span><h2>CVS site<a class="headerlink" href="#site-cvs" title="Link to this heading">¶</a></h2>
 <p>To define a <a class="reference external" href="http://cvs.nongnu.org/">CVS</a>-based location, the site value must be prefixed
 with a <code class="docutils literal notranslate"><span class="pre">cvs+</span></code> or other common CVSROOT value. A site can be defined as
 follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;:pserver:anonymous@cvs.example.com:/var/lib/cvsroot mymodule&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">':pserver:anonymous@cvs.example.com:/var/lib/cvsroot mymodule'</span>
 <span class="c1"># (or)</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;cvs+:ext:cvs@cvs.example.org:/usr/local/cvsroot mymodule&#39;</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'cvs+:ext:cvs@cvs.example.org:/usr/local/cvsroot mymodule'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a space-separated pair, where the first part
@@ -489,42 +493,46 @@ removed.</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Tagged Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a libfoo-1.2.3 tag:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;libfoo-$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;:pserver:anonymous@cvs.example.com:/var/lib/cvsroot libfoo&#39;</span>
-<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.2.3&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'libfoo-$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">':pserver:anonymous@cvs.example.com:/var/lib/cvsroot libfoo'</span>
+<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.2.3'</span>
 </pre></div>
 </div>
 </div>
 <input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Branch Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.x LTS branch:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;lts-1.x&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;:pserver:anonymous@cvs.example.com:/var/lib/cvsroot libfoo&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'lts-1.x'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">':pserver:anonymous@cvs.example.com:/var/lib/cvsroot libfoo'</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="file-site">
-<span id="site-file"></span><h2>File site<a class="headerlink" href="#file-site" title="Link to this heading">¶</a></h2>
+<section id="site-file">
+<span id="file-site"></span><h2>File site<a class="headerlink" href="#site-file" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
 </div>
 <p>Site type dedicated for accepting a file uniform resource identifier
 (<code class="docutils literal notranslate"><span class="pre">file://</span></code>). The site value also accepts the <code class="docutils literal notranslate"><span class="pre">file+</span></code> prefix.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;file:///mnt/share/libfoo.tgz&#39;</span>
-<span class="c1"># (or)</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;file+/mnt/share/libfoo.tgz&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'file:///mnt/share/libfoo.tgz'</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'file+/mnt/share/libfoo.tgz'</span>
 </pre></div>
 </div>
 </section>
-<section id="git-site">
-<span id="site-git"></span><h2>Git site<a class="headerlink" href="#git-site" title="Link to this heading">¶</a></h2>
+<section id="site-git">
+<span id="git-site"></span><h2>Git site<a class="headerlink" href="#site-git" title="Link to this heading">¶</a></h2>
 <p>To define a <a class="reference external" href="https://git-scm.com/">Git</a>-based location, the site value must be prefixed with
 a <code class="docutils literal notranslate"><span class="pre">git+</span></code> value or postfixed with the <code class="docutils literal notranslate"><span class="pre">.git</span></code> value. A site can be defined
 as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://example.com/libfoo.git&#39;</span>
-<span class="c1"># (or)</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;git+git@example.com:base/libfoo.git&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'https://example.com/libfoo.git'</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'git+git@example.com:base/libfoo.git'</span>
 </pre></div>
 </div>
 <p>The site value (less prefix, if used) is used as a Git remote <a class="footnote-reference brackets" href="#gitremote" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>
@@ -536,33 +544,33 @@ exist, the origin remote will be fetched for the new revision (if it exists).</p
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Tagged Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.2.3 tag:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;v$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;git+git@example.com:base/libfoo.git&#39;</span>
-<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.2.3&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'v$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'git+git@example.com:base/libfoo.git'</span>
+<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.2.3'</span>
 </pre></div>
 </div>
 </div>
 <input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Branch Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.x LTS branch:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;lts-1.x&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://example.com/libfoo.git&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'lts-1.x'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'https://example.com/libfoo.git'</span>
 </pre></div>
 </div>
 </div>
 <input class="tab-input" id="tab-set--2-input--3" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--3">Commit Hash Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning with a commit hash:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;da39a3ee5e6b4b0d3255bfef95601890afd80709&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;git+ssh://git.example.com/group/libfoo.git&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'da39a3ee5e6b4b0d3255bfef95601890afd80709'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'git+ssh://git.example.com/group/libfoo.git'</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="local-site">
-<span id="site-local"></span><h2>Local site<a class="headerlink" href="#local-site" title="Link to this heading">¶</a></h2>
+<section id="site-local">
+<span id="local-site"></span><h2>Local site<a class="headerlink" href="#site-local" title="Link to this heading">¶</a></h2>
 <p>To define a package to use local site/sources, the site value can be set
 to <code class="docutils literal notranslate"><span class="pre">local</span></code>. A local site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;local&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'local'</span>
 </pre></div>
 </div>
 <p>This is equivalent to configuring <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-vcs-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></span></a>
@@ -570,16 +578,18 @@ to a <code class="docutils literal notranslate"><span class="pre">local</span></
 development/testing/training purposes. See
 <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-vcs-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></span></a> for more information.</p>
 </section>
-<section id="lore-site">
-<span id="site-lore"></span><h2>Lore site<a class="headerlink" href="#lore-site" title="Link to this heading">¶</a></h2>
+<section id="site-lore">
+<span id="lore-site"></span><h2>Lore site<a class="headerlink" href="#site-lore" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
 </div>
 <p>To define a <a class="reference external" href="https://lore.org/">Lore</a>-based location, the site value must be prefixed with
 a <code class="docutils literal notranslate"><span class="pre">lore+</span></code> or <code class="docutils literal notranslate"><span class="pre">lore://</span></code> value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;lore://lore.example.org:30000&#39;</span>
-<span class="c1"># (or)</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;lore+urc://sources.example.org&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'lore://lore.example.org:30000'</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'lore+urc://sources.example.org'</span>
 </pre></div>
 </div>
 <p>The site value (less prefix, if used) is used as the URL in a Lore clone
@@ -589,25 +599,25 @@ fetch stage will be skipped unless the archive is manually removed.</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Branch Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.x LTS branch:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;lts-1.x&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;lore://lore.example.org&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'lts-1.x'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'lore://lore.example.org'</span>
 </pre></div>
 </div>
 </div>
 <input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Revision Hash Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning with a revision hash:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;a89c9b0632406842567001d0b77d8cfdef3c3fc810457498bcb500b7e3172197&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;lore+lores://sources.example.org&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'a89c9b0632406842567001d0b77d8cfdef3c3fc810457498bcb500b7e3172197'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'lore+lores://sources.example.org'</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="mercurial-site">
-<span id="site-mercurial"></span><h2>Mercurial site<a class="headerlink" href="#mercurial-site" title="Link to this heading">¶</a></h2>
+<section id="site-mercurial">
+<span id="mercurial-site"></span><h2>Mercurial site<a class="headerlink" href="#site-mercurial" title="Link to this heading">¶</a></h2>
 <p>To define a <a class="reference external" href="https://www.mercurial-scm.org/">Mercurial</a>-based location, the site value must be
 prefixed with a <code class="docutils literal notranslate"><span class="pre">hg+</span></code> value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;hg+https://example.com/project&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'hg+https://example.com/project'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is used as the <code class="docutils literal notranslate"><span class="pre">SOURCE</span></code> in an <code class="docutils literal notranslate"><span class="pre">hg</span> <span class="pre">clone</span></code> call
@@ -619,31 +629,33 @@ pulled for the new revision (if it exists).</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Tagged Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.2.3 tag:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;v$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;hg+https://hg.example.org/repo/hello&#39;</span>
-<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.2.3&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'v$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'hg+https://hg.example.org/repo/hello'</span>
+<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.2.3'</span>
 </pre></div>
 </div>
 </div>
 <input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Branch Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.x LTS branch:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;lts-1.x&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;hg+https://hg.example.org/repo/hello&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'lts-1.x'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'hg+https://hg.example.org/repo/hello'</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="perforce-site">
-<span id="site-perforce"></span><h2>Perforce site<a class="headerlink" href="#perforce-site" title="Link to this heading">¶</a></h2>
+<section id="site-perforce">
+<span id="perforce-site"></span><h2>Perforce site<a class="headerlink" href="#site-perforce" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.17.</span></p>
 </div>
 <p>To define a Perforce-based location, the site value must be prefixed with
 an <code class="docutils literal notranslate"><span class="pre">perforce+</span></code> value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;perforce+srcs.example.com:1666 //base/libfoo/main&#39;</span>
-<span class="c1"># (or)</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;perforce+guest@tcp4:perforce.example.org:1666 //guest/libfoo&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'perforce+srcs.example.com:1666 //base/libfoo/main'</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'perforce+guest@tcp4:perforce.example.org:1666 //guest/libfoo'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a space-separated pair, where the first part
@@ -657,21 +669,21 @@ will be skipped unless the archive is manually removed.</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Revision Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning the 27574 revision:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;perforce+srcs.example.com:1666 //base/libfoo/main&#39;</span>
-<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;27574&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'perforce+srcs.example.com:1666 //base/libfoo/main'</span>
+<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'27574'</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="rsync-site">
-<span id="site-rsync"></span><h2>rsync site<a class="headerlink" href="#rsync-site" title="Link to this heading">¶</a></h2>
+<section id="site-rsync">
+<span id="rsync-site"></span><h2>rsync site<a class="headerlink" href="#site-rsync" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
 </div>
 <p>To define an rsync-based location, the site value must be prefixed with an
 <code class="docutils literal notranslate"><span class="pre">rsync+</span></code> value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;rsync+&lt;source&gt;&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'rsync+&lt;source&gt;'</span>
 </pre></div>
 </div>
 <p>The value of <code class="docutils literal notranslate"><span class="pre">&lt;source&gt;</span></code> will be provided to a <code class="docutils literal notranslate"><span class="pre">rsync</span></code> call’s <a class="footnote-reference brackets" href="#rsynccommand" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>
@@ -681,11 +693,11 @@ is manually removed. By default, the <code class="docutils literal notranslate">
 Adding or replacing options can be done by using the
 <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-fetch-opts"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FETCH_OPTS</span></code></span></a> option.</p>
 </section>
-<section id="scp-site">
-<span id="site-scp"></span><h2>SCP site<a class="headerlink" href="#scp-site" title="Link to this heading">¶</a></h2>
+<section id="site-scp">
+<span id="scp-site"></span><h2>SCP site<a class="headerlink" href="#site-scp" title="Link to this heading">¶</a></h2>
 <p>To define an SCP-based location, the site value must be prefixed with a <code class="docutils literal notranslate"><span class="pre">scp+</span></code>
 value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;scp+[user@]host:]file&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'scp+[user@]host:]file'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a path which will be provided to a <code class="docutils literal notranslate"><span class="pre">scp</span></code> call’s
@@ -693,11 +705,11 @@ value. A site can be defined as follows:</p>
 a remote host. The fetched file will be stored inside the <code class="docutils literal notranslate"><span class="pre">dl</span></code> directory. Once
 fetched, the fetch stage will be skipped unless the file is manually removed.</p>
 </section>
-<section id="svn-site">
-<span id="site-svn"></span><h2>SVN site<a class="headerlink" href="#svn-site" title="Link to this heading">¶</a></h2>
+<section id="site-svn">
+<span id="svn-site"></span><h2>SVN site<a class="headerlink" href="#site-svn" title="Link to this heading">¶</a></h2>
 <p>To define a <a class="reference external" href="https://subversion.apache.org/">Subversion</a>-based location, the site value must be
 prefixed with a <code class="docutils literal notranslate"><span class="pre">svn+</span></code> value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;svn+https://svn.example.com/repos/libfoo/c/branches/libfoo-1.2&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'svn+https://svn.example.com/repos/libfoo/c/branches/libfoo-1.2'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a path which will be provided to a
@@ -709,8 +721,8 @@ is made, the fetch stage will be skipped unless the archive is manually removed.
 <p>The following shows an example of cloning a v1.2.3 tag with a fixed SVN
 revision value:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="mi">46801</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;svn+https://svn.example.com/repos/libfoo/c/tags/$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">&#39;</span>
-<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.2.3&#39;</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'svn+https://svn.example.com/repos/libfoo/c/tags/$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">'</span>
+<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.2.3'</span>
 </pre></div>
 </div>
 <p>This ensures a fixed/repeatable clone experience.</p>
@@ -718,9 +730,9 @@ revision value:</p>
 <input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Flexible Tagged Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.2.3 tag with a flexible
 revision value:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;HEAD&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;svn+https://svn.example.com/repos/libfoo/c/tags/$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">&#39;</span>
-<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">&#39;1.2.3&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'HEAD'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'svn+https://svn.example.com/repos/libfoo/c/tags/$</span><span class="si">{LIBFOO_VERSION}</span><span class="s1">'</span>
+<span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.2.3'</span>
 </pre></div>
 </div>
 <p>Provides a simple definition to clone a tag without needing to determine an
@@ -728,20 +740,20 @@ explicit SVN revision. This approach supports moved tags.</p>
 </div>
 <input class="tab-input" id="tab-set--6-input--3" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--3">Branch Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.x LTS branch:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">&#39;HEAD&#39;</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;svn+https://svn.example.com/repos/libfoo/c/branches/1.x-lts&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'HEAD'</span>
+<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'svn+https://svn.example.com/repos/libfoo/c/branches/1.x-lts'</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="url-site-default">
-<span id="site-url"></span><h2>URL site (default)<a class="headerlink" href="#url-site-default" title="Link to this heading">¶</a></h2>
+<section id="site-url">
+<span id="url-site-default"></span><h2>URL site (default)<a class="headerlink" href="#site-url" title="Link to this heading">¶</a></h2>
 <p>All packages that do not define a helper prefix/postfix value (as seen
 in other site definitions) or do not explicitly set a
 <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-vcs-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></span></a> value (other than <code class="docutils literal notranslate"><span class="pre">url</span></code>), will be
 considered a URL site. A URL site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://example.com/my-file&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'https://example.com/my-file'</span>
 </pre></div>
 </div>
 <p>The site value provided will be directly used in a URL request. URL values
@@ -862,18 +874,18 @@ which includes (but not limited to) <code class="docutils literal notranslate"><
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Site definitions</a><ul>
-<li><a class="reference internal" href="#breezy-site">Breezy site</a></li>
-<li><a class="reference internal" href="#cvs-site">CVS site</a></li>
-<li><a class="reference internal" href="#file-site">File site</a></li>
-<li><a class="reference internal" href="#git-site">Git site</a></li>
-<li><a class="reference internal" href="#local-site">Local site</a></li>
-<li><a class="reference internal" href="#lore-site">Lore site</a></li>
-<li><a class="reference internal" href="#mercurial-site">Mercurial site</a></li>
-<li><a class="reference internal" href="#perforce-site">Perforce site</a></li>
-<li><a class="reference internal" href="#rsync-site">rsync site</a></li>
-<li><a class="reference internal" href="#scp-site">SCP site</a></li>
-<li><a class="reference internal" href="#svn-site">SVN site</a></li>
-<li><a class="reference internal" href="#url-site-default">URL site (default)</a></li>
+<li><a class="reference internal" href="#site-breezy">Breezy site</a></li>
+<li><a class="reference internal" href="#site-cvs">CVS site</a></li>
+<li><a class="reference internal" href="#site-file">File site</a></li>
+<li><a class="reference internal" href="#site-git">Git site</a></li>
+<li><a class="reference internal" href="#site-local">Local site</a></li>
+<li><a class="reference internal" href="#site-lore">Lore site</a></li>
+<li><a class="reference internal" href="#site-mercurial">Mercurial site</a></li>
+<li><a class="reference internal" href="#site-perforce">Perforce site</a></li>
+<li><a class="reference internal" href="#site-rsync">rsync site</a></li>
+<li><a class="reference internal" href="#site-scp">SCP site</a></li>
+<li><a class="reference internal" href="#site-svn">SVN site</a></li>
+<li><a class="reference internal" href="#site-url">URL site (default)</a></li>
 </ul>
 </li>
 </ul>
@@ -889,6 +901,8 @@ which includes (but not limited to) <code class="docutils literal notranslate"><
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../../_static/translations.js?v=4c397337"></script>
     </body>

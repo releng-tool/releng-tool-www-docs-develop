@@ -9,6 +9,7 @@
         <title>SCons package - releng-tool documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -432,7 +434,7 @@
 </div>
 <p>A SCons package provides support to easily invoke <a class="reference external" href="https://scons.org/">SCons</a> commands
 at various stages of a package.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">&#39;scons&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'scons'</span>
 </pre></div>
 </div>
 <p>SCons-based projects by default will invoke the default target during the
@@ -449,7 +451,7 @@ target can be added into the configuration options. For example, if the
 package has a target <code class="docutils literal notranslate"><span class="pre">prework</span></code> that should be invoked during the
 configuration stage, the following can be used:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;prework&#39;</span><span class="p">,</span>
+    <span class="s1">'prework'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -471,7 +473,7 @@ specifying a <a class="reference internal" href="#pkg-opt-scons-build-opts"><spa
 example, if a package uses the target <code class="docutils literal notranslate"><span class="pre">release</span></code> for standard release builds,
 the following can be used:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;release&#39;</span><span class="p">,</span>
+    <span class="s1">'release'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -499,7 +501,7 @@ install into.</p>
 by default. Developers can override what target to invoke by adding it into
 the install options:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;install-minimal&#39;</span><span class="p">,</span>
+    <span class="s1">'install-minimal'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -507,22 +509,22 @@ the install options:</p>
 <a class="reference internal" href="#pkg-opt-scons-noinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SCONS_NOINSTALL</span></code></span></a>.</p>
 </div>
 </div>
-<section id="libfoo-build-defs">
-<span id="pkg-opt-scons-build-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code><a class="headerlink" href="#libfoo-build-defs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-build-defs">
+<span id="libfoo-build-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code><a class="headerlink" href="#pkg-opt-scons-build-defs" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
 can is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option=value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option=value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-build-env">
-<span id="pkg-opt-scons-build-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code><a class="headerlink" href="#libfoo-build-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-build-env">
+<span id="libfoo-build-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code><a class="headerlink" href="#pkg-opt-scons-build-env" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -531,13 +533,13 @@ option is defined as a dictionary with key-value pairs where the key is the
 environment name and the value is the environment variable’s value. This
 field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-build-opts">
-<span id="pkg-opt-scons-build-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code><a class="headerlink" href="#libfoo-build-opts" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-build-opts">
+<span id="libfoo-build-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code><a class="headerlink" href="#pkg-opt-scons-build-opts" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -546,23 +548,23 @@ option can be defined as a dictionary of string pairs or a list with
 strings – either way defined will generate argument values to include in
 the build event. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
-    <span class="c1"># adds &quot;--flag&quot; to the command</span>
-    <span class="s1">&#39;--flag&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
+    <span class="c1"># adds "--flag" to the command</span>
+    <span class="s1">'--flag'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
 <span class="p">}</span>
-
-<span class="c1"># (or)</span>
-
-<span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="c1"># adds &quot;--some-option&quot; to the command</span>
-    <span class="s1">&#39;--some-option&#39;</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_OPTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># adds "--some-option" to the command</span>
+    <span class="s1">'--some-option'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-conf-defs">
-<span id="pkg-opt-scons-conf-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code><a class="headerlink" href="#libfoo-conf-defs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-conf-defs">
+<span id="libfoo-conf-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code><a class="headerlink" href="#pkg-opt-scons-conf-defs" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -570,14 +572,14 @@ the build event. This field is optional.</p>
 option can is defined as a dictionary of string pairs. This field is
 optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option=value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option=value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-conf-env">
-<span id="pkg-opt-scons-conf-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code><a class="headerlink" href="#libfoo-conf-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-conf-env">
+<span id="libfoo-conf-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code><a class="headerlink" href="#pkg-opt-scons-conf-env" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -586,13 +588,13 @@ This option is defined as a dictionary with key-value pairs where the key is
 the environment name and the value is the environment variable’s value. This
 field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-conf-opts">
-<span id="pkg-opt-scons-conf-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code><a class="headerlink" href="#libfoo-conf-opts" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-conf-opts">
+<span id="libfoo-conf-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code><a class="headerlink" href="#pkg-opt-scons-conf-opts" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -601,23 +603,23 @@ This option can be defined as a dictionary of string pairs or a list with
 strings – either way defined will generate argument values to include in the
 configuration event. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_OPTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
-    <span class="c1"># adds &quot;--flag&quot; to the command</span>
-    <span class="s1">&#39;--flag&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
+    <span class="c1"># adds "--flag" to the command</span>
+    <span class="s1">'--flag'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
 <span class="p">}</span>
-
-<span class="c1"># (or)</span>
-
-<span class="n">LIBFOO_CONF_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="c1"># adds &quot;--some-option&quot; to the command</span>
-    <span class="s1">&#39;--some-option&#39;</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_OPTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># adds "--some-option" to the command</span>
+    <span class="s1">'--some-option'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-env">
-<span id="pkg-opt-scons-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code><a class="headerlink" href="#libfoo-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-env">
+<span id="libfoo-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code><a class="headerlink" href="#pkg-opt-scons-env" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.17.</span></p>
 </div>
@@ -629,14 +631,14 @@ package. This option is defined as a dictionary with key-value pairs where
 the key is the environment name and the value is the environment variable’s
 value. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="../../configuration/#conf-environment"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">environment</span></code></span></a>.</p>
 </section>
-<section id="libfoo-install-defs">
-<span id="pkg-opt-scons-install-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code><a class="headerlink" href="#libfoo-install-defs" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-install-defs">
+<span id="libfoo-install-defs"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code><a class="headerlink" href="#pkg-opt-scons-install-defs" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -644,14 +646,14 @@ value. This field is optional.</p>
 option can is defined as a dictionary of string pairs. This field is
 optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds &quot;--option=value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="c1"># adds "--option=value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-install-env">
-<span id="pkg-opt-scons-install-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code><a class="headerlink" href="#libfoo-install-env" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-install-env">
+<span id="libfoo-install-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code><a class="headerlink" href="#pkg-opt-scons-install-env" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -660,13 +662,13 @@ This option is defined as a dictionary with key-value pairs where the key is
 the environment name and the value is the environment variable’s value. This
 field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_ENV</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;OPTION&#39;</span><span class="p">:</span> <span class="s1">&#39;VALUE&#39;</span><span class="p">,</span>
+    <span class="s1">'OPTION'</span><span class="p">:</span> <span class="s1">'VALUE'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="libfoo-install-opts">
-<span id="pkg-opt-scons-install-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code><a class="headerlink" href="#libfoo-install-opts" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-install-opts">
+<span id="libfoo-install-opts"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code><a class="headerlink" href="#pkg-opt-scons-install-opts" title="Link to this heading">¶</a></h2>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
@@ -675,19 +677,19 @@ This option can be defined as a dictionary of string pairs or a list with
 strings – either way defined will generate argument values to include in
 the installation event. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_OPTS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># include the &quot;install&quot; target to the command</span>
-    <span class="s1">&#39;install&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
-    <span class="c1"># adds &quot;--option value&quot; to the command</span>
-    <span class="s1">&#39;--option&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span>
+    <span class="c1"># include the "install" target to the command</span>
+    <span class="s1">'install'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="c1"># adds "--option value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
-
-<span class="c1"># (or)</span>
-
-<span class="n">LIBFOO_INSTALL_OPTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="c1"># include the &quot;install&quot; target to the command</span>
-    <span class="s1">&#39;install&#39;</span><span class="p">,</span>
-    <span class="c1"># adds &quot;--some-option&quot; to the command</span>
-    <span class="s1">&#39;--some-option&#39;</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_OPTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># include the "install" target to the command</span>
+    <span class="s1">'install'</span><span class="p">,</span>
+    <span class="c1"># adds "--some-option" to the command</span>
+    <span class="s1">'--some-option'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -696,8 +698,8 @@ being added. Users looking to utilize the <code class="docutils literal notransl
 stage with custom arguments should explicitly include the <code class="docutils literal notranslate"><span class="pre">install</span></code> target in
 their options.</p>
 </section>
-<section id="libfoo-scons-noinstall">
-<span id="pkg-opt-scons-noinstall"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_SCONS_NOINSTALL</span></code><a class="headerlink" href="#libfoo-scons-noinstall" title="Link to this heading">¶</a></h2>
+<section id="pkg-opt-scons-noinstall">
+<span id="libfoo-scons-noinstall"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_SCONS_NOINSTALL</span></code><a class="headerlink" href="#pkg-opt-scons-noinstall" title="Link to this heading">¶</a></h2>
 <p>Specifies whether a SCons package should skip an attempt to invoke the
 install alias. Ideally, projects will have an <a class="reference external" href="https://scons.org/doc/production/HTML/scons-man.html#f-Alias">install alias</a>
 defined to specify how a project will install files into a target (or staging)
@@ -772,17 +774,17 @@ By default, the installation stage is invoked with a value of <code class="docut
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">SCons package</a><ul>
-<li><a class="reference internal" href="#libfoo-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
-<li><a class="reference internal" href="#libfoo-scons-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SCONS_NOINSTALL</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-build-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_DEFS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-build-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-conf-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-conf-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-conf-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_OPTS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-install-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_OPTS</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-scons-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SCONS_NOINSTALL</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -798,6 +800,8 @@ By default, the installation stage is invoked with a value of <code class="docut
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     </body>
 </html>

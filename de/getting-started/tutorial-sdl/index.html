@@ -9,6 +9,7 @@
         <title>Tutorial „An SDL example“ - releng-tool Dokumentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -275,6 +276,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_quick_fetch/">releng.git.no_quick_fetch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-replicate_cache/">releng.git.replicate_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-ignore_failed_extensions/">releng.ignore_failed_extensions</a></li>
@@ -456,16 +458,16 @@ uses the SDL library.</p>
 <h2>The libsdl package<a class="headerlink" href="#the-libsdl-package" title="Link to this heading">¶</a></h2>
 <p>Inside the <code class="docutils literal notranslate"><span class="pre">libsdl</span></code> package, create a package definition
 <code class="docutils literal notranslate"><span class="pre">my-project/package/libsdl/libsdl.rt</span></code> with the following contents:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBSDL_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Zlib&#39;</span><span class="p">]</span>
-<span class="n">LIBSDL_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;LICENSE.txt&#39;</span><span class="p">]</span>
-<span class="n">LIBSDL_SITE</span> <span class="o">=</span> <span class="s1">&#39;https://www.libsdl.org/release/SDL2-$</span><span class="si">{LIBSDL_VERSION}</span><span class="s1">.tar.gz&#39;</span>
-<span class="n">LIBSDL_TYPE</span> <span class="o">=</span> <span class="s1">&#39;cmake&#39;</span>
-<span class="n">LIBSDL_VERSION</span> <span class="o">=</span> <span class="s1">&#39;2.28.0&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBSDL_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Zlib'</span><span class="p">]</span>
+<span class="n">LIBSDL_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'LICENSE.txt'</span><span class="p">]</span>
+<span class="n">LIBSDL_SITE</span> <span class="o">=</span> <span class="s1">'https://www.libsdl.org/release/SDL2-$</span><span class="si">{LIBSDL_VERSION}</span><span class="s1">.tar.gz'</span>
+<span class="n">LIBSDL_TYPE</span> <span class="o">=</span> <span class="s1">'cmake'</span>
+<span class="n">LIBSDL_VERSION</span> <span class="o">=</span> <span class="s1">'2.28.0'</span>
 
 <span class="n">LIBSDL_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;SDL_SHARED&#39;</span><span class="p">:</span> <span class="s1">&#39;ON&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;SDL_STATIC&#39;</span><span class="p">:</span> <span class="s1">&#39;OFF&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;SDL_TEST&#39;</span><span class="p">:</span> <span class="s1">&#39;OFF&#39;</span><span class="p">,</span>
+    <span class="s1">'SDL_SHARED'</span><span class="p">:</span> <span class="s1">'ON'</span><span class="p">,</span>
+    <span class="s1">'SDL_STATIC'</span><span class="p">:</span> <span class="s1">'OFF'</span><span class="p">,</span>
+    <span class="s1">'SDL_TEST'</span><span class="p">:</span> <span class="s1">'OFF'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -527,15 +529,15 @@ to fail. To avoid a failure, avoid using CMAKE_INSTALL_PREFIX when empty.
 <span class="w"> </span>endif()
 
 <span class="w"> </span>set(prefix ${CMAKE_INSTALL_PREFIX})
-<span class="gd">-file(RELATIVE_PATH bin_prefix_relpath &quot;${CMAKE_INSTALL_FULL_BINDIR}&quot; &quot;${CMAKE_INSTALL_PREFIX}&quot;)</span>
-<span class="gi">+if(CMAKE_INSTALL_PREFIX STREQUAL &quot;&quot;)</span>
+<span class="gd">-file(RELATIVE_PATH bin_prefix_relpath "${CMAKE_INSTALL_FULL_BINDIR}" "${CMAKE_INSTALL_PREFIX}")</span>
+<span class="gi">+if(CMAKE_INSTALL_PREFIX STREQUAL "")</span>
 <span class="gi">+  set(bin_prefix_relpath ${CMAKE_INSTALL_FULL_BINDIR})</span>
 <span class="gi">+else()</span>
-<span class="gi">+  file(RELATIVE_PATH bin_prefix_relpath &quot;${CMAKE_INSTALL_FULL_BINDIR}&quot; &quot;${CMAKE_INSTALL_PREFIX}&quot;)</span>
+<span class="gi">+  file(RELATIVE_PATH bin_prefix_relpath "${CMAKE_INSTALL_FULL_BINDIR}" "${CMAKE_INSTALL_PREFIX}")</span>
 <span class="gi">+endif()</span>
 
-<span class="w"> </span>set(exec_prefix &quot;\${prefix}&quot;)
-<span class="w"> </span>set(libdir &quot;\${exec_prefix}/${CMAKE_INSTALL_LIBDIR}&quot;)
+<span class="w"> </span>set(exec_prefix "\${prefix}")
+<span class="w"> </span>set(libdir "\${exec_prefix}/${CMAKE_INSTALL_LIBDIR}")
 </pre></div>
 </div>
 <p>Without getting into the specifics of the patch, the existence of this
@@ -564,12 +566,12 @@ sample project.</p>
 <p>Create a package definition <code class="docutils literal notranslate"><span class="pre">my-sdl-project/sample/sample.rt</span></code> with the
 following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SAMPLE_NEEDS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;libsdl&#39;</span><span class="p">,</span>
+    <span class="s1">'libsdl'</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">SAMPLE_INTERNAL</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="n">SAMPLE_TYPE</span> <span class="o">=</span> <span class="s1">&#39;cmake&#39;</span>
-<span class="n">SAMPLE_VCS_TYPE</span> <span class="o">=</span> <span class="s1">&#39;local&#39;</span>
+<span class="n">SAMPLE_TYPE</span> <span class="o">=</span> <span class="s1">'cmake'</span>
+<span class="n">SAMPLE_VCS_TYPE</span> <span class="o">=</span> <span class="s1">'local'</span>
 </pre></div>
 </div>
 <ul class="simple">
@@ -616,7 +618,7 @@ Inside the <code class="docutils literal notranslate"><span class="pre">sample</
 <span class="nb">include_directories</span><span class="p">(</span><span class="o">${</span><span class="nv">INC_DIR</span><span class="o">}</span><span class="p">)</span>
 
 <span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_MACOSX_RPATH</span><span class="w"> </span><span class="s">1</span><span class="p">)</span>
-<span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_INSTALL_RPATH</span><span class="w"> </span><span class="s2">&quot;${CMAKE_INSTALL_PREFIX}/lib&quot;</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_INSTALL_RPATH</span><span class="w"> </span><span class="s2">"${CMAKE_INSTALL_PREFIX}/lib"</span><span class="p">)</span>
 
 <span class="c">########################################################################</span>
 <span class="c">## dependencies</span>
@@ -648,12 +650,12 @@ Inside the <code class="docutils literal notranslate"><span class="pre">sample</
 
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">err</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">format</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;(error) &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"(error) "</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">va_list</span><span class="w"> </span><span class="n">args</span><span class="p">;</span>
 <span class="w">    </span><span class="n">va_start</span><span class="p">(</span><span class="n">args</span><span class="p">,</span><span class="w"> </span><span class="n">format</span><span class="p">);</span>
 <span class="w">    </span><span class="n">vfprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="n">format</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
 <span class="w">    </span><span class="n">va_end</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
-<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="n">fflush</span><span class="p">(</span><span class="n">stderr</span><span class="p">);</span>
 <span class="p">}</span>
 
@@ -665,34 +667,34 @@ Inside the <code class="docutils literal notranslate"><span class="pre">sample</
 <span class="w">    </span><span class="n">SDL_Window</span><span class="o">*</span><span class="w"> </span><span class="n">window</span><span class="p">;</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SDL_Init</span><span class="p">(</span><span class="n">SDL_INIT_VIDEO</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">SDL_INIT_EVENTS</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">&quot;sdl2 init: %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">());</span>
+<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">"sdl2 init: %s"</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">());</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_CreateWindow</span><span class="p">(</span><span class="s">&quot;releng-tool&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_CreateWindow</span><span class="p">(</span><span class="s">"releng-tool"</span><span class="p">,</span>
 <span class="w">        </span><span class="n">SDL_WINDOWPOS_CENTERED</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_WINDOWPOS_CENTERED</span><span class="p">,</span>
 <span class="w">        </span><span class="mi">1280</span><span class="p">,</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_WINDOW_OPENGL</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">window</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">&quot;failed to create window&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">"failed to create window"</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="n">renderer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_CreateRenderer</span><span class="p">(</span><span class="n">window</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_RENDERER_ACCELERATED</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">renderer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">&quot;failed to create renderer&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">"failed to create renderer"</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="c1">// read the image into a texture</span>
-<span class="w">    </span><span class="n">imgSurface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_LoadBMP</span><span class="p">(</span><span class="s">&quot;releng-tool.bmp&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">imgSurface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_LoadBMP</span><span class="p">(</span><span class="s">"releng-tool.bmp"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">imgSurface</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">&quot;failed to load image: %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">());</span>
+<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">"failed to load image: %s"</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">());</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="n">imgTexture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_CreateTextureFromSurface</span><span class="p">(</span><span class="n">renderer</span><span class="p">,</span><span class="w"> </span><span class="n">imgSurface</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">imgTexture</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">&quot;failed to create texture&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">err</span><span class="p">(</span><span class="s">"failed to create texture"</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -752,7 +754,7 @@ post-build stages.</p>
 place a copy of the <a class="reference download internal" download="" href="../../_downloads/76c9d3887ce802f79198650cea36484b/releng-tool.bmp"><span class="xref download myst">releng-tool.bmp</span></a> image.
 At the root of the project folder, create a post-build script named
 <code class="docutils literal notranslate"><span class="pre">releng-tool-post-build.rt</span></code> with the following contents:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sample_img</span> <span class="o">=</span> <span class="n">ROOT_DIR</span> <span class="o">/</span> <span class="s1">&#39;assets&#39;</span> <span class="o">/</span> <span class="s1">&#39;releng-tool.bmp&#39;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sample_img</span> <span class="o">=</span> <span class="n">ROOT_DIR</span> <span class="o">/</span> <span class="s1">'assets'</span> <span class="o">/</span> <span class="s1">'releng-tool.bmp'</span>
 <span class="n">releng_copy_into</span><span class="p">(</span><span class="n">sample_img</span><span class="p">,</span> <span class="n">TARGET_BIN_DIR</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -767,7 +769,7 @@ In the root folder, create a <code class="docutils literal notranslate"><span cl
 contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
-        <span class="s1">&#39;sample&#39;</span><span class="p">,</span>
+        <span class="s1">'sample'</span><span class="p">,</span>
     <span class="p">],</span>
     <span class="n">vsdevcmd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
@@ -934,6 +936,8 @@ explorer and click-open the <code class="docutils literal notranslate"><span cla
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../_static/translations.js?v=9bf55d28"></script>
     </body>
