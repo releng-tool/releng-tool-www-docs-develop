@@ -272,8 +272,6 @@
 <li class="toctree-l4 current current-page"><a class="current reference internal" href="#">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -440,7 +438,7 @@ configuring the <code class="docutils literal notranslate"><span class="pre">CMA
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>However, if multiple packages have issues, developers may utilizes this quirk
+<p>However, if multiple packages have issues, developers may utilize this quirk
 to disable this feature. The feature can be disabled using the
 <code class="docutils literal notranslate"><span class="pre">releng.cmake.disable_export_compile_commands</span></code> quirk using the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">cmake</span><span class="o">.</span><span class="n">disable_export_compile_commands</span>

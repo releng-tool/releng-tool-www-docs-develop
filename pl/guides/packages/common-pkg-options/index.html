@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -454,7 +452,7 @@ type:</p>
 <td class="text-left"><p>The staging area.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">staging_and_target</span></code></p></td>
-<td class="text-left"><p>Both the staging an target area.</p></td>
+<td class="text-left"><p>Both the staging and target area.</p></td>
 </tr>
 <tr class="row-even"><td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
 <td class="text-left"><p>The target area.</p></td>
@@ -482,7 +480,7 @@ paths:</p>
 <span id="libfoo-license"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code><a class="headerlink" href="#pkg-opt-license" title="Link to this heading">¶</a></h2>
 <p>A string or list of strings outlining the license information for a package.
 Outlining the license of a package is suggested for users who wish to build a
-software build of materials (SBOM) document or provide a helpful hint to other
+software bill of materials (SBOM) document or provide a helpful hint to other
 developers applicable licenses for a given package.
 It is recommended to use <a class="reference external" href="https://spdx.org/licenses/">SPDX registered licenses</a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="p">[</span>

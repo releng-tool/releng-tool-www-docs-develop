@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -433,7 +431,7 @@
 <h2>Removal of the deprecated <code class="docutils literal notranslate"><span class="pre">releng</span></code> namespace<a class="headerlink" href="#removal-of-the-deprecated-releng-namespace" title="Link to this heading">¶</a></h2>
 <p>It has been over two years since the switch from the <code class="docutils literal notranslate"><span class="pre">releng</span></code> namespace to
 the <code class="docutils literal notranslate"><span class="pre">releng_tool</span></code> namespace. Projects using the obsolete namespace for
-project scripting support will now be required to update there scripts to
+project scripting support will now be required to update their scripts to
 use the most recent version of releng-tool. For projects which still may
 be using the obsolete namespace, changes should be as simple as changing
 implementation such as:</p>
@@ -447,9 +445,9 @@ implementation such as:</p>
 <p>All calls supported in the previous namespace will be available in the
 new namespace.</p>
 </section>
-<section id="software-build-of-materials">
-<h2>Software build of materials<a class="headerlink" href="#software-build-of-materials" title="Link to this heading">¶</a></h2>
-<p>Projects will now automatically generate a software build of materials
+<section id="software-bill-of-materials">
+<h2>Software bill of materials<a class="headerlink" href="#software-bill-of-materials" title="Link to this heading">¶</a></h2>
+<p>Projects will now automatically generate a software bill of materials
 (SBOM) at the end of a build. This can be helpful for environments
 which want to have a summary (and even parsable) description of the
 package components used, their versions, licenses and more. Users can
@@ -581,7 +579,7 @@ on this by adding support for <a class="reference external" href="https://python
             <ul>
 <li><a class="reference internal" href="#">0.14 (2023-02-05)</a><ul>
 <li><a class="reference internal" href="#removal-of-the-deprecated-releng-namespace">Removal of the deprecated <code class="docutils literal notranslate"><span class="pre">releng</span></code> namespace</a></li>
-<li><a class="reference internal" href="#software-build-of-materials">Software build of materials</a></li>
+<li><a class="reference internal" href="#software-bill-of-materials">Software bill of materials</a></li>
 <li><a class="reference internal" href="#promotion-of-spdx-license-identifiers">Promotion of SPDX license identifiers</a></li>
 <li><a class="reference internal" href="#new-environment-script-variables">New environment/script variables</a></li>
 <li><a class="reference internal" href="#new-move-into-script-function">New move-into script function</a></li>

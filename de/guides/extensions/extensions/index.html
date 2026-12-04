@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -459,14 +457,14 @@ the releng-tool configuration file. For example, if a user has a releng-tool
 project checked out alongside a checked out extension in a folder named
 <code class="docutils literal notranslate"><span class="pre">my-awesome-extension</span></code>, the extension’s path can be registered into the
 system path using the following:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_python_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>While the ability to load extensions is supported, capabilities provided by
 extensions are not officially supported by releng-tool. For issues related to
 specific extension use, it is recommended to see the documentation provided
 by the providers of said extensions.</p>
-<p>For developers interesting in implementing extensions, a list of available API
+<p>For developers interested in implementing extensions, a list of available API
 interfaces and documentation for these interfaces can be found inside the
 <a class="reference external" href="https://github.com/releng-tool/releng-tool/blob/main/releng_tool/api/__init__.py">API implementation</a>. Implementation in the API folder aims
 to be „API safe“ – there is a strong attempt to prevent the changing of

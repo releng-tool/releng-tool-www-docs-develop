@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -520,7 +518,7 @@ the install options:</p>
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -574,8 +572,7 @@ the build event. This field is optional.</p>
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -648,8 +645,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">Geändert in Version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>

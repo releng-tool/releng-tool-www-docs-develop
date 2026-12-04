@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -483,7 +481,7 @@ be pulled from the cache location using the <code class="docutils literal notran
 <h2>Extraction design<a class="headerlink" href="#extraction-design" title="Link to this heading">¶</a></h2>
 <p>In most cases, the extraction phase will process archives (e.g. <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code>,
 <code class="docutils literal notranslate"><span class="pre">.zip</span></code>, etc.) and place their contents into a package's build working
-directory. Implementation will vary for fetching implementation which stores
+directory. Implementation will vary for fetching logic which stores
 content into a cache directory. For example, <a class="reference external" href="https://git-scm.com/">Git</a> and
 <a class="reference external" href="https://www.mercurial-scm.org/">Mercurial</a> sources have their own extraction implementations to
 pull content from their respective distributed file systems into a package's

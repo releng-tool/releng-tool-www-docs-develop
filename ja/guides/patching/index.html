@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -469,7 +467,7 @@ the following package patches:</p>
 <span class="go">liba.hash</span>
 </pre></div>
 </div>
-<p>With be applied in the following order:</p>
+<p>Will be applied in the following order:</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">0001-accept-linker-flags.patch</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">0002-correct-output-path.patch</span></code></p></li>
@@ -498,7 +496,7 @@ defines a development revision:</p>
 </pre></div>
 </div>
 <p>An alternative to using patch files is supported via a patch script. Similar
-to <a class="reference internal" href="../packages/pkg-type-script/"><span class="doc std std-doc">script-based packages</span></a>, all package can opt for
+to <a class="reference internal" href="../packages/pkg-type-script/"><span class="doc std std-doc">script-based packages</span></a>, all packages can opt for
 using a Python-based <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;-patch.rt</span></code> script.</p>
 <p>For example, a <code class="docutils literal notranslate"><span class="pre">libfoo</span></code> package could have the following patch file:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>└── my-releng-tool-project/

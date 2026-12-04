@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -663,7 +661,7 @@ working directory for package stages (e.g. configuration, build, etc.).</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/test-1.0
 </pre></div>
 </div>
-<p>If <a class="reference internal" href="#env-pkg-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></span></a> is not configure, the package build
+<p>If <a class="reference internal" href="#env-pkg-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></span></a> is not configured, the package build
 directory may be:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/test
 </pre></div>
@@ -697,7 +695,7 @@ sub-directory path will be appended. For example:</p>
 <p>The location of the cache directory for a package. If a package defines
 a fetch from a repository which can be locally cached, this cache
 directory represents the location where the local cache of content will
-be held. For example, if a provide defines a Git-based site, a local
+be held. For example, if a package defines a Git-based site, a local
 cache of the Git repository will be stored in this location. Typically,
 packages should not need to operate on the cache directory except for
 advanced cases.</p>
@@ -836,7 +834,7 @@ directory may be as follows:</p>
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
 <p>The build identifier, if provided, is a passthrough option which projects may
-utilize for identify a given releng-tool run.</p>
+utilize to identify a given releng-tool run.</p>
 <p>This is set when the <a class="reference internal" href="../arguments/#arg-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--build-id</span></code> argument</span></a> or the
 <code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code> environment variable is configured.</p>
 <p>See also <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
@@ -847,7 +845,7 @@ utilize for identify a given releng-tool run.</p>
 <p><span class="versionmodified added">Added in version 4.3.</span></p>
 </div>
 <p>The build variant, if provided, is a passthrough option which projects may
-utilize for identify a variant build.</p>
+utilize to identify a variant build.</p>
 <p>This is set when the <a class="reference internal" href="../arguments/#arg-build-variant"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--build-variant</span></code> argument</span></a> or the
 <code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code> environment variable is configured.</p>
 <p>See also <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
@@ -1269,8 +1267,8 @@ the package's definition directory:</p>
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Variable is path-like in a script environment.</p>
 </div>
 <p>The directory for where a defined package's build output will be stored.</p>
-<p>This location is a path is a folder inside the project's <code class="docutils literal notranslate"><span class="pre">output/build</span></code>
-directory. The name is typically a combination of the package's name and
+<p>This location is a folder inside the project's <code class="docutils literal notranslate"><span class="pre">output/build</span></code> directory.
+The name is typically a combination of the package's name and
 version (e.g. <code class="docutils literal notranslate"><span class="pre">libfoo-1.0.0</span></code>):</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>└── my-releng-tool-project/
     ├── output/
@@ -1353,7 +1351,7 @@ exists, this variable may be empty.</p>
 </section>
 <section id="script-only-variables">
 <h2>Script-only variables<a class="headerlink" href="#script-only-variables" title="Link to this heading">¶</a></h2>
-<p>A series a script-only variables are also available at certain stages of
+<p>A series of script-only variables are also available at certain stages of
 releng-tool.</p>
 <section id="env-releng-generated-licenses">
 <span id="releng-generated-licenses"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_LICENSES</span></code><a class="headerlink" href="#env-releng-generated-licenses" title="Link to this heading">¶</a></h3>
@@ -1368,7 +1366,7 @@ that is available for post-processing actions to use.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
-<p>Defines a list of generated software build of materials (SBOM) files at the
+<p>Defines a list of generated software bill of materials (SBOM) files at the
 end of package processing that is available for post-processing actions
 to use.</p>
 </section>
@@ -1517,7 +1515,7 @@ and configures this option to the path <code class="docutils literal notranslate
 </div>
 <p>This option is used with
 <a class="reference internal" href="#env-releng-global-out-container-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR</span></code></span></a> to
-hint that generate images should not default to a global output container
+hint that generated images should not default to a global output container
 path. While developers may want to rely on
 <code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR</span></code> for interim build files for partitioning
 or spacing reasons, developers may want final images/artifacts to be
@@ -1527,7 +1525,7 @@ placed in a project's root/local output directory.</p>
 <span class="n">export</span> <span class="n">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES</span><span class="o">=</span><span class="mi">1</span>
 </pre></div>
 </div>
-<p>If a build utilizes a global container output, files generates into
+<p>If a build utilizes a global container output, files generated into
 <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a> will still output to the default images path:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root-dir&gt;/output/images
 </pre></div>
@@ -1571,7 +1569,7 @@ action.</p>
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
 <p>Configures the images directory to use. By default, the images directory used is
-configured to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/images</span></code>. If a user does not override a images
+configured to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/images</span></code>. If a user does not override an images
 directory using the <a class="reference internal" href="../arguments/#arg-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--images-dir</span></code> argument</span></a>, the
 <code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code> option can be used to override this location.</p>
 <p>See also <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a>.</p>
@@ -1613,7 +1611,7 @@ process. Multiple semicolon-separated quirks can be provided.</p>
 </section>
 <section id="env-tool-overrides">
 <span id="tool-overrides"></span><h3>Tool overrides<a class="headerlink" href="#env-tool-overrides" title="Link to this heading">¶</a></h3>
-<p>Environment variables can be used to help override external tool invoked by the
+<p>Environment variables can be used to help override external tools invoked by the
 releng-tool process. For example, when invoking CMake-based projects, the tool
 <code class="docutils literal notranslate"><span class="pre">cmake</span></code> will be invoked. However, if a builder is running on CentOS and CMake
 v3.x is desired, the tool <code class="docutils literal notranslate"><span class="pre">cmake3</span></code> needs to be invoked instead. To configure

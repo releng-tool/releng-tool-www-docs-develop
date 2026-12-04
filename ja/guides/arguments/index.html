@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -634,7 +632,7 @@ project when multiple packages have been updated.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
-<p>A request to generate a software build of materials (SBOM) for the project.</p>
+<p>A request to generate a software bill of materials (SBOM) for the project.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>sbom
 </pre></div>
 </div>
@@ -902,7 +900,7 @@ understand this action's effect.</p>
 <section id="action-pkg-reconfigure">
 <span id="pkg-var-reconfigure"></span><h3><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code><a class="headerlink" href="#action-pkg-reconfigure" title="Link to this heading">¶</a></h3>
 <p>Force a re-configuration of a specific package.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-rebuild-reconfigure
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-reconfigure
 </pre></div>
 </div>
 <p>Once a package has been configured, the package will not attempt to
@@ -979,7 +977,7 @@ or <code class="docutils literal notranslate"><span class="pre">--dl-dir</span><
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
 <p>Allows providing a build identifier passthrough option which projects may
-utilize for identify a given releng-tool run.</p>
+utilize to identify a given releng-tool run.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool --build-id=123
 </pre></div>
 </div>
@@ -992,7 +990,7 @@ utilize for identify a given releng-tool run.</p>
 <p><span class="versionmodified added">Added in version 4.3.</span></p>
 </div>
 <p>Allows providing a build variant passthrough option which projects may utilize
-for identify a variant build.</p>
+to identify a variant build.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool --build-variant=extended
 </pre></div>
 </div>
@@ -1112,7 +1110,7 @@ running environment.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
 </div>
-<p>Only fetch <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-external"><span class="std std-ref">external</span></a> projects with configured mirror.</p>
+<p>Only fetch <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-external"><span class="std std-ref">external</span></a> projects with a configured mirror.</p>
 <p>When releng-tool is fetching sources with <a class="reference internal" href="../configuration/#conf-url-mirror"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code></span></a>
 configured, package downloads will be first attempted on the mirror before
 using their package-defined site. If a developer wishes to enforce a build
@@ -1185,7 +1183,7 @@ configured to the working directory.</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">バージョン 2.4 で変更: </span><code class="docutils literal notranslate"><span class="pre">rdp-spdx</span></code> renamed to <code class="docutils literal notranslate"><span class="pre">rdf-spdx</span></code>.</p>
 </div>
-<p>The format to use when generating a software build of materials (SBOM).
+<p>The format to use when generating a software bill of materials (SBOM).
 Multiple formats can be provided (comma-separated).</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -1258,13 +1256,13 @@ successful run will have an exit code of <code class="docutils literal notransla
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
-<p>Users can override a select set of variables by defining them in the command
+<p>Users can override a select set of variables by defining them in command
 line arguments. For example, consider a project that defines a <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>
-package with a version <code class="docutils literal notranslate"><span class="pre">1.0</span></code>:</p>
+package with version <code class="docutils literal notranslate"><span class="pre">1.0</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.0'</span>
 </pre></div>
 </div>
-<p>If a user wants to override this a run with <code class="docutils literal notranslate"><span class="pre">1.1</span></code>, the following can be used:</p>
+<p>If a user wants to override a run with <code class="docutils literal notranslate"><span class="pre">1.1</span></code>, the following can be used:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool LIBFOO_VERSION=1.1
 </pre></div>
 </div>

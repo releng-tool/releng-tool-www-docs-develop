@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -458,9 +456,9 @@ now be used in a project's post-build script (e.g. <code class="docutils literal
 extensions in general, see the API implementation found in this tool's
 repository (<a class="reference external" href="https://github.com/releng-tool/releng-tool/blob/main/releng_tool/api/__init__.py">releng_tool/api/<strong>init</strong>.py</a>).</p>
 </section>
-<section id="support-setting-software-build-of-materials-format-in-project-configuration">
-<h2>Support setting software build of materials format in project configuration<a class="headerlink" href="#support-setting-software-build-of-materials-format-in-project-configuration" title="Link to this heading">¶</a></h2>
-<p>Developers can now specify a target software build of materials (SBOM) format
+<section id="support-setting-software-bill-of-materials-format-in-project-configuration">
+<h2>Support setting software bill of materials format in project configuration<a class="headerlink" href="#support-setting-software-bill-of-materials-format-in-project-configuration" title="Link to this heading">¶</a></h2>
+<p>Developers can now specify a target software bill of materials (SBOM) format
 in a project's configuration file. For example, to produce a JSON formatted
 SBOM file over a default text file, the following can be used:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sbom_format</span> <span class="o">=</span> <span class="s1">'json'</span>
@@ -573,7 +571,7 @@ request will now ensure <code class="docutils literal notranslate"><span class="
             <ul>
 <li><a class="reference internal" href="#">0.15 (2023-02-12)</a><ul>
 <li><a class="reference internal" href="#introduce-extension-support-for-event-listeners">Introduce extension support for event listeners</a></li>
-<li><a class="reference internal" href="#support-setting-software-build-of-materials-format-in-project-configuration">Support setting software build of materials format in project configuration</a></li>
+<li><a class="reference internal" href="#support-setting-software-bill-of-materials-format-in-project-configuration">Support setting software bill of materials format in project configuration</a></li>
 <li><a class="reference internal" href="#directory-configuration-for-package-patching">Directory configuration for package patching</a></li>
 <li><a class="reference internal" href="#make-projects-provided-prefix-in-installation-stage">Make projects provided prefix in installation stage</a></li>
 <li><a class="reference internal" href="#fixed-issue-where-reconfiguration-rebuild-flags-may-not-be-set">Fixed issue where reconfiguration/rebuild flags may not be set</a></li>

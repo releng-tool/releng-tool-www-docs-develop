@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -582,7 +580,7 @@ will be read and printed out to the standard output.</p>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if all the files exists and were printed to the standard
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if all the files exist and were printed to the standard
 output; <code class="docutils literal notranslate"><span class="pre">False</span></code> if one or more files could not be read</p>
 </dd>
 </dl>
@@ -965,8 +963,8 @@ call will return <code class="docutils literal notranslate"><span class="pre">Tr
 </div>
 <p>Provides a convenience method to help invoke a system exit call without
 needing to explicitly use <code class="docutils literal notranslate"><span class="pre">sys</span></code>. A caller can provide a message to
-indicate the reason for the exit. The provide message will output to
-standard error. The exit code, if not explicit set, will vary on other
+indicate the reason for the exit. The provided message will output to
+standard error. The exit code, if not explicitly set, will vary on other
 arguments. If a message is provided to this call, the default exit code will
 be <code class="docutils literal notranslate"><span class="pre">1</span></code>. If no message is provided, the default exit code will be <code class="docutils literal notranslate"><span class="pre">0</span></code>.
 In any case, if the caller explicitly sets a code value, the provided code
@@ -999,7 +997,7 @@ respective key-value (if provided) or environment variable value. For
 substrings which do not have a matching variable value, the substrings will
 be replaced with an empty value. If a dictionary is provided, keys and
 values will be checked if they can be expanded on. If a list/set is
-provided, each value which be checked if it can be expanded on. If a
+provided, each value will be checked if it can be expanded on. If a
 dictionary key is expanded to match another key, a key-value pair can be
 dropped. If a set may result in a smaller set if expanded values result in
 duplicate entries.</p>
@@ -1331,8 +1329,8 @@ has failed</p>
 </div>
 <p>This call will attempt to move a provided file, directory’s contents or
 directory itself (if <code class="docutils literal notranslate"><span class="pre">nested</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>); defined by <code class="docutils literal notranslate"><span class="pre">src</span></code> into a
-destination directory defined by <code class="docutils literal notranslate"><span class="pre">dst</span></code>. If a target directory directory
-does not exist, it will be automatically created.</p>
+destination directory defined by <code class="docutils literal notranslate"><span class="pre">dst</span></code>. If a target directory does not
+exist, it will be automatically created.</p>
 <p>In the event that a file or directory could not be moved, an error message
 will be output to standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>). If
 <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the specified file/directory could not
@@ -1387,9 +1385,12 @@ has failed</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_register_env_path">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_register_env_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_register_env_path" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_register_env_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_register_env_path" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Added the <code class="docutils literal notranslate"><span class="pre">force</span></code> argument.</p>
 </div>
 <p>This call will register a provided path into the environment path
 (<code class="docutils literal notranslate"><span class="pre">PATH</span></code>). This can be useful for registering custom paths for host
@@ -1399,7 +1400,7 @@ reason, this call will issue a system exit (<code class="docutils literal notran
 <p>If the provided path is already registered, the call is ignored and will
 return as if a registration was made (<code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-other-folder'</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_env_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-other-folder'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -1407,6 +1408,7 @@ return as if a registration was made (<code class="docutils literal notranslate"
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>dir</strong> – the directory to register</p></li>
 <li><p><strong>critical</strong> (<em>optional</em>) – whether or not to stop execution on failure</p></li>
+<li><p><strong>force</strong> (<em>optional</em>) – force add even if the directory does not exist</p></li>
 <li><p><strong>prepend</strong> (<em>optional</em>) – whether this path should be prepended</p></li>
 </ul>
 </dd>
@@ -1422,7 +1424,7 @@ has failed</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_register_python_path">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_register_python_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_register_python_path" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_register_python_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_register_python_path" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -1431,6 +1433,9 @@ has failed</p>
 </div>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 4.2: </span>Added the <code class="docutils literal notranslate"><span class="pre">prepend</span></code> argument.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Added the <code class="docutils literal notranslate"><span class="pre">force</span></code> argument.</p>
 </div>
 <p>This call will register a provided path into the Python module search path
 (<code class="docutils literal notranslate"><span class="pre">sys.path</span></code>). This can be useful for situations when trying to load a
@@ -1449,6 +1454,7 @@ return as if a registration was made (<code class="docutils literal notranslate"
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>dir</strong> – the directory to register</p></li>
 <li><p><strong>critical</strong> (<em>optional</em>) – whether or not to stop execution on failure</p></li>
+<li><p><strong>force</strong> (<em>optional</em>) – force add even if the directory does not exist</p></li>
 <li><p><strong>prepend</strong> (<em>optional</em>) – whether this path should be prepended</p></li>
 </ul>
 </dd>
@@ -1679,7 +1685,7 @@ symbolic link could not be created</p>
 <p>Creates a temporary directory in the provided directory <code class="docutils literal notranslate"><span class="pre">dir_</span></code> (or system
 default, is not provided). This is a context-supported call and will
 automatically remove the directory when completed. If the provided
-directory does not exist, it will created. If the directory could not be
+directory does not exist, it will be created. If the directory could not be
 created, an <code class="docutils literal notranslate"><span class="pre">FailedToPrepareBaseDirectoryError</span></code> exception will be thrown.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_tmpdir</span><span class="p">()</span> <span class="k">as</span> <span class="n">dir_</span><span class="p">:</span>
@@ -1756,7 +1762,7 @@ not be created/updated</p>
 </div>
 <p>Moves the current context into the provided working directory <code class="docutils literal notranslate"><span class="pre">dir</span></code>. When
 returned, the original working directory will be restored. If the provided
-directory does not exist, it will created. If the directory could not be
+directory does not exist, it will be created. If the directory could not be
 created, an <code class="docutils literal notranslate"><span class="pre">FailedToPrepareWorkingDirectoryError</span></code> exception will be
 thrown.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
@@ -1860,9 +1866,15 @@ project or package definition/script.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When using <a class="reference internal" href="../arguments/#action-pkg-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code></span></a>, the <code class="docutils literal notranslate"><span class="pre">releng_args</span></code> variable
-will not be populated. This is to prevent conflicts from project-specific
-argument processing and package-specific run arguments.</p>
+<p>When using the following actions, the <code class="docutils literal notranslate"><span class="pre">releng_args</span></code> variable will not be
+populated:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../arguments/#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="../arguments/#action-pkg-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="../arguments/#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></span></a></p></li>
+</ul>
+<p>This is to prevent conflicts between project-specific argument processing and
+action-specific features.</p>
 </div>
 <p>A list of arguments forwarded into a releng-tool invoke. If a caller uses
 the <code class="docutils literal notranslate"><span class="pre">--</span></code> argument, all trailing arguments will be populated into

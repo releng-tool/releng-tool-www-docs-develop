@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -431,7 +429,7 @@
 <h1>Tutorial &quot;An SDL example&quot;<a class="headerlink" href="#tutorial-an-sdl-example" title="Link to this heading">¶</a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>The goal of this tutorial is to show an example of C-based project, which
+<p>The goal of this tutorial is to show an example of a C-based project, which
 is built using a host's pre-installed tools (compilers, etc.). The sample
 application created will be run on the host system to show the results of
 a build. Typically, a project would configure/use toolchains to build
@@ -514,7 +512,7 @@ changes between versions.</p>
 CMake projects, the library's implementation has trouble when the
 installation prefix is empty (which releng-tool may set in Windows
 environments). To help fix the CMake definition, we want to patch it before
-running a configuration script. Along side the package definition, create
+running a configuration script. Alongside the package definition, create
 a patch
 <a class="reference download internal" download="" href="../../_downloads/31f2ac3a135a26d2d3dae5e8647ed7c9/001-empty-prefix-support.patch"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">001-empty-prefix-support.patch</span></code></span></a>
 with the following contents:</p>

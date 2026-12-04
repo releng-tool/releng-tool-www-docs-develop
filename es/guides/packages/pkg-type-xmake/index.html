@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -467,7 +465,7 @@ are invoked with a <a class="reference internal" href="../../environment/#env-pk
 XMAKE_GLOBALDIR=&lt;BUILD_BASE_DIR&gt;/.releng-tool-xmake-global
 </pre></div>
 </div>
-<p>The mode/build type can configured by
+<p>The mode/build type can be configured by
 <a class="reference internal" href="#pkg-opt-xmake-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_XMAKE_BUILD_TYPE</span></code></span></a>. If no mode is
 configured, the <code class="docutils literal notranslate"><span class="pre">--mode</span></code> argument will not be used.</p>
 <p>The build output directory is configured to
@@ -517,7 +515,7 @@ install into.</p>
 <p><span class="versionmodified changed">Distinto en la versión 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -571,8 +569,7 @@ the build event. This field is optional.</p>
 <p><span class="versionmodified changed">Distinto en la versión 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -645,8 +642,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">Distinto en la versión 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>

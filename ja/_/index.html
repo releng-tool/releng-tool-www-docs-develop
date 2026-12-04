@@ -273,8 +273,6 @@
 <li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-cmake-disable_export_compile_commands">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-disable_devmode_ignore_cache">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-disable_prerequisites_check">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-disable_remote_configs">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-disable_remote_scripts">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-disable_verbose_patch">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-git-no_depth">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#document-guides/quirks/quirk-git-no_object_format">releng.git.no_object_format</a></li>
@@ -470,14 +468,13 @@ between the staging/target area with the host system.</p>
 <div class="toctree-wrapper compound">
 <span id="document-requirements"></span><section id="requirements">
 <h2>必要条件<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h2>
-<p>releng-tool is developed in <a class="reference external" href="https://www.python.org/">Python</a> and requires either
-<a class="reference external" href="https://www.python.org/">Python</a> 3.11+ to run on a host system. A series of optional
-tools are required if certain stages or features are used. For example,
-projects fetching sources from <a class="reference external" href="https://git-scm.com/">Git</a> will require the <code class="docutils literal notranslate"><span class="pre">git</span></code> tool
-installed; projects with patches will required the <code class="docutils literal notranslate"><span class="pre">patch</span></code> tool. While
-some features may be operating system-specific (e.g. Autotools features are
-designed for Linux-based hosts), releng-tool can work on various operating
-system variants.</p>
+<p>releng-tool is developed in <a class="reference external" href="https://www.python.org/">Python</a> and requires <a class="reference external" href="https://www.python.org/">Python</a> 3.11+
+to run on a host system. A series of optional tools are required if certain
+stages or features are used. For example, projects fetching sources from
+<a class="reference external" href="https://git-scm.com/">Git</a> will require the <code class="docutils literal notranslate"><span class="pre">git</span></code> tool installed; projects with patches will
+require the <code class="docutils literal notranslate"><span class="pre">patch</span></code> tool. While some features may be operating system-specific
+(e.g. Autotools features are designed for Linux-based hosts), releng-tool can
+work on various operating system variants.</p>
 </section>
 <span id="document-install"></span><section id="installation">
 <h2>インストール<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
@@ -533,7 +530,7 @@ invoke the following commands:</p>
 <span class="go">releng-tool &lt;version&gt;</span>
 </pre></div>
 </div>
-<p>Using <code class="docutils literal notranslate"><span class="pre">dosas</span></code>:</p>
+<p>Using <code class="docutils literal notranslate"><span class="pre">doas</span></code>:</p>
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>doas<span class="w"> </span>apk<span class="w"> </span>add<span class="w"> </span>pipx
 <span class="gp">$ </span>doas<span class="w"> </span>pipx<span class="w"> </span>install<span class="w"> </span>--global<span class="w"> </span>releng-tool
 <span class="gp">$ </span>releng-tool<span class="w"> </span>--version
@@ -660,7 +657,7 @@ invoke the following commands:</p>
 <a class="reference external" href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></p>
 </div></blockquote>
 <p>When invoking the installer, it is recommended to select the option to
-&quot;Add Python to PATH&quot;. However, users can explicitly invoked Python from
+&quot;Add Python to PATH&quot;. However, users can explicitly invoke Python from
 an absolute path (the remainder of these steps will assume Python is
 available in the path).</p>
 <p>Open a Windows command prompt and invoke the following:</p>
@@ -839,7 +836,7 @@ directory for project information to process. For example, if a folder
 </pre></div>
 </div>
 <p>On a successful execution, it is most likely that the releng-tool process
-will have an asset (or multiple) generated into a <code class="docutils literal notranslate"><span class="pre">images/</span></code> location. It is
+will have an asset (or multiple) generated into an <code class="docutils literal notranslate"><span class="pre">images/</span></code> location. It is
 up to the developer of a releng-tool project to decide how content is packaged
 and where generated files will be stored.</p>
 <p>If a user wishes to pass the directory of a project location via command line,
@@ -927,7 +924,7 @@ mentioned above), the more a developer will need to manage their project.</p>
 </section>
 <span id="document-getting-started/tutorials"></span><section id="tutorials">
 <h4>Tutorials<a class="headerlink" href="#tutorials" title="Link to this heading">¶</a></h4>
-<p>The following is a series of tutorials which helps covers the basic
+<p>The following is a series of tutorials which helps cover the basic
 concepts of releng-tool, as well more advanced use cases.</p>
 <div class="toctree-wrapper compound">
 <span id="document-getting-started/tutorial-basic"></span><section id="tutorial-basic-packages">
@@ -1009,7 +1006,7 @@ folder, invoke <code class="docutils literal notranslate"><span class="pre">rele
 <span class="gp gp-VirtualEnv">(success)</span> <span class="go">completed (0:00:01)</span>
 </pre></div>
 </div>
-<p>This above output shows that the <code class="docutils literal notranslate"><span class="pre">liba</span></code> stages are invoke followed by
+<p>This above output shows that the <code class="docutils literal notranslate"><span class="pre">liba</span></code> stages are invoked followed by
 <code class="docutils literal notranslate"><span class="pre">program-b</span></code> stages. For the build stage in each package, each respective
 package script has been invoked. While this example only prints a message,
 more elaborate scripts can be made to handle a package's source to build.</p>
@@ -1025,7 +1022,7 @@ build.</p>
 <h5>Tutorial &quot;An SDL example&quot;<a class="headerlink" href="#tutorial-an-sdl-example" title="Link to this heading">¶</a></h5>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>The goal of this tutorial is to show an example of C-based project, which
+<p>The goal of this tutorial is to show an example of a C-based project, which
 is built using a host's pre-installed tools (compilers, etc.). The sample
 application created will be run on the host system to show the results of
 a build. Typically, a project would configure/use toolchains to build
@@ -1108,7 +1105,7 @@ changes between versions.</p>
 CMake projects, the library's implementation has trouble when the
 installation prefix is empty (which releng-tool may set in Windows
 environments). To help fix the CMake definition, we want to patch it before
-running a configuration script. Along side the package definition, create
+running a configuration script. Alongside the package definition, create
 a patch
 <a class="reference download internal" download="" href="_downloads/31f2ac3a135a26d2d3dae5e8647ed7c9/001-empty-prefix-support.patch"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">001-empty-prefix-support.patch</span></code></span></a>
 with the following contents:</p>
@@ -1543,7 +1540,7 @@ following contents to the configuration:</p>
     <span class="s1">'CC'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_ROOT</span><span class="si">}</span><span class="s1">/bin/aarch64-linux-gcc'</span><span class="p">,</span>
     <span class="s1">'CXX'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_ROOT</span><span class="si">}</span><span class="s1">/bin/aarch64-linux-g++'</span><span class="p">,</span>
     <span class="s1">'CFLAGS'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -I$</span><span class="se">{{</span><span class="s1">STAGING_INCLUDE_DIR</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span>
-    <span class="s1">'CXXLAGS'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -I$</span><span class="se">{{</span><span class="s1">STAGING_INCLUDE_DIR</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span>
+    <span class="s1">'CXXFLAGS'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -I$</span><span class="se">{{</span><span class="s1">STAGING_INCLUDE_DIR</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span>
     <span class="s1">'LDFLAGS'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1"> -L$</span><span class="se">{{</span><span class="s1">STAGING_LIB_DIR</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span>
     <span class="c1"># configure pkg-config to use staging directory</span>
     <span class="s1">'PKG_CONFIG_DIR'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
@@ -1794,7 +1791,7 @@ manually re-trigger the stage (e.g.
 <a class="reference internal" href="#action-pkg-rebuild"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">&lt;pkg&gt;-rebuild</span></code></span></a>,
 <a class="reference internal" href="#action-pkg-reconfigure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">&lt;pkg&gt;-reconfigure</span></code></span></a>,
 <a class="reference internal" href="#action-pkg-reinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">&lt;pkg&gt;-reinstall</span></code></span></a>).</p></li>
-<li><p>Users can also invoke <a class="reference internal" href="#action-punch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">punch</span></code></span></a> for force
+<li><p>Users can also invoke <a class="reference internal" href="#action-punch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">punch</span></code></span></a> to force
 re-trigger all package stages.</p></li>
 </ul>
 <section id="details">
@@ -1913,7 +1910,7 @@ followed by a full build:</p>
 <span class="go">...</span>
 </pre></div>
 </div>
-<p>No fetching may occur since package contents may already be stored in the
+<p>Fetching may be skipped since package contents may already be stored in the
 existing <code class="docutils literal notranslate"><span class="pre">dl/</span></code> and <code class="docutils literal notranslate"><span class="pre">cache/</span></code> folders.</p>
 <p>A problem a user may experience is if they wish to re-acquire sources from
 a site if they know the sources have changed. For example, if a remote
@@ -1936,7 +1933,7 @@ local downloads/cache for a project. This can be achieved using
 </pre></div>
 </div>
 <p>This will ensure all downloaded files, cached content, etc. are removed
-from the local system, ensuring a next-build to download fresh sources.</p>
+from the local system, ensuring the next build downloads fresh sources.</p>
 </section>
 <section id="full-fetching">
 <h5>Full fetching<a class="headerlink" href="#full-fetching" title="Link to this heading">¶</a></h5>
@@ -1965,7 +1962,7 @@ as follows:</p>
 </pre></div>
 </div>
 <p>A cache of the <code class="docutils literal notranslate"><span class="pre">v1.0</span></code> tag will be fetched and stored locally. If a package
-is cleaned and rebuilt again, releng-tool will referred to the locally
+is cleaned and rebuilt again, releng-tool will refer to the locally
 cached tag. In the event that the remote site changes the tag location,
 clean builds will not be using the most recent tag location. If a user
 knows the reference for a site has been updated, they can explicitly
@@ -1985,7 +1982,7 @@ again. For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'https://example.com/libfoo-1.0.tgz'</span>
 </pre></div>
 </div>
-<p>The archive <code class="docutils literal notranslate"><span class="pre">libfoo-1.0.tgz</span></code> will be locally store and used in future
+<p>The archive <code class="docutils literal notranslate"><span class="pre">libfoo-1.0.tgz</span></code> will be locally stored and used in future
 builds. In the event where a site's archive is known to have been changed,
 a user can force re-fetch these artifacts by using the
 <a class="reference internal" href="#action-pkg-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></span></a> action along with the
@@ -2008,7 +2005,7 @@ example, consider <code class="docutils literal notranslate"><span class="pre">l
 </pre></div>
 </div>
 <p>With the above configuration, if a builder cleans and rebuilds the project,
-the originally cache of <code class="docutils literal notranslate"><span class="pre">main</span></code> would still be used, even if <code class="docutils literal notranslate"><span class="pre">main</span></code> has new
+the original cache of <code class="docutils literal notranslate"><span class="pre">main</span></code> would still be used, even if <code class="docutils literal notranslate"><span class="pre">main</span></code> has new
 updates on the remote branch:</p>
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>releng-tool
 <span class="go">...</span>
@@ -2261,7 +2258,7 @@ project when multiple packages have been updated.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
-<p>A request to generate a software build of materials (SBOM) for the project.</p>
+<p>A request to generate a software bill of materials (SBOM) for the project.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>sbom
 </pre></div>
 </div>
@@ -2529,7 +2526,7 @@ understand this action's effect.</p>
 <section id="action-pkg-reconfigure">
 <span id="pkg-var-reconfigure"></span><h5><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code><a class="headerlink" href="#action-pkg-reconfigure" title="Link to this heading">¶</a></h5>
 <p>Force a re-configuration of a specific package.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-rebuild-reconfigure
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-reconfigure
 </pre></div>
 </div>
 <p>Once a package has been configured, the package will not attempt to
@@ -2606,7 +2603,7 @@ or <code class="docutils literal notranslate"><span class="pre">--dl-dir</span><
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
 <p>Allows providing a build identifier passthrough option which projects may
-utilize for identify a given releng-tool run.</p>
+utilize to identify a given releng-tool run.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool --build-id=123
 </pre></div>
 </div>
@@ -2619,7 +2616,7 @@ utilize for identify a given releng-tool run.</p>
 <p><span class="versionmodified added">Added in version 4.3.</span></p>
 </div>
 <p>Allows providing a build variant passthrough option which projects may utilize
-for identify a variant build.</p>
+to identify a variant build.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool --build-variant=extended
 </pre></div>
 </div>
@@ -2739,7 +2736,7 @@ running environment.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
 </div>
-<p>Only fetch <a class="reference internal" href="#pkg-opt-external"><span class="std std-ref">external</span></a> projects with configured mirror.</p>
+<p>Only fetch <a class="reference internal" href="#pkg-opt-external"><span class="std std-ref">external</span></a> projects with a configured mirror.</p>
 <p>When releng-tool is fetching sources with <a class="reference internal" href="#conf-url-mirror"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code></span></a>
 configured, package downloads will be first attempted on the mirror before
 using their package-defined site. If a developer wishes to enforce a build
@@ -2812,7 +2809,7 @@ configured to the working directory.</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">バージョン 2.4 で変更: </span><code class="docutils literal notranslate"><span class="pre">rdp-spdx</span></code> renamed to <code class="docutils literal notranslate"><span class="pre">rdf-spdx</span></code>.</p>
 </div>
-<p>The format to use when generating a software build of materials (SBOM).
+<p>The format to use when generating a software bill of materials (SBOM).
 Multiple formats can be provided (comma-separated).</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -2885,13 +2882,13 @@ successful run will have an exit code of <code class="docutils literal notransla
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.12.</span></p>
 </div>
-<p>Users can override a select set of variables by defining them in the command
+<p>Users can override a select set of variables by defining them in command
 line arguments. For example, consider a project that defines a <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>
-package with a version <code class="docutils literal notranslate"><span class="pre">1.0</span></code>:</p>
+package with version <code class="docutils literal notranslate"><span class="pre">1.0</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VERSION</span> <span class="o">=</span> <span class="s1">'1.0'</span>
 </pre></div>
 </div>
-<p>If a user wants to override this a run with <code class="docutils literal notranslate"><span class="pre">1.1</span></code>, the following can be used:</p>
+<p>If a user wants to override a run with <code class="docutils literal notranslate"><span class="pre">1.1</span></code>, the following can be used:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool LIBFOO_VERSION=1.1
 </pre></div>
 </div>
@@ -2904,7 +2901,7 @@ package with a version <code class="docutils literal notranslate"><span class="p
 <p><span class="versionmodified added">Added in version 4.0: </span>Added support for <code class="docutils literal notranslate"><span class="pre">releng_config</span></code>. See
 <a class="reference internal" href="#conf-modern-v-classic"><span class="std std-ref">modern versus classic configurations</span></a>.</p>
 </div>
-<p>A releng-tool project defines its configuration options inside the a
+<p>A releng-tool project defines its configuration options inside a
 <code class="docutils literal notranslate"><span class="pre">releng-tool.rt</span></code> file at the root of a project (or other defaults; see
 <a class="reference internal" href="#document-guides/tips/alternative-extensions"><span class="doc std std-doc">alternative extensions</span></a>). The primary
 configuration option for a developer to define is <code class="docutils literal notranslate"><span class="pre">packages</span></code>, which is used
@@ -2946,7 +2943,7 @@ configuration file:</p>
 <section id="conf-modern-v-classic">
 <span id="modern-vs-classic"></span><h4>Modern vs Classic<a class="headerlink" href="#conf-modern-v-classic" title="Link to this heading">¶</a></h4>
 <div class="versionadded">
-<p><span class="versionmodified added">Added in version 4.0: </span>Modern configuration approach as added.</p>
+<p><span class="versionmodified added">Added in version 4.0: </span>Modern configuration approach was added.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
@@ -3139,11 +3136,6 @@ later during a building, packaging, etc. phase.</p>
 </section>
 <section id="conf-revisions">
 <span id="revisions"></span><h5><code class="docutils literal notranslate"><span class="pre">revisions</span></code><a class="headerlink" href="#conf-revisions" title="Link to this heading">¶</a></h5>
-<div class="admonition note">
-<p class="admonition-title">注釈</p>
-<p>Users are encouraged to use <a class="reference internal" href="#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a> or
-<a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> over this option.</p>
-</div>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.8.</span></p>
 </div>
@@ -3187,7 +3179,7 @@ will use their standard way to resolving a revision.</p></li>
 <div class="versionchanged">
 <p><span class="versionmodified changed">バージョン 2.10 で変更: </span>Support added for <code class="docutils literal notranslate"><span class="pre">json-cyclonedx</span></code> and <code class="docutils literal notranslate"><span class="pre">xml-cyclonedx</span></code>.</p>
 </div>
-<p>Configures the default format to use when generating a software build of
+<p>Configures the default format to use when generating a software bill of
 materials (SBOM). By default, <code class="docutils literal notranslate"><span class="pre">text</span></code> format SBOMs are generated for a
 project.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
@@ -3269,7 +3261,7 @@ prefix is typically set to <code class="docutils literal notranslate"><span clas
 <span id="url-mirror"></span><h5><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code><a class="headerlink" href="#conf-url-mirror" title="Link to this heading">¶</a></h5>
 <p>Specifies a mirror base site to be used for URL fetch requests. If this
 option is set, any URL fetch requests will first be tried on the configured
-mirror before attempting to acquired from the defined site in a package
+mirror before attempting to acquire from the defined site in a package
 definition.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
@@ -3436,7 +3428,7 @@ into a project's <code class="docutils literal notranslate"><span class="pre">ex
 </div>
 <p>A dictionary to define extra licenses that are permitted in package
 definitions. Packages which define licenses in a
-<a class="reference internal" href="#pkg-opt-license"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></span></a> option are expected to use a licensed
+<a class="reference internal" href="#pkg-opt-license"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></span></a> option are expected to use a license
 defined in the <a class="reference external" href="https://spdx.org/licenses/">SPDX License List</a>. If not, a warning is
 generated by default. A project can define their own custom license by
 adding them into a project's <code class="docutils literal notranslate"><span class="pre">extra_licenses</span></code> option to avoid this warning:</p>
@@ -3826,7 +3818,7 @@ working directory for package stages (e.g. configuration, build, etc.).</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/test-1.0
 </pre></div>
 </div>
-<p>If <a class="reference internal" href="#env-pkg-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></span></a> is not configure, the package build
+<p>If <a class="reference internal" href="#env-pkg-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></span></a> is not configured, the package build
 directory may be:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/test
 </pre></div>
@@ -3860,7 +3852,7 @@ sub-directory path will be appended. For example:</p>
 <p>The location of the cache directory for a package. If a package defines
 a fetch from a repository which can be locally cached, this cache
 directory represents the location where the local cache of content will
-be held. For example, if a provide defines a Git-based site, a local
+be held. For example, if a package defines a Git-based site, a local
 cache of the Git repository will be stored in this location. Typically,
 packages should not need to operate on the cache directory except for
 advanced cases.</p>
@@ -3999,7 +3991,7 @@ directory may be as follows:</p>
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
 </div>
 <p>The build identifier, if provided, is a passthrough option which projects may
-utilize for identify a given releng-tool run.</p>
+utilize to identify a given releng-tool run.</p>
 <p>This is set when the <a class="reference internal" href="#arg-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--build-id</span></code> argument</span></a> or the
 <code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code> environment variable is configured.</p>
 <p>See also <a class="reference internal" href="#document-guides/tips/passthrough-options"><span class="doc std std-doc">passthrough options</span></a>.</p>
@@ -4010,7 +4002,7 @@ utilize for identify a given releng-tool run.</p>
 <p><span class="versionmodified added">Added in version 4.3.</span></p>
 </div>
 <p>The build variant, if provided, is a passthrough option which projects may
-utilize for identify a variant build.</p>
+utilize to identify a variant build.</p>
 <p>This is set when the <a class="reference internal" href="#arg-build-variant"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--build-variant</span></code> argument</span></a> or the
 <code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code> environment variable is configured.</p>
 <p>See also <a class="reference internal" href="#document-guides/tips/passthrough-options"><span class="doc std std-doc">passthrough options</span></a>.</p>
@@ -4432,8 +4424,8 @@ the package's definition directory:</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Variable is path-like in a script environment.</p>
 </div>
 <p>The directory for where a defined package's build output will be stored.</p>
-<p>This location is a path is a folder inside the project's <code class="docutils literal notranslate"><span class="pre">output/build</span></code>
-directory. The name is typically a combination of the package's name and
+<p>This location is a folder inside the project's <code class="docutils literal notranslate"><span class="pre">output/build</span></code> directory.
+The name is typically a combination of the package's name and
 version (e.g. <code class="docutils literal notranslate"><span class="pre">libfoo-1.0.0</span></code>):</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>└── my-releng-tool-project/
     ├── output/
@@ -4516,7 +4508,7 @@ exists, this variable may be empty.</p>
 </section>
 <section id="script-only-variables">
 <h4>Script-only variables<a class="headerlink" href="#script-only-variables" title="Link to this heading">¶</a></h4>
-<p>A series a script-only variables are also available at certain stages of
+<p>A series of script-only variables are also available at certain stages of
 releng-tool.</p>
 <section id="env-releng-generated-licenses">
 <span id="releng-generated-licenses"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_GENERATED_LICENSES</span></code><a class="headerlink" href="#env-releng-generated-licenses" title="Link to this heading">¶</a></h5>
@@ -4531,7 +4523,7 @@ that is available for post-processing actions to use.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.3.</span></p>
 </div>
-<p>Defines a list of generated software build of materials (SBOM) files at the
+<p>Defines a list of generated software bill of materials (SBOM) files at the
 end of package processing that is available for post-processing actions
 to use.</p>
 </section>
@@ -4680,7 +4672,7 @@ and configures this option to the path <code class="docutils literal notranslate
 </div>
 <p>This option is used with
 <a class="reference internal" href="#env-releng-global-out-container-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR</span></code></span></a> to
-hint that generate images should not default to a global output container
+hint that generated images should not default to a global output container
 path. While developers may want to rely on
 <code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR</span></code> for interim build files for partitioning
 or spacing reasons, developers may want final images/artifacts to be
@@ -4690,7 +4682,7 @@ placed in a project's root/local output directory.</p>
 <span class="n">export</span> <span class="n">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES</span><span class="o">=</span><span class="mi">1</span>
 </pre></div>
 </div>
-<p>If a build utilizes a global container output, files generates into
+<p>If a build utilizes a global container output, files generated into
 <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a> will still output to the default images path:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root-dir&gt;/output/images
 </pre></div>
@@ -4734,7 +4726,7 @@ action.</p>
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
 <p>Configures the images directory to use. By default, the images directory used is
-configured to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/images</span></code>. If a user does not override a images
+configured to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/images</span></code>. If a user does not override an images
 directory using the <a class="reference internal" href="#arg-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--images-dir</span></code> argument</span></a>, the
 <code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code> option can be used to override this location.</p>
 <p>See also <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a>.</p>
@@ -4776,7 +4768,7 @@ process. Multiple semicolon-separated quirks can be provided.</p>
 </section>
 <section id="env-tool-overrides">
 <span id="tool-overrides"></span><h5>Tool overrides<a class="headerlink" href="#env-tool-overrides" title="Link to this heading">¶</a></h5>
-<p>Environment variables can be used to help override external tool invoked by the
+<p>Environment variables can be used to help override external tools invoked by the
 releng-tool process. For example, when invoking CMake-based projects, the tool
 <code class="docutils literal notranslate"><span class="pre">cmake</span></code> will be invoked. However, if a builder is running on CentOS and CMake
 v3.x is desired, the tool <code class="docutils literal notranslate"><span class="pre">cmake3</span></code> needs to be invoked instead. To configure
@@ -4873,7 +4865,7 @@ type:</p>
 <td class="text-left"><p>The staging area.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">staging_and_target</span></code></p></td>
-<td class="text-left"><p>Both the staging an target area.</p></td>
+<td class="text-left"><p>Both the staging and target area.</p></td>
 </tr>
 <tr class="row-even"><td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
 <td class="text-left"><p>The target area.</p></td>
@@ -4901,7 +4893,7 @@ paths:</p>
 <span id="libfoo-license"></span><h5><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code><a class="headerlink" href="#pkg-opt-license" title="Link to this heading">¶</a></h5>
 <p>A string or list of strings outlining the license information for a package.
 Outlining the license of a package is suggested for users who wish to build a
-software build of materials (SBOM) document or provide a helpful hint to other
+software bill of materials (SBOM) document or provide a helpful hint to other
 developers applicable licenses for a given package.
 It is recommended to use <a class="reference external" href="https://spdx.org/licenses/">SPDX registered licenses</a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="p">[</span>
@@ -5176,7 +5168,7 @@ file when operating in <a class="reference internal" href="#document-guides/deve
 In most cases, users want to take advantage of cached sources to prevent
 having to re-fetch the same content again between builds. However, some
 packages may be configured in a way where their request for a package's
-contents varies from a fresh stage. For example, when pulling from a
+contents vary from a fresh stage. For example, when pulling from a
 branch, releng-tool will not attempt to re-fetch from a site since a
 cached content has already been fetched. If a developer configures a
 package to use a revision value with dynamic content, they may wish to use
@@ -5270,7 +5262,7 @@ instead configure this option if not needing an integrity check.</p>
 <p><span class="versionmodified added">Added in version 4.1.</span></p>
 </div>
 <p>Flag value to indicate that a package should be excluded from any generated
-software build of materials (SBOM).</p>
+software bill of materials (SBOM).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_EXCLUDE_SBOM</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
@@ -5416,7 +5408,7 @@ introduced (i.e. all Git calls will use the global configuration set).</p>
 </div>
 <p>Limit fetching for a Git-based source to the specified number of commits. The
 value provided will be used with the <a class="reference external" href="https://git-scm.com/docs/git-clone#Documentation/git-clone.txt-code--depthltdepthgtcode"><code class="docutils literal notranslate"><span class="pre">--depth</span></code></a> argument. By
-default, the depth will be set to a value of <code class="docutils literal notranslate"><span class="pre">1</span></code>. If a developer wishes use
+default, the depth will be set to a value of <code class="docutils literal notranslate"><span class="pre">1</span></code>. If a developer wishes to
 fetch all commits from all refspecs, a developer can specify a value of <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
 <p>While the default depth is a value of <code class="docutils literal notranslate"><span class="pre">1</span></code>, an exception is made when the depth
 is not explicitly set and the <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> value
@@ -5449,9 +5441,9 @@ repository, this configuration may be set.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.4.</span></p>
 </div>
-<p>List of addition refspecs to fetch when using a <code class="docutils literal notranslate"><span class="pre">git</span></code> VCS type. By default,
+<p>List of additional refspecs to fetch when using a <code class="docutils literal notranslate"><span class="pre">git</span></code> VCS type. By default,
 a Git fetch request will acquire all <code class="docutils literal notranslate"><span class="pre">heads</span></code> and <code class="docutils literal notranslate"><span class="pre">tags</span></code> refspecs. If a
-developer wishes use revisions from different refspecs (for example, a pull
+developer wishes to use revisions from different refspecs (for example, a pull
 request), a developer can specify the additional refspecs to acquire when
 fetching.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_GIT_REFSPECS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'pull/*'</span><span class="p">]</span>
@@ -5625,10 +5617,10 @@ default, this option is disabled with a value of <code class="docutils literal n
 <p>Flag whether this package should only be used when running in a
 <a class="reference internal" href="#document-guides/development-mode"><span class="doc std std-doc">development mode</span></a>. Typically, packages that are
 registered in the releng-tool pipeline will get processed for a build. If a
-developer wishes to introduced a new package that is aimed for development,
+developer wishes to introduce a new package that is aimed for development,
 they may use various conditionals to avoid enabling a package in the main
 pipeline.</p>
-<p>This option aims to make a developers life a bit more flexible by allow a
+<p>This option aims to make a developers life a bit more flexible by allowing a
 package to be excluded even if registered in the package chain. This can
 allow a project to easily prepare for a future package integration with a
 single flag until the primary build is ready to enable the new package. By
@@ -6208,7 +6200,7 @@ pulled for the new revision (if it exists).</p>
 <p><span class="versionmodified added">Added in version 0.17.</span></p>
 </div>
 <p>To define a Perforce-based location, the site value must be prefixed with
-an <code class="docutils literal notranslate"><span class="pre">perforce+</span></code> value. A site can be defined as follows:</p>
+a <code class="docutils literal notranslate"><span class="pre">perforce+</span></code> value. A site can be defined as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'perforce+srcs.example.com:1666 //base/libfoo/main'</span>
 </pre></div>
 </div>
@@ -6596,7 +6588,7 @@ changes that need to be applied. This field is optional. By default,
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -6650,8 +6642,7 @@ the build event. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -6724,8 +6715,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -6809,7 +6799,7 @@ Cargo package can be built.</p>
 that is defined inside a releng-tool project, dependencies will be
 automatically <a class="reference external" href="https://doc.rust-lang.org/cargo/reference/config.html#patch">patched</a> to use the local package definition.</p>
 <p>The following shows the default arguments used in stages and outlines
-configuration options that are available for an Cargo package to set.
+configuration options that are available for a Cargo package to set.
 See also the <a class="reference internal" href="#document-examples/examples-cargo"><span class="doc std std-doc">Cargo package examples</span></a>. All stages
 are invoked with:</p>
 <ul class="simple">
@@ -6819,7 +6809,7 @@ are invoked with:</p>
 </ul>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Configuration</label><div class="tab-content docutils">
-<p>Cargo package do not have a configuration stage.</p>
+<p>Cargo packages do not have a configuration stage.</p>
 </div>
 <input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Build</label><div class="tab-content docutils">
 <p>The build stage invokes <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">build</span></code> with the arguments:</p>
@@ -6880,7 +6870,7 @@ path (<code class="docutils literal notranslate"><span class="pre">--root</span>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -6979,8 +6969,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7080,7 +7069,7 @@ using either:</p>
 </pre></div>
 </div>
 <p>The following shows the default arguments used in stages and outlines
-configuration options that are available for an CMake package to set.
+configuration options that are available for a CMake package to set.
 See also the <a class="reference internal" href="#document-examples/examples-cmake"><span class="doc std std-doc">CMake package examples</span></a>. All stages
 are invoked with a <a class="reference internal" href="#env-pkg-build-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></span></a> working directory.</p>
 <div class="tab-set docutils">
@@ -7178,7 +7167,7 @@ install into (see also <a class="reference internal" href="#pkg-opt-install-type
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7265,8 +7254,7 @@ By default, the installation stage is invoked with a value of <code class="docut
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7339,8 +7327,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7482,7 +7469,7 @@ the install options:</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7536,8 +7523,7 @@ the build event. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7610,8 +7596,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7784,7 +7769,7 @@ multiple times for each target it needs to install into.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7838,8 +7823,7 @@ the build event. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -7912,8 +7896,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -8088,7 +8071,7 @@ imported and <code class="docutils literal notranslate"><span class="pre">setup(
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -8234,7 +8217,7 @@ Options may include:</p>
 </ul>
 <p>For example, to explicitly build POSIX executable scripts, the following
 configuration can be defined:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_SCHEME</span> <span class="o">=</span> <span class="s1">'posix'</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_PYTHON_INSTALLER_LAUNCHER_KIND</span> <span class="o">=</span> <span class="s1">'posix'</span>
 </pre></div>
 </div>
 </section>
@@ -8473,7 +8456,7 @@ the install options:</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -8527,8 +8510,7 @@ the build event. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -8601,8 +8583,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -8737,7 +8718,7 @@ multiple times for each target it needs to install into.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -8791,8 +8772,7 @@ the build event. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -8865,8 +8845,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -8975,7 +8954,7 @@ are invoked with a <a class="reference internal" href="#env-pkg-build-dir"><span
 XMAKE_GLOBALDIR=&lt;BUILD_BASE_DIR&gt;/.releng-tool-xmake-global
 </pre></div>
 </div>
-<p>The mode/build type can configured by
+<p>The mode/build type can be configured by
 <a class="reference internal" href="#pkg-opt-xmake-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_XMAKE_BUILD_TYPE</span></code></span></a>. If no mode is
 configured, the <code class="docutils literal notranslate"><span class="pre">--mode</span></code> argument will not be used.</p>
 <p>The build output directory is configured to
@@ -9025,7 +9004,7 @@ install into.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -9079,8 +9058,7 @@ the build event. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -9153,8 +9131,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">バージョン 2.2 で変更: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "--option=value" to the command</span>
     <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -9286,49 +9263,6 @@ processed first:</p>
 <span class="p">]</span>
 </pre></div>
 </div>
-</section>
-<section id="pkg-opt-remote-config">
-<span id="libfoo-remote-config"></span><h5><code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code><a class="headerlink" href="#pkg-opt-remote-config" title="Link to this heading">¶</a></h5>
-<div class="versionadded">
-<p><span class="versionmodified added">Added in version 1.3.</span></p>
-</div>
-<div class="deprecated">
-<p><span class="versionmodified deprecated">バージョン 2.9 で非推奨: </span>This feature is planned to be removed in the future v4.4 release.</p>
-</div>
-<p>Flag value to indicate that a package should attempt to load any package
-configurations which may be defined in the package's source. If the package
-includes a <code class="docutils literal notranslate"><span class="pre">.releng-tool</span></code> file at the root of their sources, supported
-configuration options that have not been populated will be registered into
-the package before invoking a package's configuration stage.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REMOTE_CONFIG</span> <span class="o">=</span> <span class="kc">True</span>
-</pre></div>
-</div>
-<p>See also
-<a class="reference internal" href="#quirk-releng-disable-remote-configs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.disable_remote_configs</span></code> quirk</span></a>.</p>
-</section>
-<section id="pkg-opt-remote-scripts">
-<span id="libfoo-remote-scripts"></span><h5><code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code><a class="headerlink" href="#pkg-opt-remote-scripts" title="Link to this heading">¶</a></h5>
-<div class="versionadded">
-<p><span class="versionmodified added">Added in version 1.3.</span></p>
-</div>
-<div class="deprecated">
-<p><span class="versionmodified deprecated">バージョン 2.9 で非推奨: </span>This feature is planned to be removed in the future v4.4 release.</p>
-</div>
-<p>Flag value to indicate that a package should attempt to load any package
-scripts which may be defined in the package's source. Typically, a
-script-based package will load configuration, build, etc. scripts from its
-package definition folder. If a script-based package is missing a stage script
-to invoke and finds an associated script in the package's source, the detected
-script will be invoked. For example, if <code class="docutils literal notranslate"><span class="pre">libfoo.rt</span></code> package may attempt to load
-a <code class="docutils literal notranslate"><span class="pre">libfoo-configure.rt</span></code> script for a configuration stage. In the event that the
-script cannot be found and remote scripting is permitted for a package, the
-script (if exists) <code class="docutils literal notranslate"><span class="pre">releng-configure.rt</span></code> will be loaded from the root of the
-package's contents.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REMOTE_CONFIG</span> <span class="o">=</span> <span class="kc">True</span>
-</pre></div>
-</div>
-<p>See also
-<a class="reference internal" href="#quirk-releng-disable-remote-scripts"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.disable_remote_scripts</span></code> quirk</span></a>.</p>
 </section>
 </section>
 </div>
@@ -9545,7 +9479,7 @@ will be read and printed out to the standard output.</p>
 </ul>
 </dd>
 <dt class="field-even">戻り値<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if all the files exists and were printed to the standard
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if all the files exist and were printed to the standard
 output; <code class="docutils literal notranslate"><span class="pre">False</span></code> if one or more files could not be read</p>
 </dd>
 </dl>
@@ -9928,8 +9862,8 @@ call will return <code class="docutils literal notranslate"><span class="pre">Tr
 </div>
 <p>Provides a convenience method to help invoke a system exit call without
 needing to explicitly use <code class="docutils literal notranslate"><span class="pre">sys</span></code>. A caller can provide a message to
-indicate the reason for the exit. The provide message will output to
-standard error. The exit code, if not explicit set, will vary on other
+indicate the reason for the exit. The provided message will output to
+standard error. The exit code, if not explicitly set, will vary on other
 arguments. If a message is provided to this call, the default exit code will
 be <code class="docutils literal notranslate"><span class="pre">1</span></code>. If no message is provided, the default exit code will be <code class="docutils literal notranslate"><span class="pre">0</span></code>.
 In any case, if the caller explicitly sets a code value, the provided code
@@ -9962,7 +9896,7 @@ respective key-value (if provided) or environment variable value. For
 substrings which do not have a matching variable value, the substrings will
 be replaced with an empty value. If a dictionary is provided, keys and
 values will be checked if they can be expanded on. If a list/set is
-provided, each value which be checked if it can be expanded on. If a
+provided, each value will be checked if it can be expanded on. If a
 dictionary key is expanded to match another key, a key-value pair can be
 dropped. If a set may result in a smaller set if expanded values result in
 duplicate entries.</p>
@@ -10294,8 +10228,8 @@ has failed</p>
 </div>
 <p>This call will attempt to move a provided file, directory's contents or
 directory itself (if <code class="docutils literal notranslate"><span class="pre">nested</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>); defined by <code class="docutils literal notranslate"><span class="pre">src</span></code> into a
-destination directory defined by <code class="docutils literal notranslate"><span class="pre">dst</span></code>. If a target directory directory
-does not exist, it will be automatically created.</p>
+destination directory defined by <code class="docutils literal notranslate"><span class="pre">dst</span></code>. If a target directory does not
+exist, it will be automatically created.</p>
 <p>In the event that a file or directory could not be moved, an error message
 will be output to standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>). If
 <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the specified file/directory could not
@@ -10350,9 +10284,12 @@ has failed</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_register_env_path">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_register_env_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_register_env_path" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_register_env_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_register_env_path" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.2.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">バージョン 4.4 で変更: </span>Added the <code class="docutils literal notranslate"><span class="pre">force</span></code> argument.</p>
 </div>
 <p>This call will register a provided path into the environment path
 (<code class="docutils literal notranslate"><span class="pre">PATH</span></code>). This can be useful for registering custom paths for host
@@ -10362,7 +10299,7 @@ reason, this call will issue a system exit (<code class="docutils literal notran
 <p>If the provided path is already registered, the call is ignored and will
 return as if a registration was made (<code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-other-folder'</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_env_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-other-folder'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -10370,6 +10307,7 @@ return as if a registration was made (<code class="docutils literal notranslate"
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>dir</strong> -- the directory to register</p></li>
 <li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
+<li><p><strong>force</strong> (<em>optional</em>) -- force add even if the directory does not exist</p></li>
 <li><p><strong>prepend</strong> (<em>optional</em>) -- whether this path should be prepended</p></li>
 </ul>
 </dd>
@@ -10385,7 +10323,7 @@ has failed</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_register_python_path">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_register_python_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_register_python_path" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_register_python_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_register_python_path" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -10394,6 +10332,9 @@ has failed</p>
 </div>
 <div class="versionchanged">
 <p><span class="versionmodified changed">バージョン 4.2 で変更: </span>Added the <code class="docutils literal notranslate"><span class="pre">prepend</span></code> argument.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">バージョン 4.4 で変更: </span>Added the <code class="docutils literal notranslate"><span class="pre">force</span></code> argument.</p>
 </div>
 <p>This call will register a provided path into the Python module search path
 (<code class="docutils literal notranslate"><span class="pre">sys.path</span></code>). This can be useful for situations when trying to load a
@@ -10412,6 +10353,7 @@ return as if a registration was made (<code class="docutils literal notranslate"
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>dir</strong> -- the directory to register</p></li>
 <li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
+<li><p><strong>force</strong> (<em>optional</em>) -- force add even if the directory does not exist</p></li>
 <li><p><strong>prepend</strong> (<em>optional</em>) -- whether this path should be prepended</p></li>
 </ul>
 </dd>
@@ -10642,7 +10584,7 @@ symbolic link could not be created</p>
 <p>Creates a temporary directory in the provided directory <code class="docutils literal notranslate"><span class="pre">dir_</span></code> (or system
 default, is not provided). This is a context-supported call and will
 automatically remove the directory when completed. If the provided
-directory does not exist, it will created. If the directory could not be
+directory does not exist, it will be created. If the directory could not be
 created, an <code class="docutils literal notranslate"><span class="pre">FailedToPrepareBaseDirectoryError</span></code> exception will be thrown.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_tmpdir</span><span class="p">()</span> <span class="k">as</span> <span class="n">dir_</span><span class="p">:</span>
@@ -10719,7 +10661,7 @@ not be created/updated</p>
 </div>
 <p>Moves the current context into the provided working directory <code class="docutils literal notranslate"><span class="pre">dir</span></code>. When
 returned, the original working directory will be restored. If the provided
-directory does not exist, it will created. If the directory could not be
+directory does not exist, it will be created. If the directory could not be
 created, an <code class="docutils literal notranslate"><span class="pre">FailedToPrepareWorkingDirectoryError</span></code> exception will be
 thrown.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
@@ -10823,9 +10765,15 @@ project or package definition/script.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>When using <a class="reference internal" href="#action-pkg-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code></span></a>, the <code class="docutils literal notranslate"><span class="pre">releng_args</span></code> variable
-will not be populated. This is to prevent conflicts from project-specific
-argument processing and package-specific run arguments.</p>
+<p>When using the following actions, the <code class="docutils literal notranslate"><span class="pre">releng_args</span></code> variable will not be
+populated:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="#action-pkg-exec"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-exec</span> <span class="pre">&quot;&lt;cmd&gt;&quot;</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></span></a></p></li>
+</ul>
+<p>This is to prevent conflicts between project-specific argument processing and
+action-specific features.</p>
 </div>
 <p>A list of arguments forwarded into a releng-tool invoke. If a caller uses
 the <code class="docutils literal notranslate"><span class="pre">--</span></code> argument, all trailing arguments will be populated into
@@ -10886,13 +10834,13 @@ example, import a specific function:</p>
 </section>
 <span id="document-guides/licenses"></span><section id="licenses">
 <h3>Licenses<a class="headerlink" href="#licenses" title="Link to this heading">¶</a></h3>
-<p>A releng-tool project can defined multiple packages, each with the
+<p>A releng-tool project can define multiple packages, each with the
 possibility of having multiple licenses associated with them. Each project
 may vary: some may have only proprietary sources and may not care about
 tracking this information, some may only use open source software and
 require to populate license information for a final package, or a mix.</p>
 <p>When license information is populated for a project, each project's license
-information (<a class="reference internal" href="#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a>) is will be
+information (<a class="reference internal" href="#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a>) will be
 populated into a single license document. If a developer defines the
 <a class="reference internal" href="#conf-license-header"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">license_header</span></code></span></a> configuration, the generated
 document will be prefixed with the header content. For example, developers
@@ -10976,7 +10924,7 @@ post-build phase to help package with a unique name.</p>
 in both the script environment and executed calls with a value of <code class="docutils literal notranslate"><span class="pre">123</span></code>.</p>
 <p>When operating in a common CI context (e.g. Jenkins), the <code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code>
 value will be pre-populated with a respective build identifier (if not
-explicitly set). The following table outlines supported tool checks. A
+explicitly set). The following table outlines supported tool checks. An
 environment variable is used to detect if running in a CI context. If a CI
 context is detected, a respective environment variable will be parsed for
 a build identifier.</p>
@@ -11390,7 +11338,7 @@ pristine state or avoid unnecessary fetches/rebuilds.</p>
 <li><p><a class="reference internal" href="#action-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></span></a></p></li>
 <li><p><a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a></p></li>
 </ul>
-<p>The list is order of how much cleaning is performed.</p>
+<p>The list is ordered by how much cleaning is performed.</p>
 <p>Cleaning operations will remove files based off the configured root and output
 directory. If an output directory is provided (i.e. <code class="docutils literal notranslate"><span class="pre">--out-dir</span> <span class="pre">&lt;dir&gt;</span></code>)
 during a clean event, select folders inside this directory will be removed
@@ -11496,7 +11444,7 @@ environment variable:</p>
 </div>
 <p>This should allow developers to maintain a working CI pipeline that may lint
 their project configurations while still utilizing newer versions of
-releng-tool. Developers can bump to newer link-check versions when they are
+releng-tool. Developers can bump to newer lint-check versions when they are
 ready to handle new checks that may be introduced.</p>
 </section>
 <span id="document-guides/patching"></span><section id="patching">
@@ -11541,7 +11489,7 @@ the following package patches:</p>
 <span class="go">liba.hash</span>
 </pre></div>
 </div>
-<p>With be applied in the following order:</p>
+<p>Will be applied in the following order:</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">0001-accept-linker-flags.patch</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">0002-correct-output-path.patch</span></code></p></li>
@@ -11570,7 +11518,7 @@ defines a development revision:</p>
 </pre></div>
 </div>
 <p>An alternative to using patch files is supported via a patch script. Similar
-to <a class="reference internal" href="#document-guides/packages/pkg-type-script"><span class="doc std std-doc">script-based packages</span></a>, all package can opt for
+to <a class="reference internal" href="#document-guides/packages/pkg-type-script"><span class="doc std std-doc">script-based packages</span></a>, all packages can opt for
 using a Python-based <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;-patch.rt</span></code> script.</p>
 <p>For example, a <code class="docutils literal notranslate"><span class="pre">libfoo</span></code> package could have the following patch file:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>└── my-releng-tool-project/
@@ -11898,7 +11846,7 @@ in their own projects for additional checks. For example:</p>
 </section>
 <span id="document-guides/profile"></span><section id="profile">
 <h4>Profile<a class="headerlink" href="#profile" title="Link to this heading">¶</a></h4>
-<p>A build profile provide a way to support tailoring the execution of a
+<p>A build profile provides a way to support tailoring the execution of a
 releng-tool run for select project requirements. A user can define a profile tag
 to enable by providing a <a class="reference internal" href="#arg-profile"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--profile</span></code> argument</span></a>. A profile tag can
 then be read by a project's configuration or various package stages to
@@ -12265,7 +12213,7 @@ configuring the <code class="docutils literal notranslate"><span class="pre">CMA
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>However, if multiple packages have issues, developers may utilizes this quirk
+<p>However, if multiple packages have issues, developers may utilize this quirk
 to disable this feature. The feature can be disabled using the
 <code class="docutils literal notranslate"><span class="pre">releng.cmake.disable_export_compile_commands</span></code> quirk using the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">cmake</span><span class="o">.</span><span class="n">disable_export_compile_commands</span>
@@ -12354,60 +12302,6 @@ quirk to skip any prerequisite check using the command line:</p>
 </ul>
 </section>
 </section>
-<span id="document-guides/quirks/quirk-disable_remote_configs"></span><section class="quirk-header" id="quirk-releng-disable-remote-configs">
-<span id="id1"></span><h6>Quirk <code class="docutils literal notranslate"><span class="pre">releng.disable_remote_configs</span></code><a class="headerlink" href="#quirk-releng-disable-remote-configs" title="Link to this heading">¶</a></h6>
-<p>releng-tool package sources have the ability to inject late-stage
-configuration options from a remote source. If a user is having issues
-with a project's remote options for a package, the
-<code class="docutils literal notranslate"><span class="pre">releng.disable_remote_configs</span></code> quirk can be used to skip any application
-of late-stage configuration options using the command line:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">disable_remote_configs</span>
-</pre></div>
-</div>
-<p>Or adding in the project configuration:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
-    <span class="o">...</span>
-    <span class="n">quirks</span><span class="o">=</span><span class="p">[</span>
-        <span class="o">...</span>
-        <span class="s1">'releng.disable_remote_configs'</span><span class="p">,</span>
-    <span class="p">],</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<section id="see-also">
-<h6 aria-level="7">See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h6>
-<ul class="simple">
-<li><p><a class="reference internal" href="#document-guides/quirks/quirks"><span class="doc std std-doc">Quirks</span></a></p></li>
-</ul>
-</section>
-</section>
-<span id="document-guides/quirks/quirk-disable_remote_scripts"></span><section class="quirk-header" id="quirk-releng-disable-remote-scripts">
-<span id="id1"></span><h6>Quirk <code class="docutils literal notranslate"><span class="pre">releng.disable_remote_scripts</span></code><a class="headerlink" href="#quirk-releng-disable-remote-scripts" title="Link to this heading">¶</a></h6>
-<p>releng-tool package sources have the ability to define configuration,
-build and installation stage scripts from a remote source. If a user is
-having issues with a project's remote scripts for a package, the
-<code class="docutils literal notranslate"><span class="pre">releng.disable_remote_scripts</span></code> quirk can be used to skip any invoke of
-these scripts using the command line:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">disable_remote_scripts</span>
-</pre></div>
-</div>
-<p>Or adding in the project configuration:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
-    <span class="o">...</span>
-    <span class="n">quirks</span><span class="o">=</span><span class="p">[</span>
-        <span class="o">...</span>
-        <span class="s1">'releng.disable_remote_scripts'</span><span class="p">,</span>
-    <span class="p">],</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<section id="see-also">
-<h6 aria-level="7">See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h6>
-<ul class="simple">
-<li><p><a class="reference internal" href="#document-guides/quirks/quirks"><span class="doc std std-doc">Quirks</span></a></p></li>
-</ul>
-</section>
-</section>
 <span id="document-guides/quirks/quirk-disable_verbose_patch"></span><section class="quirk-header" id="quirk-releng-disable-verbose-patch">
 <span id="id1"></span><h6>Quirk <code class="docutils literal notranslate"><span class="pre">releng.disable_verbose_patch</span></code><a class="headerlink" href="#quirk-releng-disable-verbose-patch" title="Link to this heading">¶</a></h6>
 <div class="versionadded">
@@ -12441,7 +12335,7 @@ For example, using the command line:</p>
 <span id="document-guides/quirks/quirk-git-no_depth"></span><section class="quirk-header" id="quirk-releng-git-no-depth">
 <span id="id1"></span><h6>Quirk <code class="docutils literal notranslate"><span class="pre">releng.git.no_depth</span></code><a class="headerlink" href="#quirk-releng-git-no-depth" title="Link to this heading">¶</a></h6>
 <p>releng-tool may use the <a class="reference external" href="https://git-scm.com/docs/git-clone#Documentation/git-clone.txt-code--depthltdepthgtcode"><code class="docutils literal notranslate"><span class="pre">--depth</span></code></a> option for Git-based packages
-to to perform shallow checkouts to improve fetch performance. If a user does
+to perform shallow checkouts to improve fetch performance. If a user does
 not want to perform shallow checkouts, the <code class="docutils literal notranslate"><span class="pre">releng.git.no_depth</span></code> quirk may be
 used. For example, using the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">git</span><span class="o">.</span><span class="n">no_depth</span>
@@ -12490,7 +12384,7 @@ line:</p>
 <section id="see-also">
 <h6 aria-level="7">See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h6>
 <ul class="simple">
-<li><p>[Git <code class="docutils literal notranslate"><span class="pre">ls-remote</span></code> option]<a class="reference external" href="https://git-scm.com/docs/git-ls-remote"></a></p></li>
+<li><p><a class="reference external" href="https://git-scm.com/docs/git-ls-remote">Git <code class="docutils literal notranslate"><span class="pre">ls-remote</span></code> option</a></p></li>
 <li><p><a class="reference external" href="https://git-scm.com/docs/git-init#Documentation/git-init.txt---object-formatformat">Git init's <code class="docutils literal notranslate"><span class="pre">--object-format</span></code> option</a></p></li>
 <li><p><a class="reference internal" href="#document-guides/quirks/quirks"><span class="doc std std-doc">Quirks</span></a></p></li>
 </ul>
@@ -12759,7 +12653,7 @@ information.</p>
 to automatic architecture detection not working as expected. This can be
 observed in Windows-based builds when using clang, where packages may build
 64-bit applications but attempt to link against 32-bit MSVC. When Xmake
-builds are explicitly pass in an architecture value, this issue is no longer
+builds explicitly pass in an architecture value, this issue is no longer
 observed. To help handle this scenario, releng-tool will detect an applicable
 architecture value of the native system that is compatible for Xmake and pass
 this value during Xmake configuration stage.</p>
@@ -12857,14 +12751,14 @@ the releng-tool configuration file. For example, if a user has a releng-tool
 project checked out alongside a checked out extension in a folder named
 <code class="docutils literal notranslate"><span class="pre">my-awesome-extension</span></code>, the extension's path can be registered into the
 system path using the following:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_register_python_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>While the ability to load extensions is supported, capabilities provided by
 extensions are not officially supported by releng-tool. For issues related to
 specific extension use, it is recommended to see the documentation provided
 by the providers of said extensions.</p>
-<p>For developers interesting in implementing extensions, a list of available API
+<p>For developers interested in implementing extensions, a list of available API
 interfaces and documentation for these interfaces can be found inside the
 <a class="reference external" href="https://github.com/releng-tool/releng-tool/blob/main/releng_tool/api/__init__.py">API implementation</a>. Implementation in the API folder aims
 to be &quot;API safe&quot; -- there is a strong attempt to prevent the changing of
@@ -12902,7 +12796,7 @@ avoid the need to repeat the process across all my releng-tool projects.</p>
 free to change this with whatever name is applicable for their own
 extension.</p></li>
 <li><p>This tutorial does not cover steps on publishing an extension to an index
-such as <a class="reference external" href="https://pypi.org/">PyPI</a>. Instead, steps will be provided to load a extension's
+such as <a class="reference external" href="https://pypi.org/">PyPI</a>. Instead, steps will be provided to load an extension's
 sources into the system path for releng-tool (which is optional whenever
 a given extension can be installed from an index or runs in an environment
 that already manages the installation of the extension).</p></li>
@@ -12929,8 +12823,7 @@ alongside the releng-tool project(s):</p>
 as preparing a <code class="docutils literal notranslate"><span class="pre">my_awesome_extension</span></code> Python package folder to hold the
 extension implementation. For the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file, add the following
 contents:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">releng_tool</span><span class="w"> </span><span class="kn">import</span> <span class="n">releng_copy</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">releng_setup</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
     <span class="n">app</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">'post-build-finished'</span><span class="p">,</span> <span class="n">my_awesome_postbuild_handler</span><span class="p">)</span>
@@ -12948,17 +12841,15 @@ event. This allows the handler to be triggered when a post-build stage has
 completed for a project.</p>
 <p>To test that the post-build event is triggered, use an existing releng-tool
 project and register this new example extension into the releng-tool process:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-
-<span class="o">...</span>
-
-<span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">'my_awesome_extension'</span><span class="p">,</span>
-<span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
+    <span class="o">...</span>
+    <span class="n">extensions</span><span class="o">=</span><span class="p">[</span>
+        <span class="s1">'my_awesome_extension'</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">)</span>
 
 <span class="c1"># add local extension path into system path</span>
-<span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
+<span class="n">releng_register_python_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>When running releng-tool, the following message should be printed at the end of
@@ -12975,10 +12866,10 @@ extension-managed <code class="docutils literal notranslate"><span class="pre">N
 Update the extension with the following:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_awesome_postbuild_handler</span><span class="p">(</span><span class="n">env</span><span class="p">):</span>
     <span class="c1"># find the NOTICE PDF document</span>
-    <span class="n">notice_pdf</span> <span class="o">=</span> <span class="n">ROOT_DIR</span> <span class="o">/</span> <span class="s1">'assets'</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
+    <span class="n">notice_pdf</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s1">'ROOT_DIR'</span><span class="p">]</span> <span class="o">/</span> <span class="s1">'assets'</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
 
     <span class="c1"># copy this file into the target directory</span>
-    <span class="n">target</span> <span class="o">=</span> <span class="n">TARGET_DIR</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s1">'TARGET_DIR'</span><span class="p">]</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
     <span class="n">releng_copy</span><span class="p">(</span><span class="n">notice_pdf</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -13006,7 +12897,7 @@ project that is downloaded from version control.</p>
 free to change this with whatever name is applicable for their own
 extension.</p></li>
 <li><p>This tutorial does not cover steps on publishing an extension to an index
-such as <a class="reference external" href="https://pypi.org/">PyPI</a>. Instead, steps will be provided to load a extension's
+such as <a class="reference external" href="https://pypi.org/">PyPI</a>. Instead, steps will be provided to load an extension's
 sources into the system path for releng-tool (which is optional whenever
 a given extension can be installed from an index or runs in an environment
 that already manages the installation of the extension).</p></li>
@@ -13087,17 +12978,15 @@ for this package type example.</p>
 <p>To test that the new package type is triggered at desired stages, use an
 existing releng-tool project and register this new example extension into
 the releng-tool process:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-
-<span class="o">...</span>
-
-<span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">'my_awesome_extension'</span><span class="p">,</span>
-<span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
+    <span class="o">...</span>
+    <span class="n">extensions</span><span class="o">=</span><span class="p">[</span>
+        <span class="s1">'my_awesome_extension'</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">)</span>
 
 <span class="c1"># add local extension path into system path</span>
-<span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
+<span class="n">releng_register_python_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Next, we will create/update a package which will use this new type. For
@@ -13490,7 +13379,7 @@ be pulled from the cache location using the <code class="docutils literal notran
 <h3>Extraction design<a class="headerlink" href="#extraction-design" title="Link to this heading">¶</a></h3>
 <p>In most cases, the extraction phase will process archives (e.g. <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code>,
 <code class="docutils literal notranslate"><span class="pre">.zip</span></code>, etc.) and place their contents into a package's build working
-directory. Implementation will vary for fetching implementation which stores
+directory. Implementation will vary for fetching logic which stores
 content into a cache directory. For example, <a class="reference external" href="https://git-scm.com/">Git</a> and
 <a class="reference external" href="https://www.mercurial-scm.org/">Mercurial</a> sources have their own extraction implementations to
 pull content from their respective distributed file systems into a package's
@@ -13602,7 +13491,7 @@ also support a <code class="docutils literal notranslate"><span class="pre">prep
 <section id="build-identifier-argument">
 <h5>Build identifier argument<a class="headerlink" href="#build-identifier-argument" title="Link to this heading">¶</a></h5>
 <p>releng-tool's command line now accepts a <a class="reference internal" href="#arg-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--build-id</span></code></span></a> argument.
-This is a helper for projects who which to easily pass in an identifier for a
+This is a helper for projects who wish to easily pass in an identifier for a
 run (e.g. a CI pipeline/job identifier) which can be used to tailor either
 specific packages or used in a post-build stage. Setting this argument will
 populate an environment/script variable <a class="reference internal" href="#env-releng-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></span></a>
@@ -13617,7 +13506,7 @@ type. Supported variables include:</p>
 <li><p><a class="reference internal" href="#env-releng-host-os-macos"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code></span></a></p></li>
 <li><p><a class="reference internal" href="#env-releng-host-os-windows"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code></span></a></p></li>
 </ul>
-<p>This is aimed to be a simple/quick alternative for project's supporting multiple
+<p>This is aimed to be a simple/quick alternative for projects supporting multiple
 platform types if not looking to rely on Python's <code class="docutils literal notranslate"><span class="pre">platform</span></code>, <code class="docutils literal notranslate"><span class="pre">sys</span></code> or other
 modules.</p>
 </section>
@@ -13672,7 +13561,7 @@ follows. First, configuring a quirk on the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">cmake</span><span class="o">.</span><span class="n">disable_default_prefix</span>
 </pre></div>
 </div>
-<p>Alternative, adding the quirk in the project configuration:</p>
+<p>Alternatively, adding the quirk in the project configuration:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
     <span class="n">quirks</span><span class="o">=</span><span class="p">[</span>
@@ -13716,7 +13605,7 @@ reside alongside the project folder:</p>
     ...
 </pre></div>
 </div>
-<p>The goal is to make it easier to initial development/testing for packages
+<p>The goal is to make it easier for initial development/testing for packages
 which may not yet be available through a version control system.</p>
 </section>
 </section>
@@ -13777,7 +13666,7 @@ releng-tool
 </section>
 <section id="removals">
 <h5>Removals<a class="headerlink" href="#removals" title="Link to this heading">¶</a></h5>
-<p>The following deprecated feature have now been removed:</p>
+<p>The following deprecated features have now been removed:</p>
 <ul class="simple">
 <li><p>Support for <code class="docutils literal notranslate"><span class="pre">.releng</span></code> extension has been dropped</p></li>
 </ul>
@@ -13789,7 +13678,7 @@ releng-tool
 <h5>Support for Xmake package types<a class="headerlink" href="#support-for-xmake-package-types" title="Link to this heading">¶</a></h5>
 <p>Introduction of the <a class="reference internal" href="#document-guides/packages/pkg-type-xmake"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">xmake</span></code> package type</span></a>
 for <a class="reference external" href="https://xmake.io/">Xmake</a>-based packages. This new package type allow a developer
-to easily invoke Xmake calls at various stages without needing invoke these
+to easily invoke Xmake calls at various stages without needing to invoke these
 tools inside a scripts package.</p>
 </section>
 <section id="support-for-lore-sites">
@@ -13847,7 +13736,7 @@ has been introduced.</p>
 <p>Packages will process various stages for configuration, build and so on.
 Once a stage is complete, re-runs will step over already completed stages.
 This works at a package-level, but developers processing monolithic packages
-may attempt to internally mange their own stages for large sections of work.
+may attempt to internally manage their own stages for large sections of work.
 This may include checking and setting custom file flags.</p>
 <p>Developers can now use a provided <a class="reference internal" href="#releng_tool.releng_step" title="releng_tool.releng_step"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_step</span></code></span></a>
 generator to help limit actions in a stage to only occur once. Consider the
@@ -13903,7 +13792,7 @@ dependencies releng-tool could use, the following can be used:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pipx install releng-tool[py-all]
 </pre></div>
 </div>
-<p>See all <a class="reference internal" href="#python-dependencies"><span class="std std-ref">optional Python dependencies options</span></a>.</p>
+<p>See all <a class="reference internal" href="#python-dependencies"><span class="std std-ref">optional Python dependency options</span></a>.</p>
 <p>Lastly, releng-tool now includes prerequisite checks for each supported Python
 setup-type. A package requiring, for example, Flit support will now fail early
 if the Python runtime/virtual environment is missing the module.</p>
@@ -13954,7 +13843,7 @@ the chance of these warnings being generated.</p>
 <section id="support-for-cyclonedx-sbom-generation">
 <h5>Support for CycloneDX SBOM Generation<a class="headerlink" href="#support-for-cyclonedx-sbom-generation" title="Link to this heading">¶</a></h5>
 <p>Support has been added for generating <a class="reference external" href="https://cyclonedx.org/specification/overview/">CycloneDX</a>-compatible
-software build of materials (SBOM) documents. This includes CycloneDX v1.7
+software bill of materials (SBOM) documents. This includes CycloneDX v1.7
 JSON and XML compatible documents.</p>
 </section>
 <section id="api-mode">
@@ -13999,7 +13888,7 @@ releng-tool run to now only show in a lint request.</p>
 </section>
 <section id="support-for-development-mode-patching">
 <h5>Support for Development Mode Patching<a class="headerlink" href="#support-for-development-mode-patching" title="Link to this heading">¶</a></h5>
-<p>Developers may now utilizing patching support for packages with a
+<p>Developers may now utilize patching support for packages with a
 <a class="reference internal" href="#pkg-opt-devmode-revision"><span class="std std-ref">development revision</span></a>. Historically, patches
 would only be aimed to run for non-development revisions as a way to
 support delays in patch application for upstream release versions. However,
@@ -14078,8 +13967,8 @@ Python-based packages are required to configure
 <section id="support-for-waf-package-types">
 <h5>Support for Waf package types<a class="headerlink" href="#support-for-waf-package-types" title="Link to this heading">¶</a></h5>
 <p>Introduction of the <a class="reference internal" href="#document-guides/packages/pkg-type-waf"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">waf</span></code> package type</span></a>. This
-new package type allow a developer to easily invoke Waf targets at various
-stages, without needing invoke these tools inside a scripts package.</p>
+new package type allows a developer to easily invoke Waf targets at various
+stages, without needing to invoke these tools inside a scripts package.</p>
 </section>
 <section id="introduce-package-configurable-maximum-job-limit">
 <h5>Introduce package configurable maximum job limit<a class="headerlink" href="#introduce-package-configurable-maximum-job-limit" title="Link to this heading">¶</a></h5>
@@ -14122,7 +14011,7 @@ configuration option. For example:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>For the package <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>, the its <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> will
+<p>For the package <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>, the <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> will
 be configured to <code class="docutils literal notranslate"><span class="pre">libfoo-v2.1</span></code>. As well as the package <code class="docutils literal notranslate"><span class="pre">myapp</span></code> will have its
 <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">MYAPP_REVISION</span></code></span></a> configured to <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code>.</p>
 </section>
@@ -14224,7 +14113,7 @@ quality check on a project using:</p>
 </pre></div>
 </div>
 <p>Linting checks are very limited at this time by only checking for expected
-package definition variables. Ideally it can be improved/expanded on over
+package definition variables. Ideally, it can be improved/expanded on over
 time.</p>
 </section>
 <section id="meson-build-type-package-option">
@@ -14245,8 +14134,8 @@ package options:</p>
 </section>
 <section id="only-show-ssh-error-logs-for-remote-git-actions">
 <h5>Only show SSH error logs for remote Git actions<a class="headerlink" href="#only-show-ssh-error-logs-for-remote-git-actions" title="Link to this heading">¶</a></h5>
-<p>Git operations will now suppress non-error log messages by default. This it to
-help avoid possible MOTDs or other instance banner messages that is not
+<p>Git operations will now suppress non-error log messages by default. This is to
+help avoid possible MOTDs or other instance banner messages that are not
 typically desired in an automated fetch/build context.</p>
 </section>
 <section id="new-package-stage-extension-events">
@@ -14274,7 +14163,7 @@ configuration stage, the following can be used:</p>
 <h4>2.6 (2025-08-03)<a class="headerlink" href="#v2-6-2025-08-03" title="Link to this heading">¶</a></h4>
 <section id="adjustments-to-local-sources-interaction">
 <h5>Adjustments to local-sources interaction<a class="headerlink" href="#adjustments-to-local-sources-interaction" title="Link to this heading">¶</a></h5>
-<p>Two adjustments have been made for user's who utilize local-sources mode. First,
+<p>Two adjustments have been made for users who utilize local-sources mode. First,
 when running releng-tool configured for a local-sources mode, paths of any
 configured local-source overrides are now always printed at the start of a
 releng-tool run.</p>
@@ -14333,7 +14222,7 @@ been updated to the most recent version (v3.27).</p>
 <section id="introducing-profiles">
 <h5>Introducing Profiles<a class="headerlink" href="#introducing-profiles" title="Link to this heading">¶</a></h5>
 <p>A user can now provide <a class="reference internal" href="#document-guides/profile"><span class="doc std std-doc">&quot;profile&quot; hints</span></a> for a releng-tool
-execution. These are simple string hints that a caller can used to inform a
+execution. These are simple string hints that a caller can use to inform a
 project of custom runtime states that should be performed. A user can trigger
 a run to use a profile by using the <a class="reference internal" href="#arg-profile"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--profile</span></code> argument</span></a>. For
 example, the following will enable a profile name <code class="docutils literal notranslate"><span class="pre">awesome-mode</span></code>:</p>
@@ -14385,7 +14274,7 @@ package configuration to select a specific product type to use.</p>
 <h4>2.4 (2025-05-31)<a class="headerlink" href="#v2-4-2025-05-31" title="Link to this heading">¶</a></h4>
 <section id="add-vcs-revision-to-sbom-documents">
 <h5>Add VCS revision to SBOM documents<a class="headerlink" href="#add-vcs-revision-to-sbom-documents" title="Link to this heading">¶</a></h5>
-<p>When generating software build of materials (SBOM) documents, these documents
+<p>When generating software bill of materials (SBOM) documents, these documents
 will now attempt to include package revision values where applicable. The
 version entry for packages have always used <a class="reference internal" href="#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a>
 (or fallback to <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> if a version is not
@@ -14975,7 +14864,7 @@ and configures this option to the path <code class="docutils literal notranslate
 </section>
 <section id="spdx-updates-custom-licenses-and-database-updated">
 <h5>SPDX updates -- custom licenses and database updated<a class="headerlink" href="#spdx-updates-custom-licenses-and-database-updated" title="Link to this heading">¶</a></h5>
-<p>Licenses checks for SPDX-approriate values now properly validate against
+<p>Licenses checks for SPDX-appropriate values now properly validate against
 custom <a class="reference external" href="https://spdx.github.io/spdx-spec/v2.3/other-licensing-information-detected/">license identifier field</a> values. The use of a license
 entry such as <code class="docutils literal notranslate"><span class="pre">Proprietary</span></code> is no longer accepted as a valid license
 value. Users wishing to define a custom license for a package should use
@@ -15099,8 +14988,8 @@ processing a package:</p>
 </section>
 <span id="document-news/2023-05-07_00.16.00"></span><section id="v0-16-2023-05-07">
 <h4>0.16 (2023-05-07)<a class="headerlink" href="#v0-16-2023-05-07" title="Link to this heading">¶</a></h4>
-<section id="support-for-spdx-formatted-software-build-of-materials-sbom">
-<h5>Support for SPDX-formatted software build of materials (SBOM)<a class="headerlink" href="#support-for-spdx-formatted-software-build-of-materials-sbom" title="Link to this heading">¶</a></h5>
+<section id="support-for-spdx-formatted-software-bill-of-materials-sbom">
+<h5>Support for SPDX-formatted software bill of materials (SBOM)<a class="headerlink" href="#support-for-spdx-formatted-software-bill-of-materials-sbom" title="Link to this heading">¶</a></h5>
 <p>As of v0.14, releng-tool supported a series of formats to use for generating a
 SBOM document. All these formats are generic documents, not following any
 specification. With v0.16, this release introduces initial support for
@@ -15111,7 +15000,7 @@ documents should be compliant with the specification.</p>
 </section>
 <section id="support-for-meson-package-types">
 <h5>Support for Meson package types<a class="headerlink" href="#support-for-meson-package-types" title="Link to this heading">¶</a></h5>
-<p>Introduction of the <code class="docutils literal notranslate"><span class="pre">meson</span></code> package type. This new package type allow a
+<p>Introduction of the <code class="docutils literal notranslate"><span class="pre">meson</span></code> package type. This new package type allows a
 developer to easily invoke Meson targets at various stages, without needing
 invoke these tools inside a scripts package.</p>
 </section>
@@ -15177,9 +15066,9 @@ now be used in a project's post-build script (e.g. <code class="docutils literal
 extensions in general, see the API implementation found in this tool's
 repository (<a class="reference external" href="https://github.com/releng-tool/releng-tool/blob/main/releng_tool/api/__init__.py">releng_tool/api/<strong>init</strong>.py</a>).</p>
 </section>
-<section id="support-setting-software-build-of-materials-format-in-project-configuration">
-<h5>Support setting software build of materials format in project configuration<a class="headerlink" href="#support-setting-software-build-of-materials-format-in-project-configuration" title="Link to this heading">¶</a></h5>
-<p>Developers can now specify a target software build of materials (SBOM) format
+<section id="support-setting-software-bill-of-materials-format-in-project-configuration">
+<h5>Support setting software bill of materials format in project configuration<a class="headerlink" href="#support-setting-software-bill-of-materials-format-in-project-configuration" title="Link to this heading">¶</a></h5>
+<p>Developers can now specify a target software bill of materials (SBOM) format
 in a project's configuration file. For example, to produce a JSON formatted
 SBOM file over a default text file, the following can be used:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sbom_format</span> <span class="o">=</span> <span class="s1">'json'</span>
@@ -15236,7 +15125,7 @@ request will now ensure <code class="docutils literal notranslate"><span class="
 <h5>Removal of the deprecated <code class="docutils literal notranslate"><span class="pre">releng</span></code> namespace<a class="headerlink" href="#removal-of-the-deprecated-releng-namespace" title="Link to this heading">¶</a></h5>
 <p>It has been over two years since the switch from the <code class="docutils literal notranslate"><span class="pre">releng</span></code> namespace to
 the <code class="docutils literal notranslate"><span class="pre">releng_tool</span></code> namespace. Projects using the obsolete namespace for
-project scripting support will now be required to update there scripts to
+project scripting support will now be required to update their scripts to
 use the most recent version of releng-tool. For projects which still may
 be using the obsolete namespace, changes should be as simple as changing
 implementation such as:</p>
@@ -15250,9 +15139,9 @@ implementation such as:</p>
 <p>All calls supported in the previous namespace will be available in the
 new namespace.</p>
 </section>
-<section id="software-build-of-materials">
-<h5>Software build of materials<a class="headerlink" href="#software-build-of-materials" title="Link to this heading">¶</a></h5>
-<p>Projects will now automatically generate a software build of materials
+<section id="software-bill-of-materials">
+<h5>Software bill of materials<a class="headerlink" href="#software-bill-of-materials" title="Link to this heading">¶</a></h5>
+<p>Projects will now automatically generate a software bill of materials
 (SBOM) at the end of a build. This can be helpful for environments
 which want to have a summary (and even parsable) description of the
 package components used, their versions, licenses and more. Users can
@@ -15339,7 +15228,7 @@ configuration file to load using the <code class="docutils literal notranslate">
 <h5>Support for make and SCons package types<a class="headerlink" href="#support-for-make-and-scons-package-types" title="Link to this heading">¶</a></h5>
 <p>Introduction of the <code class="docutils literal notranslate"><span class="pre">make</span></code> and <code class="docutils literal notranslate"><span class="pre">scons</span></code> package types. These new package types
 allow a developer to easily invoke Make and SCons targets at various stages,
-without needing invoke these tools inside a scripts package.</p>
+without needing to invoke these tools inside a scripts package.</p>
 </section>
 <section id="support-for-python-setup-types">
 <h5>Support for Python setup types<a class="headerlink" href="#support-for-python-setup-types" title="Link to this heading">¶</a></h5>
@@ -15814,6 +15703,7 @@ the following environment variables can be used instead:</p>
 <li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">query</span></code> and <code class="docutils literal notranslate"><span class="pre">libfoo-query</span></code> actions</p></li>
 <li><p>Prevent warnings with an empty <code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code> when in a release mode</p></li>
 <li><p>Support Git object formats (i.e. SHA-256)</p></li>
+<li><p>Support a <code class="docutils literal notranslate"><span class="pre">force</span></code> argument for <code class="docutils literal notranslate"><span class="pre">releng_register_*_path</span></code> helpers</p></li>
 </ul>
 </section>
 <section id="v4-3-2026-11-01">
@@ -16370,7 +16260,7 @@ forced fetch request is made</p></li>
 <li><p>Fetch from an already cached package's site if the fetch is explicitly
 requested</p></li>
 <li><p>Fixed an issue with registry failing to import on Python 2.7</p></li>
-<li><p>Fixed issue where build/install definitions where not used in in their
+<li><p>Fixed issue where build/install definitions where not used in their
 respective stages</p></li>
 <li><p>Fixed issue where mercurial packages fetched using the version option instead
 of the revision option</p></li>
@@ -16470,6 +16360,7 @@ releng-tool project.</p>
 <a class="reference internal" href="#action-printpkgs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">printpkgs</span></code></span></a>
 <a class="reference internal" href="#action-printvars"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">printvars</span></code></span></a>
 <a class="reference internal" href="#action-punch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">punch</span></code></span></a>
+<a class="reference internal" href="#action-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></span></a>
 <a class="reference internal" href="#action-sbom"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">sbom</span></code></span></a>
 <a class="reference internal" href="#action-state"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">state</span></code></span></a>
 <a class="reference internal" href="#action-pkg-build"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-build</span></code></span></a>
@@ -16486,6 +16377,7 @@ releng-tool project.</p>
 <a class="reference internal" href="#action-pkg-lint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-lint</span></code></span></a>
 <a class="reference internal" href="#action-pkg-patch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-patch</span></code></span></a>
 <a class="reference internal" href="#action-pkg-printvars"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-printvars</span></code></span></a>
+<a class="reference internal" href="#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span> <span class="pre">[&quot;&lt;query&gt;&quot;]</span></code></span></a>
 <a class="reference internal" href="#action-pkg-rebuild"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild</span></code></span></a>
 <a class="reference internal" href="#action-pkg-rebuild-only"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-rebuild-only</span></code></span></a>
 <a class="reference internal" href="#action-pkg-reconfigure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code></span></a>
@@ -16556,7 +16448,7 @@ releng-tool project.</p>
 </section>
 <section id="environment-variables">
 <h3>Environment variables<a class="headerlink" href="#environment-variables" title="Link to this heading">¶</a></h3>
-<p>Environment (and script) variables available to context's invoked by
+<p>Environment (and script) variables available to contexts invoked by
 releng-tool (may vary per context):</p>
 <pre class="literal-block"><a class="reference internal" href="#env-build-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BUILD_DIR</span></code></span></a>
 <a class="reference internal" href="#env-cache-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CACHE_DIR</span></code></span></a>
@@ -16745,8 +16637,6 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#pkg-opt-python-interpreter"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_INTERPRETER</span></code></span></a> = '&lt;path&gt;'
 <a class="reference internal" href="#pkg-opt-python-setup-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_SETUP_TYPE</span></code></span></a> = '&lt;setup-type&gt;'
   └── distutils, setuptools, flit, hatch, pdm, pep517, poetry
-<a class="reference internal" href="#pkg-opt-remote-config"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code></span></a> = bool   <em>(deprecated)</em>
-<a class="reference internal" href="#pkg-opt-remote-scripts"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code></span></a> = bool   <em>(deprecated)</em>
 <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> = '&lt;revision&gt;'
 <a class="reference internal" href="#pkg-opt-scons-noinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SCONS_NOINSTALL</span></code></span></a> = bool
 <a class="reference internal" href="#pkg-opt-site"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></span></a> = '&lt;site&gt;'
@@ -16775,25 +16665,26 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#releng_tool.releng_copy" title="releng_tool.releng_copy"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_copy</span></code></span></a>(src, dst, quiet=False, critical=True, dst_dir=None, nested=False)
 <a class="reference internal" href="#releng_tool.releng_copy_into" title="releng_tool.releng_copy_into"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_copy_into</span></code></span></a>(src, dst, quiet=False, critical=True, nested=False)
 <a class="reference internal" href="#releng_tool.releng_define" title="releng_tool.releng_define"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_define</span></code></span></a>(var, default=None)
-<a class="reference internal" href="#releng_tool.releng_env" title="releng_tool.releng_env"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_env</span></code></span></a>(key, value=None)
+<a class="reference internal" href="#releng_tool.releng_env" title="releng_tool.releng_env"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_env</span></code></span></a>(key, value=None, overwrite=True)
 <a class="reference internal" href="#releng_tool.releng_execute" title="releng_tool.releng_execute"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute</span></code></span></a>(args, cwd=None, env=None, env_update=None, quiet=False, critical=True,
-               poll=False, capture=None, expand=None, args_native=False)
-<a class="reference internal" href="#releng_tool.releng_execute_rv" title="releng_tool.releng_execute_rv"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code></span></a>(command, args, cwd=None, env=None, env_update=None, args_native=False)
+               poll=False, capture=None, expand=True, args_str=False, ignore_stderr=False)
+<a class="reference internal" href="#releng_tool.releng_execute_rv" title="releng_tool.releng_execute_rv"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code></span></a>(command, args, cwd=None, env=None, env_update=None, expand=True,
+                  args_str=False, ignore_stderr=False, newline='\n')
 <a class="reference internal" href="#releng_tool.releng_exists" title="releng_tool.releng_exists"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_exists</span></code></span></a>(path, *args)
 <a class="reference internal" href="#releng_tool.releng_exit" title="releng_tool.releng_exit"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_exit</span></code></span></a>(msg=None, code=None)
 <a class="reference internal" href="#releng_tool.releng_expand" title="releng_tool.releng_expand"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_expand</span></code></span></a>(obj, kv=None)
-<a class="reference internal" href="#releng_tool.releng_include" title="releng_tool.releng_include"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_include</span></code></span></a>(file_path)
+<a class="reference internal" href="#releng_tool.releng_include" title="releng_tool.releng_include"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_include</span></code></span></a>(file_path, source=False)
 <a class="reference internal" href="#releng_tool.releng_is_api_mode" title="releng_tool.releng_is_api_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_api_mode</span></code></span></a>()
 <a class="reference internal" href="#releng_tool.releng_is_debug_mode" title="releng_tool.releng_is_debug_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_debug_mode</span></code></span></a>()
 <a class="reference internal" href="#releng_tool.releng_is_verbose_mode" title="releng_tool.releng_is_verbose_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_verbose_mode</span></code></span></a>()
 <a class="reference internal" href="#releng_tool.releng_join" title="releng_tool.releng_join"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">releng_join</span></code></span></a>(path, *args)
 <a class="reference internal" href="#releng_tool.releng_ls" title="releng_tool.releng_ls"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_ls</span></code></span></a>(dir_, recursive=False)
-<a class="reference internal" href="#releng_tool.releng_mkdir" title="releng_tool.releng_mkdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></span></a>(dir_, *args, quiet=False)
+<a class="reference internal" href="#releng_tool.releng_mkdir" title="releng_tool.releng_mkdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></span></a>(dir_, *args, quiet=False, critical=False)
 <a class="reference internal" href="#releng_tool.releng_move" title="releng_tool.releng_move"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move</span></code></span></a>(src, dst, quiet=False, critical=True, dst_dir=None, nested=False)
 <a class="reference internal" href="#releng_tool.releng_move_into" title="releng_tool.releng_move_into"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move_into</span></code></span></a>(src, dst, quiet=False, critical=True, nested=False)
 <a class="reference internal" href="#releng_tool.releng_path" title="releng_tool.releng_path"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">releng_path</span></code></span></a>(*pathsegments)
-<a class="reference internal" href="#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a>(path, critical=True)
-<a class="reference internal" href="#releng_tool.releng_register_python_path" title="releng_tool.releng_register_python_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_python_path</span></code></span></a>(path, critical=True)
+<a class="reference internal" href="#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a>(path, critical=True, force=False, prepend=False)
+<a class="reference internal" href="#releng_tool.releng_register_python_path" title="releng_tool.releng_register_python_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_python_path</span></code></span></a>(path, critical=True, force=False, prepend=False)
 <a class="reference internal" href="#releng_tool.releng_remove" title="releng_tool.releng_remove"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_remove</span></code></span></a>(path, quiet=False)
 <a class="reference internal" href="#releng_tool.releng_require_version" title="releng_tool.releng_require_version"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_require_version</span></code></span></a>(minver, maxver=None, quiet=False, critical=True)
 <a class="reference internal" href="#document-guides/extensions/extensions"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">releng_setup</span></code></span></a>(app)
@@ -16817,10 +16708,9 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#quirk-releng-cmake-disable-export-compile-commands"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.cmake.disable_export_compile_commands</span></code></span></a>
 <a class="reference internal" href="#quirk-releng-disable-devmode-ignore-cache"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.disable_devmode_ignore_cache</span></code></span></a>
 <a class="reference internal" href="#quirk-releng-disable-prerequisites-check"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.disable_prerequisites_check</span></code></span></a>
-<a class="reference internal" href="#quirk-releng-disable-remote-configs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.disable_remote_configs</span></code></span></a>
-<a class="reference internal" href="#quirk-releng-disable-remote-scripts"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.disable_remote_scripts</span></code></span></a>
 <a class="reference internal" href="#quirk-releng-disable-verbose-patch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.disable_verbose_patch</span></code></span></a>
 <a class="reference internal" href="#quirk-releng-git-no-depth"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.git.no_depth</span></code></span></a>
+<a class="reference internal" href="#quirk-releng-git-no-object-format"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.git.no_object_format</span></code></span></a>
 <a class="reference internal" href="#quirk-releng-git-no-quick-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.git.no_quick_fetch</span></code></span></a>
 <a class="reference internal" href="#quirk-releng-git-replicate-cache"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.git.replicate_cache</span></code></span></a>
 <a class="reference internal" href="#quirk-releng-ignore-failed-extensions"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">releng.ignore_failed_extensions</span></code></span></a>

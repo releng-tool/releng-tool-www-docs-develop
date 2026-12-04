@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -484,6 +482,7 @@ releng-tool, please see the project's <a class="reference external" href="https:
 <li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">query</span></code> and <code class="docutils literal notranslate"><span class="pre">libfoo-query</span></code> actions</p></li>
 <li><p>Prevent warnings with an empty <code class="docutils literal notranslate"><span class="pre">LIBFOO_FORCE_REVISION</span></code> when in a release mode</p></li>
 <li><p>Support Git object formats (i.e. SHA-256)</p></li>
+<li><p>Support a <code class="docutils literal notranslate"><span class="pre">force</span></code> argument for <code class="docutils literal notranslate"><span class="pre">releng_register_*_path</span></code> helpers</p></li>
 </ul>
 </section>
 <section id="v4-3-2026-11-01">
@@ -1040,7 +1039,7 @@ forced fetch request is made</p></li>
 <li><p>Fetch from an already cached package's site if the fetch is explicitly
 requested</p></li>
 <li><p>Fixed an issue with registry failing to import on Python 2.7</p></li>
-<li><p>Fixed issue where build/install definitions where not used in in their
+<li><p>Fixed issue where build/install definitions where not used in their
 respective stages</p></li>
 <li><p>Fixed issue where mercurial packages fetched using the version option instead
 of the revision option</p></li>

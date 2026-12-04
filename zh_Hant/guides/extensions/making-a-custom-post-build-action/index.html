@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -448,7 +446,7 @@ avoid the need to repeat the process across all my releng-tool projects.</p>
 free to change this with whatever name is applicable for their own
 extension.</p></li>
 <li><p>This tutorial does not cover steps on publishing an extension to an index
-such as <a class="reference external" href="https://pypi.org/">PyPI</a>. Instead, steps will be provided to load a extension's
+such as <a class="reference external" href="https://pypi.org/">PyPI</a>. Instead, steps will be provided to load an extension's
 sources into the system path for releng-tool (which is optional whenever
 a given extension can be installed from an index or runs in an environment
 that already manages the installation of the extension).</p></li>
@@ -475,8 +473,7 @@ alongside the releng-tool project(s):</p>
 as preparing a <code class="docutils literal notranslate"><span class="pre">my_awesome_extension</span></code> Python package folder to hold the
 extension implementation. For the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file, add the following
 contents:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">releng_tool</span><span class="w"> </span><span class="kn">import</span> <span class="n">releng_copy</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">releng_setup</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
     <span class="n">app</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">'post-build-finished'</span><span class="p">,</span> <span class="n">my_awesome_postbuild_handler</span><span class="p">)</span>
@@ -494,17 +491,15 @@ event. This allows the handler to be triggered when a post-build stage has
 completed for a project.</p>
 <p>To test that the post-build event is triggered, use an existing releng-tool
 project and register this new example extension into the releng-tool process:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-
-<span class="o">...</span>
-
-<span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">'my_awesome_extension'</span><span class="p">,</span>
-<span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
+    <span class="o">...</span>
+    <span class="n">extensions</span><span class="o">=</span><span class="p">[</span>
+        <span class="s1">'my_awesome_extension'</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">)</span>
 
 <span class="c1"># add local extension path into system path</span>
-<span class="n">releng_register_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
+<span class="n">releng_register_python_path</span><span class="p">(</span><span class="n">ROOT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'my-awesome-extension'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>When running releng-tool, the following message should be printed at the end of
@@ -521,10 +516,10 @@ extension-managed <code class="docutils literal notranslate"><span class="pre">N
 Update the extension with the following:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_awesome_postbuild_handler</span><span class="p">(</span><span class="n">env</span><span class="p">):</span>
     <span class="c1"># find the NOTICE PDF document</span>
-    <span class="n">notice_pdf</span> <span class="o">=</span> <span class="n">ROOT_DIR</span> <span class="o">/</span> <span class="s1">'assets'</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
+    <span class="n">notice_pdf</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s1">'ROOT_DIR'</span><span class="p">]</span> <span class="o">/</span> <span class="s1">'assets'</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
 
     <span class="c1"># copy this file into the target directory</span>
-    <span class="n">target</span> <span class="o">=</span> <span class="n">TARGET_DIR</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s1">'TARGET_DIR'</span><span class="p">]</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
     <span class="n">releng_copy</span><span class="p">(</span><span class="n">notice_pdf</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
 </pre></div>
 </div>

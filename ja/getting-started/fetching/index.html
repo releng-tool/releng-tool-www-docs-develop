@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -473,7 +471,7 @@ followed by a full build:</p>
 <span class="go">...</span>
 </pre></div>
 </div>
-<p>No fetching may occur since package contents may already be stored in the
+<p>Fetching may be skipped since package contents may already be stored in the
 existing <code class="docutils literal notranslate"><span class="pre">dl/</span></code> and <code class="docutils literal notranslate"><span class="pre">cache/</span></code> folders.</p>
 <p>A problem a user may experience is if they wish to re-acquire sources from
 a site if they know the sources have changed. For example, if a remote
@@ -496,7 +494,7 @@ local downloads/cache for a project. This can be achieved using
 </pre></div>
 </div>
 <p>This will ensure all downloaded files, cached content, etc. are removed
-from the local system, ensuring a next-build to download fresh sources.</p>
+from the local system, ensuring the next build downloads fresh sources.</p>
 </section>
 <section id="full-fetching">
 <h2>Full fetching<a class="headerlink" href="#full-fetching" title="Link to this heading">¶</a></h2>
@@ -525,7 +523,7 @@ as follows:</p>
 </pre></div>
 </div>
 <p>A cache of the <code class="docutils literal notranslate"><span class="pre">v1.0</span></code> tag will be fetched and stored locally. If a package
-is cleaned and rebuilt again, releng-tool will referred to the locally
+is cleaned and rebuilt again, releng-tool will refer to the locally
 cached tag. In the event that the remote site changes the tag location,
 clean builds will not be using the most recent tag location. If a user
 knows the reference for a site has been updated, they can explicitly
@@ -545,7 +543,7 @@ again. For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'https://example.com/libfoo-1.0.tgz'</span>
 </pre></div>
 </div>
-<p>The archive <code class="docutils literal notranslate"><span class="pre">libfoo-1.0.tgz</span></code> will be locally store and used in future
+<p>The archive <code class="docutils literal notranslate"><span class="pre">libfoo-1.0.tgz</span></code> will be locally stored and used in future
 builds. In the event where a site's archive is known to have been changed,
 a user can force re-fetch these artifacts by using the
 <a class="reference internal" href="../../guides/arguments/#action-pkg-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></span></a> action along with the
@@ -568,7 +566,7 @@ example, consider <code class="docutils literal notranslate"><span class="pre">l
 </pre></div>
 </div>
 <p>With the above configuration, if a builder cleans and rebuilds the project,
-the originally cache of <code class="docutils literal notranslate"><span class="pre">main</span></code> would still be used, even if <code class="docutils literal notranslate"><span class="pre">main</span></code> has new
+the original cache of <code class="docutils literal notranslate"><span class="pre">main</span></code> would still be used, even if <code class="docutils literal notranslate"><span class="pre">main</span></code> has new
 updates on the remote branch:</p>
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>releng-tool
 <span class="go">...</span>

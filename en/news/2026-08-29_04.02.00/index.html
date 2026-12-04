@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -445,7 +443,7 @@ also support a <code class="docutils literal notranslate"><span class="pre">prep
 <section id="build-identifier-argument">
 <h2>Build identifier argument<a class="headerlink" href="#build-identifier-argument" title="Link to this heading">¶</a></h2>
 <p>releng-tool’s command line now accepts a <a class="reference internal" href="../../guides/arguments/#arg-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--build-id</span></code></span></a> argument.
-This is a helper for projects who which to easily pass in an identifier for a
+This is a helper for projects who wish to easily pass in an identifier for a
 run (e.g. a CI pipeline/job identifier) which can be used to tailor either
 specific packages or used in a post-build stage. Setting this argument will
 populate an environment/script variable <a class="reference internal" href="../../guides/environment/#env-releng-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></span></a>
@@ -460,7 +458,7 @@ type. Supported variables include:</p>
 <li><p><a class="reference internal" href="../../guides/environment/#env-releng-host-os-macos"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_MACOS</span></code></span></a></p></li>
 <li><p><a class="reference internal" href="../../guides/environment/#env-releng-host-os-windows"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_HOST_OS_WINDOWS</span></code></span></a></p></li>
 </ul>
-<p>This is aimed to be a simple/quick alternative for project’s supporting multiple
+<p>This is aimed to be a simple/quick alternative for projects supporting multiple
 platform types if not looking to rely on Python’s <code class="docutils literal notranslate"><span class="pre">platform</span></code>, <code class="docutils literal notranslate"><span class="pre">sys</span></code> or other
 modules.</p>
 </section>

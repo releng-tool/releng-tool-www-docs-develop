@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -429,8 +427,8 @@
         <article role="main" id="furo-main-content">
           <section id="v0-16-2023-05-07">
 <h1>0.16 (2023-05-07)<a class="headerlink" href="#v0-16-2023-05-07" title="Link to this heading">¶</a></h1>
-<section id="support-for-spdx-formatted-software-build-of-materials-sbom">
-<h2>Support for SPDX-formatted software build of materials (SBOM)<a class="headerlink" href="#support-for-spdx-formatted-software-build-of-materials-sbom" title="Link to this heading">¶</a></h2>
+<section id="support-for-spdx-formatted-software-bill-of-materials-sbom">
+<h2>Support for SPDX-formatted software bill of materials (SBOM)<a class="headerlink" href="#support-for-spdx-formatted-software-bill-of-materials-sbom" title="Link to this heading">¶</a></h2>
 <p>As of v0.14, releng-tool supported a series of formats to use for generating a
 SBOM document. All these formats are generic documents, not following any
 specification. With v0.16, this release introduces initial support for
@@ -441,7 +439,7 @@ documents should be compliant with the specification.</p>
 </section>
 <section id="support-for-meson-package-types">
 <h2>Support for Meson package types<a class="headerlink" href="#support-for-meson-package-types" title="Link to this heading">¶</a></h2>
-<p>Introduction of the <code class="docutils literal notranslate"><span class="pre">meson</span></code> package type. This new package type allow a
+<p>Introduction of the <code class="docutils literal notranslate"><span class="pre">meson</span></code> package type. This new package type allows a
 developer to easily invoke Meson targets at various stages, without needing
 invoke these tools inside a scripts package.</p>
 </section>
@@ -537,7 +535,7 @@ this new release, <code class="docutils literal notranslate"><span class="pre">r
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">0.16 (2023-05-07)</a><ul>
-<li><a class="reference internal" href="#support-for-spdx-formatted-software-build-of-materials-sbom">Support for SPDX-formatted software build of materials (SBOM)</a></li>
+<li><a class="reference internal" href="#support-for-spdx-formatted-software-bill-of-materials-sbom">Support for SPDX-formatted software bill of materials (SBOM)</a></li>
 <li><a class="reference internal" href="#support-for-meson-package-types">Support for Meson package types</a></li>
 <li><a class="reference internal" href="#accept-module-specific-local-sources-using">Accept module-specific local-sources using <code class="docutils literal notranslate"><span class="pre">:</span></code></a></li>
 <li><a class="reference internal" href="#notable-fixes">Notable fixes</a></li>

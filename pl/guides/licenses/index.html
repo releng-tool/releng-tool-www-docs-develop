@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -429,13 +427,13 @@
         <article role="main" id="furo-main-content">
           <section id="licenses">
 <h1>Licenses<a class="headerlink" href="#licenses" title="Link to this heading">¶</a></h1>
-<p>A releng-tool project can defined multiple packages, each with the
+<p>A releng-tool project can define multiple packages, each with the
 possibility of having multiple licenses associated with them. Each project
 may vary: some may have only proprietary sources and may not care about
 tracking this information, some may only use open source software and
 require to populate license information for a final package, or a mix.</p>
 <p>When license information is populated for a project, each project’s license
-information (<a class="reference internal" href="../packages/common-pkg-options/#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a>) is will be
+information (<a class="reference internal" href="../packages/common-pkg-options/#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a>) will be
 populated into a single license document. If a developer defines the
 <a class="reference internal" href="../configuration/#conf-license-header"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">license_header</span></code></span></a> configuration, the generated
 document will be prefixed with the header content. For example, developers

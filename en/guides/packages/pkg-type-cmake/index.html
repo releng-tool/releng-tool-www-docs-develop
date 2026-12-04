@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -478,7 +476,7 @@ using either:</p>
 </pre></div>
 </div>
 <p>The following shows the default arguments used in stages and outlines
-configuration options that are available for an CMake package to set.
+configuration options that are available for a CMake package to set.
 See also the <a class="reference internal" href="../../../examples/examples-cmake/"><span class="doc std std-doc">CMake package examples</span></a>. All stages
 are invoked with a <a class="reference internal" href="../../environment/#env-pkg-build-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></span></a> working directory.</p>
 <div class="tab-set docutils">
@@ -576,7 +574,7 @@ install into (see also <a class="reference internal" href="../common-pkg-options
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the build process. This option
-can is defined as a dictionary of string pairs. This field is optional.</p>
+is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -663,8 +661,7 @@ By default, the installation stage is invoked with a value of <code class="docut
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the configuration process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CONF_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
@@ -737,8 +734,7 @@ value. This field is optional.</p>
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Support added for path-like values.</p>
 </div>
 <p>Provides a means to pass definitions into the installation process. This
-option can is defined as a dictionary of string pairs. This field is
-optional.</p>
+option is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_INSTALL_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># adds "-Doption=value" to the command</span>
     <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>

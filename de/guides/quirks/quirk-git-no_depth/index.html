@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4 current current-page"><a class="current reference internal" href="#">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -430,7 +428,7 @@
           <section class="quirk-header" id="quirk-releng-git-no-depth">
 <span id="id1"></span><h1>Quirk <code class="docutils literal notranslate"><span class="pre">releng.git.no_depth</span></code><a class="headerlink" href="#quirk-releng-git-no-depth" title="Link to this heading">¶</a></h1>
 <p>releng-tool may use the <a class="reference external" href="https://git-scm.com/docs/git-clone#Documentation/git-clone.txt-code--depthltdepthgtcode"><code class="docutils literal notranslate"><span class="pre">--depth</span></code></a> option for Git-based packages
-to to perform shallow checkouts to improve fetch performance. If a user does
+to perform shallow checkouts to improve fetch performance. If a user does
 not want to perform shallow checkouts, the <code class="docutils literal notranslate"><span class="pre">releng.git.no_depth</span></code> quirk may be
 used. For example, using the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">git</span><span class="o">.</span><span class="n">no_depth</span>

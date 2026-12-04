@@ -272,8 +272,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-cmake-disable_export_compile_commands/">releng.cmake.disable_export_compile_commands</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_devmode_ignore_cache/">releng.disable_devmode_ignore_cache</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_prerequisites_check/">releng.disable_prerequisites_check</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_configs/">releng.disable_remote_configs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_remote_scripts/">releng.disable_remote_scripts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-disable_verbose_patch/">releng.disable_verbose_patch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_depth/">releng.git.no_depth</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../guides/quirks/quirk-git-no_object_format/">releng.git.no_object_format</a></li>
@@ -432,8 +430,8 @@
 <section id="support-for-waf-package-types">
 <h2>Support for Waf package types<a class="headerlink" href="#support-for-waf-package-types" title="Link to this heading">¶</a></h2>
 <p>Introduction of the <a class="reference internal" href="../../guides/packages/pkg-type-waf/"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">waf</span></code> package type</span></a>. This
-new package type allow a developer to easily invoke Waf targets at various
-stages, without needing invoke these tools inside a scripts package.</p>
+new package type allows a developer to easily invoke Waf targets at various
+stages, without needing to invoke these tools inside a scripts package.</p>
 </section>
 <section id="introduce-package-configurable-maximum-job-limit">
 <h2>Introduce package configurable maximum job limit<a class="headerlink" href="#introduce-package-configurable-maximum-job-limit" title="Link to this heading">¶</a></h2>
@@ -476,7 +474,7 @@ configuration option. For example:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>For the package <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>, the its <a class="reference internal" href="../../guides/packages/advanced-pkg-options/#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> will
+<p>For the package <code class="docutils literal notranslate"><span class="pre">libfoo</span></code>, the <a class="reference internal" href="../../guides/packages/advanced-pkg-options/#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> will
 be configured to <code class="docutils literal notranslate"><span class="pre">libfoo-v2.1</span></code>. As well as the package <code class="docutils literal notranslate"><span class="pre">myapp</span></code> will have its
 <a class="reference internal" href="../../guides/packages/advanced-pkg-options/#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">MYAPP_REVISION</span></code></span></a> configured to <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code>.</p>
 </section>
