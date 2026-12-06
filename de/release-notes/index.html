@@ -474,6 +474,10 @@ releng-tool, please see the project’s <a class="reference external" href="http
 <li><p><strong>(note)</strong> Support for Python 3.10 (EOL) has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code> has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code> has been dropped</p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code> to default operating with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p></li>
+<li><p>Ensure Git submodules are fetched when sharing repositories between packages</p></li>
+<li><p>Ensure Python import library cache is cleared after installing host packages</p></li>
+<li><p>Expose releng-tool base exception in imports/script environments</p></li>
 <li><p>Fixed broken staging/target sub-directory path helpers in Windows</p></li>
 <li><p>Improve support processing Cargo package definitions</p></li>
 <li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code> environment/script variable</p></li>

@@ -9333,16 +9333,18 @@ are listed below:</p>
 <h4>Available functions<a class="headerlink" href="#available-functions" title="Link to this heading">¶</a></h4>
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.debug">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">debug</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.debug" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">debug</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.debug" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
 </div>
-<p>Logs a debug message to standard out with a trailing new line. By default,
-debug messages will not be output to standard out unless the instance is
+<p>Logs a debug message to the output stream with a trailing new line. By
+default, debug messages will not be logged unless the instance is
 configured with debugging enabled.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">debug</span><span class="p">(</span><span class="s1">'this is a debug message'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9357,15 +9359,17 @@ generating a formatted message</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.err">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">err</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.err" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">err</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.err" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
 </div>
-<p>Logs an error message to standard error with a trailing new line and (if
+<p>Logs an error message to the output stream with a trailing new line and (if
 enabled) a red colorization.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">err</span><span class="p">(</span><span class="s1">'this is an error message'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9379,7 +9383,7 @@ generating a formatted message</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.hint">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">hint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.hint" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">hint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.hint" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -9389,11 +9393,13 @@ generating a formatted message</p></li>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
 </div>
-<p>Logs a hint message to standard out with a trailing new line and (if
+<p>Logs a hint message to the output stream with a trailing new line and (if
 enabled) a cyan colorization.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hint</span><span class="p">(</span><span class="s1">'this is a hint message'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9407,25 +9413,29 @@ generating a formatted message</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.log">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'\n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expand</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.log" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'\n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expand</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.log" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
 </div>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.10: </span>Added support for <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">expand</span></code>.</p>
 </div>
-<p>Logs a (normal) message to standard out with a trailing new line.</p>
+<p>Logs a (normal) message to the output stream with a trailing new line.</p>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">log</span><span class="p">(</span><span class="s1">'this is a message'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>msg</strong> (<em>optional</em>) -- the message</p></li>
+<li><p><strong>msg</strong> -- the message</p></li>
 <li><p><strong>*args</strong> -- an arbitrary set of positional and keyword arguments used when
 generating a formatted message</p></li>
-<li><p><strong>end</strong> (<em>optional</em>) -- the end character to print</p></li>
-<li><p><strong>expand</strong> (<em>optional</em>) -- whether the message will perform variable expansion</p></li>
+<li><p><strong>end</strong> -- the end character to print</p></li>
+<li><p><strong>expand</strong> -- whether the message will perform variable expansion</p></li>
 </ul>
 </dd>
 </dl>
@@ -9433,15 +9443,17 @@ generating a formatted message</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.note">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">note</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.note" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">note</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.note" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
 </div>
-<p>Logs a notification message to standard out with a trailing new line and (if
-enabled) an inverted colorization.</p>
+<p>Logs a notification message to the output stream with a trailing new line
+and (if enabled) an inverted colorization.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">note</span><span class="p">(</span><span class="s1">'this is a note message'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9466,28 +9478,38 @@ generating a formatted message</p></li>
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided file will now expand variables.</p>
 </div>
 <p>Attempts to read one or more files provided to this call. For each file, it
-will be read and printed out to the standard output.</p>
+will be read and printed out to the output stream.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_cat</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>When attempting to output multiple files:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_cat</span><span class="p">(</span>
+    <span class="s1">'my-file1'</span><span class="p">,</span>
+    <span class="s1">'my-file2'</span><span class="p">,</span>
+    <span class="s1">'my-file3'</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>file</strong> -- the file</p></li>
-<li><p><strong>*args</strong> (<em>optional</em>) -- additional files to include</p></li>
+<li><p><strong>*args</strong> -- additional files to include</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if all the files exist and were printed to the standard
-output; <code class="docutils literal notranslate"><span class="pre">False</span></code> if one or more files could not be read</p>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if all the files exist and were printed to the output stream;
+<code class="docutils literal notranslate"><span class="pre">False</span></code> if one or more files could not be read</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_copy">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_copy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nested</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_copy" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_copy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nested</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_copy" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.12: </span>Add support for <code class="docutils literal notranslate"><span class="pre">dst_dir</span></code>.</p>
 </div>
@@ -9500,6 +9522,10 @@ output; <code class="docutils literal notranslate"><span class="pre">False</span
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided paths will now expand variables.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
 <p>This call will attempt to copy a provided file, directory's contents or
 directory itself (if <code class="docutils literal notranslate"><span class="pre">nested</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>); defined by <code class="docutils literal notranslate"><span class="pre">src</span></code> into a
 destination file or directory defined by <code class="docutils literal notranslate"><span class="pre">dst</span></code>. If <code class="docutils literal notranslate"><span class="pre">src</span></code> is a file,
@@ -9510,7 +9536,7 @@ automatically created. In the event that a file or directory could not be
 copied, an error message will be output to standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code>
 is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>). If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the specified
 file/directory could not be copied for any reason, this call will issue a
-system exit (<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
+critical exit.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># (stage)</span>
 <span class="c1"># my-file</span>
@@ -9536,10 +9562,10 @@ system exit (<code class="docutils literal notranslate"><span class="pre">System
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>src</strong> -- the source directory or file</p></li>
 <li><p><strong>dst</strong> -- the destination directory or file* (*if <code class="docutils literal notranslate"><span class="pre">src</span></code> is a file)</p></li>
-<li><p><strong>quiet</strong> (<em>optional</em>) -- whether or not to suppress output</p></li>
-<li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
-<li><p><strong>dst_dir</strong> (<em>optional</em>) -- force hint that the destination is a directory</p></li>
-<li><p><strong>nested</strong> (<em>optional</em>) -- nest a source directory into the destination</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>dst_dir</strong> -- force hint that the destination is a directory</p></li>
+<li><p><strong>nested</strong> -- nest a source directory into the destination</p></li>
+<li><p><strong>quiet</strong> -- whether or not to suppress output</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -9547,14 +9573,15 @@ system exit (<code class="docutils literal notranslate"><span class="pre">System
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the copy operation fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the copy operation fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_copy_into">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_copy_into</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nested</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_copy_into" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_copy_into</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nested</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_copy_into" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.13.</span></p>
 </div>
@@ -9567,6 +9594,10 @@ has failed</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided paths will now expand variables.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
 <p>This call will attempt to copy a provided file, directory's contents or
 directory itself (if <code class="docutils literal notranslate"><span class="pre">nested</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>); defined by <code class="docutils literal notranslate"><span class="pre">src</span></code> into a
 destination directory defined by <code class="docutils literal notranslate"><span class="pre">dst</span></code>. If a target directory does not
@@ -9574,7 +9605,7 @@ exist, it will be automatically created. In the event that a file or
 directory could not be copied, an error message will be output to
 standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>). If <code class="docutils literal notranslate"><span class="pre">critical</span></code>
 is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the specified file/directory could not be copied
-for any reason, this call will issue a system exit (<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
+for any reason, this call will issue a critical exit.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># (stage)</span>
 <span class="c1"># my-file</span>
@@ -9600,9 +9631,9 @@ for any reason, this call will issue a system exit (<code class="docutils litera
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>src</strong> -- the source directory or file</p></li>
 <li><p><strong>dst</strong> -- the destination directory</p></li>
-<li><p><strong>quiet</strong> (<em>optional</em>) -- whether or not to suppress output</p></li>
-<li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
-<li><p><strong>nested</strong> (<em>optional</em>) -- nest a source directory into the destination</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>nested</strong> -- nest a source directory into the destination</p></li>
+<li><p><strong>quiet</strong> -- whether or not to suppress output</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -9610,14 +9641,15 @@ for any reason, this call will issue a system exit (<code class="docutils litera
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the copy operation fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the copy operation fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_define">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_define</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_define" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_define</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#releng_tool.releng_define" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
@@ -9635,7 +9667,7 @@ If not, the variable will be defined with the provided default value.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>var</strong> -- the define/variable name</p></li>
-<li><p><strong>default</strong> (<em>optional</em>) -- the default value to use if the define is not set</p></li>
+<li><p><strong>default</strong> -- the default value to use if the define is not set</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -9646,7 +9678,7 @@ If not, the variable will be defined with the provided default value.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_env">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_env</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value=&lt;object</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite=True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_env" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_env</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.releng_env" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.3.</span></p>
 </div>
@@ -9675,8 +9707,8 @@ an already configured environment variable.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>key</strong> -- the environment key</p></li>
-<li><p><strong>value</strong> (<em>optional</em>) -- the environment value to set</p></li>
-<li><p><strong>overwrite</strong> (<em>optional</em>) -- whether to overwrite an environment variable</p></li>
+<li><p><strong>value</strong> -- the environment value to set</p></li>
+<li><p><strong>overwrite</strong> -- whether to overwrite an environment variable</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -9687,7 +9719,7 @@ an already configured environment variable.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_execute">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_update</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poll</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capture</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expand</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args_str</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_stderr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_execute" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capture</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_update</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expand</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_stderr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poll</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_execute" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 1.13: </span>Add support for <code class="docutils literal notranslate"><span class="pre">expand</span></code>.</p>
 </div>
@@ -9696,6 +9728,13 @@ an already configured environment variable.</p>
 </div>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.0: </span>Add support for <code class="docutils literal notranslate"><span class="pre">ignore_stderr</span></code>.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>All optional arguments are now keyword arguments.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
 </div>
 <p>Runs the command described by <code class="docutils literal notranslate"><span class="pre">args</span></code> until completion. A caller can adjust
 the working directory of the executed command by explicitly setting the
@@ -9718,8 +9757,8 @@ updated environment request. When <code class="docutils literal notranslate"><sp
 provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated the options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
 instead of the original environment of the caller.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the execution fails for any reason,
-this call will issue a system exit (<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>). By default, the
-critical flag is enabled (i.e. <code class="docutils literal notranslate"><span class="pre">critical=True</span></code>).</p>
+this call will issue a critical exit. By default, the critical flag is
+enabled (<code class="docutils literal notranslate"><span class="pre">critical=True</span></code>) which differs from <code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code>.</p>
 <p>A caller may wish to capture the provided output from a process for
 examination. If a list is provided in the call argument <code class="docutils literal notranslate"><span class="pre">capture</span></code>, the
 list will be populated with the output provided from an invoked process.</p>
@@ -9731,18 +9770,16 @@ list will be populated with the output provided from an invoked process.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>args</strong> -- the list of arguments to execute</p></li>
-<li><p><strong>cwd</strong> (<em>optional</em>) -- working directory to use</p></li>
-<li><p><strong>env</strong> (<em>optional</em>) -- environment variables to use for the process</p></li>
-<li><p><strong>env_update</strong> (<em>optional</em>) -- environment variables to append for the process</p></li>
-<li><p><strong>quiet</strong> (<em>optional</em>) -- whether or not to suppress output (defaults to
-<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></li>
-<li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure
-(defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
-<li><p><strong>poll</strong> (<em>optional</em>) -- obsolete/ignored argument</p></li>
-<li><p><strong>capture</strong> (<em>optional</em>) -- list to capture output into</p></li>
-<li><p><strong>expand</strong> (<em>optional</em>) -- perform variable expansion on arguments</p></li>
-<li><p><strong>args_str</strong> (<em>optional</em>) -- invoke arguments as a single string</p></li>
-<li><p><strong>ignore_stderr</strong> (<em>optional</em>) -- ignore any stderr output</p></li>
+<li><p><strong>args_str</strong> -- invoke arguments as a single string</p></li>
+<li><p><strong>capture</strong> -- list to capture output into</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>cwd</strong> -- working directory to use</p></li>
+<li><p><strong>env</strong> -- environment variables to use for the process</p></li>
+<li><p><strong>env_update</strong> -- environment variables to append for the process</p></li>
+<li><p><strong>expand</strong> -- perform variable expansion on arguments</p></li>
+<li><p><strong>ignore_stderr</strong> -- ignore any stderr output</p></li>
+<li><p><strong>poll</strong> -- obsolete/ignored argument</p></li>
+<li><p><strong>quiet</strong> -- whether or not to suppress output</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -9750,14 +9787,15 @@ list will be populated with the output provided from an invoked process.</p>
 execution has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the execution operation fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the execution operation fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_execute_rv">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_execute_rv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_execute_rv" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_execute_rv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_update</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expand</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_stderr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newline</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'\n'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#releng_tool.releng_execute_rv" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.8.</span></p>
 </div>
@@ -9776,13 +9814,19 @@ execution has failed</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 3.1: </span>Add support for <code class="docutils literal notranslate"><span class="pre">newline</span></code>.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Add support for <code class="docutils literal notranslate"><span class="pre">critical</span></code>.</p>
+</div>
 <p>Runs the command <code class="docutils literal notranslate"><span class="pre">command</span></code> with provided <code class="docutils literal notranslate"><span class="pre">args</span></code> until completion. A
 caller can adjust the working directory of the executed command by
 explicitly setting the directory in <code class="docutils literal notranslate"><span class="pre">cwd</span></code>. The execution request will
 return the command's return code as well as any captured output.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the execution fails for any reason,
+this call will issue a critical exit. By default, the critical flag is
+disabled (<code class="docutils literal notranslate"><span class="pre">critical=False</span></code>) which differs from <code class="docutils literal notranslate"><span class="pre">releng_execute</span></code>.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rv</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">releng_execute_rv</span><span class="p">(</span><span class="s1">'echo'</span><span class="p">,</span> <span class="s1">'1'</span><span class="p">,</span> <span class="s1">'2'</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">)</span>
-<span class="c1"># rv: 1</span>
+<span class="c1"># rv: 0</span>
 <span class="c1"># out: 1 2 3</span>
 </pre></div>
 </div>
@@ -9807,18 +9851,23 @@ instead of the original environment of the caller.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>command</strong> -- the command to invoke</p></li>
-<li><p><strong>*args</strong> (<em>optional</em>) -- arguments to add to the command</p></li>
-<li><p><strong>**cwd</strong> -- working directory to use</p></li>
-<li><p><strong>**env</strong> -- environment variables to use for the process</p></li>
-<li><p><strong>**env_update</strong> -- environment variables to append for the process</p></li>
-<li><p><strong>**expand</strong> -- perform variable expansion on arguments</p></li>
-<li><p><strong>**args_str</strong> -- invoke arguments as a single string</p></li>
-<li><p><strong>**ignore_stderr</strong> -- ignore any stderr output</p></li>
-<li><p><strong>**newline</strong> -- newline value to use or defaults to <code class="docutils literal notranslate"><span class="pre">\n</span></code></p></li>
+<li><p><strong>*args</strong> -- arguments to add to the command</p></li>
+<li><p><strong>args_str</strong> -- invoke arguments as a single string</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>cwd</strong> -- working directory to use</p></li>
+<li><p><strong>env</strong> -- environment variables to use for the process</p></li>
+<li><p><strong>env_update</strong> -- environment variables to append for the process</p></li>
+<li><p><strong>expand</strong> -- perform variable expansion on arguments</p></li>
+<li><p><strong>ignore_stderr</strong> -- ignore any stderr output</p></li>
+<li><p><strong>newline</strong> -- newline value to use or defaults to <code class="docutils literal notranslate"><span class="pre">\n</span></code></p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>the return code and output of the execution request</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the execution operation fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -9841,11 +9890,19 @@ call will return <code class="docutils literal notranslate"><span class="pre">Tr
     <span class="n">log</span><span class="p">(</span><span class="s1">'the file does not exist'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The path can be provided in parts. For example, to check for a file under
+<code class="docutils literal notranslate"><span class="pre">my-folder/my-file</span></code>, the following could be used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_exists</span><span class="p">(</span><span class="s1">'my-folder'</span><span class="p">,</span> <span class="s1">'my-file'</span><span class="p">):</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'the file exists'</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'the file does not exist'</span><span class="p">)</span>
+</pre></div>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> -- the path</p></li>
-<li><p><strong>*args</strong> (<em>optional</em>) -- additional components of the file</p></li>
+<li><p><strong>*args</strong> -- additional components of the path</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -9856,9 +9913,13 @@ call will return <code class="docutils literal notranslate"><span class="pre">Tr
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_exit">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_exit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_exit" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_exit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.releng_exit" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
 </div>
 <p>Provides a convenience method to help invoke a system exit call without
 needing to explicitly use <code class="docutils literal notranslate"><span class="pre">sys</span></code>. A caller can provide a message to
@@ -9875,20 +9936,20 @@ value will be used.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>msg</strong> (<em>optional</em>) -- error message to print</p></li>
-<li><p><strong>code</strong> (<em>optional</em>) -- exit code; defaults to 0 if no message or defaults to 1
+<li><p><strong>msg</strong> -- error message to print</p></li>
+<li><p><strong>code</strong> -- exit code; defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code> if no message or defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>
 if a message is set</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>SystemExit</strong> -- always raised</p>
+<dd class="field-even"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- always raised</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_expand">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_expand" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#releng_tool.releng_expand" title="Link to this definition">¶</a></dt>
 <dd><p>This expand utility method will attempt to expand variables in detected
 string types. For a detected string which contains substrings in the form of
 <code class="docutils literal notranslate"><span class="pre">$value</span></code> or <code class="docutils literal notranslate"><span class="pre">${value}</span></code>, these substrings will be replaced with their
@@ -9914,7 +9975,7 @@ duplicate entries.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>obj</strong> -- the object</p></li>
-<li><p><strong>kv</strong> (<em>optional</em>) -- key-values pairs to use</p></li>
+<li><p><strong>kv</strong> -- key-values pairs to use</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -9959,7 +10020,7 @@ by enabling the <code class="docutils literal notranslate"><span class="pre">sou
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>file_path</strong> -- the script to invoke</p></li>
-<li><p><strong>source</strong> (<em>optional</em>) -- import globals into invoking script</p></li>
+<li><p><strong>source</strong> -- import globals into invoking script</p></li>
 </ul>
 </dd>
 </dl>
@@ -9982,14 +10043,14 @@ for this run.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_is_debug_mode">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_is_debug_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_is_debug_mode" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_is_debug_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_is_debug_mode" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.10.</span></p>
 </div>
 <p>Allows a caller to determine whether or not the instance is actively
 configured with debug messaging. This allow a caller to have the option to
 decide whether or not it needs to prepare a message for a <code class="docutils literal notranslate"><span class="pre">debug</span></code> call,
-if the message to be built may include a performance cost.</p>
+if the message to be built may incur a performance cost.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_is_debug_mode</span><span class="p">():</span>
     <span class="n">msg</span> <span class="o">=</span> <span class="n">generate_info</span><span class="p">()</span>
     <span class="n">debug</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
@@ -9997,7 +10058,7 @@ if the message to be built may include a performance cost.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>tag</strong> (<em>optional</em>) -- check if a provided log tag is set</p>
+<dd class="field-odd"><p><strong>tag</strong> -- check if a provided log tag is set</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>whether or not the instance is configured with debug messaging</p>
@@ -10022,7 +10083,7 @@ if the message to be built may include a performance cost.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>tag</strong> (<em>optional</em>) -- check if a provided log tag is set</p>
+<dd class="field-odd"><p><strong>tag</strong> -- check if a provided log tag is set</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>whether or not the instance is configured with verbose messaging</p>
@@ -10058,9 +10119,9 @@ if the message to be built may include a performance cost.</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 3.1: </span>Directory is optional (using working directory).</p>
 </div>
-<p>Attempts to read a directory for its contents and prints this information
-to the configured standard output stream. If no directory is provided,
-the working directory will be used.</p>
+<p>Attempt to read a directory for its contents and prints this information
+to the configured output stream. If no directory is provided, the working
+directory will be used.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_ls</span><span class="p">(</span><span class="s1">'my-dir/'</span><span class="p">)</span>
 <span class="c1"># another-dir/</span>
@@ -10076,11 +10137,13 @@ the working directory will be used.</p>
 <span class="c1"># file-c.txt</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dir</strong> (<em>optional</em>) -- the directory or the working directory</p></li>
-<li><p><strong>recursive</strong> (<em>optional</em>) -- recursive search of entries</p></li>
+<li><p><strong>dir_</strong> -- the directory or the working directory</p></li>
+<li><p><strong>recursive</strong> -- recursive search of entries</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10093,7 +10156,7 @@ be read</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_mkdir">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_mkdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.releng_mkdir" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_mkdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.releng_mkdir" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.3.</span></p>
 </div>
@@ -10112,18 +10175,23 @@ be read</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided directory will now expand variables.</p>
 </div>
-<p>Attempts to create the provided directory. If the directory already exists,
-this method has no effect. If the directory does not exist and could not be
-created, this method will return <code class="docutils literal notranslate"><span class="pre">None</span></code>. Also, if an error has been
-detected, an error message will be output to standard error (unless
-<code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Defaults to <code class="docutils literal notranslate"><span class="pre">critical=True</span></code>.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
+<p>Create the provided directory. If the directory already exists, this method
+has no effect. If the directory does not exist and could not be created,
+this call will default issue a critical exit. If <code class="docutils literal notranslate"><span class="pre">critical=False</span></code>, this
+method will return <code class="docutils literal notranslate"><span class="pre">None</span></code>. For error scenarios, an error message will be
+pushed to the output stream (unless <code class="docutils literal notranslate"><span class="pre">quiet=True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_mkdir</span><span class="p">(</span><span class="s1">'my-directory'</span><span class="p">):</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">'directory was created'</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">'directory was not created'</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_mkdir</span><span class="p">(</span><span class="s1">'my-directory'</span><span class="p">)</span>
+<span class="n">log</span><span class="p">(</span><span class="s1">'directory exists or was created'</span><span class="p">)</span>
 
-<span class="n">target_dir</span> <span class="o">=</span> <span class="n">releng_mkdir</span><span class="p">(</span><span class="n">TARGET_DIR</span><span class="p">,</span> <span class="s1">'sub-folder'</span><span class="p">)</span>
+<span class="n">target_dir</span> <span class="o">=</span> <span class="n">releng_mkdir</span><span class="p">(</span><span class="n">TARGET_DIR</span><span class="p">,</span> <span class="s1">'sub-folder'</span><span class="p">,</span> <span class="n">critical</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">target_dir</span><span class="p">:</span>
     <span class="c1"># output] target directory: &lt;target&gt;/sub-folder</span>
     <span class="n">log</span><span class="p">(</span><span class="s1">'target directory:'</span><span class="p">,</span> <span class="n">target_dir</span><span class="p">)</span>
@@ -10134,24 +10202,26 @@ detected, an error message will be output to standard error (unless
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dir</strong> -- the directory</p></li>
-<li><p><strong>*args</strong> (<em>optional</em>) -- additional components of the directory</p></li>
-<li><p><strong>**quiet</strong> (<em>optional</em>) -- whether or not to suppress output (defaults
-to <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></li>
-<li><p><strong>**critical</strong> (<em>optional</em>) -- whether or not to stop execution on
-failure (defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></li>
+<li><p><strong>dir_</strong> -- the directory</p></li>
+<li><p><strong>*args</strong> -- additional components of the directory</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>quiet</strong> -- whether or not to suppress output</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>the directory that exists; <code class="docutils literal notranslate"><span class="pre">None</span></code> if the directory could not
 be created</p>
 </dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the directory could not be created
+    when <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_move">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nested</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_move" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nested</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_move" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.14: </span>Add support for <code class="docutils literal notranslate"><span class="pre">dst_dir</span></code>.</p>
 </div>
@@ -10164,6 +10234,10 @@ be created</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided paths will now expand variables.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
 <p>This call will attempt to move a provided file, directory's contents or
 directory itself (if <code class="docutils literal notranslate"><span class="pre">nested</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>); defined by <code class="docutils literal notranslate"><span class="pre">src</span></code> into a
 destination file or directory defined by <code class="docutils literal notranslate"><span class="pre">dst</span></code>. If <code class="docutils literal notranslate"><span class="pre">src</span></code> is a file,
@@ -10174,8 +10248,7 @@ automatically created.</p>
 <p>In the event that a file or directory could not be moved, an error message
 will be output to standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>). If
 <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the specified file/directory could not
-be moved for any reason, this call will issue a system exit
-(<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
+be moved for any reason, this call will issue a critical exit.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># (input)</span>
 <span class="c1"># my-directory/another-file</span>
@@ -10195,10 +10268,10 @@ be moved for any reason, this call will issue a system exit
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>src</strong> -- the source directory or file</p></li>
 <li><p><strong>dst</strong> -- the destination directory or file* (*if <code class="docutils literal notranslate"><span class="pre">src</span></code> is a file)</p></li>
-<li><p><strong>quiet</strong> (<em>optional</em>) -- whether or not to suppress output</p></li>
-<li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
-<li><p><strong>dst_dir</strong> (<em>optional</em>) -- force hint that the destination is a directory</p></li>
-<li><p><strong>nested</strong> (<em>optional</em>) -- nest a source directory into the destination</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>dst_dir</strong> -- force hint that the destination is a directory</p></li>
+<li><p><strong>nested</strong> -- nest a source directory into the destination</p></li>
+<li><p><strong>quiet</strong> -- whether or not to suppress output</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10206,14 +10279,15 @@ be moved for any reason, this call will issue a system exit
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the copy operation fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the copy operation fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_move_into">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_move_into</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nested</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_move_into" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_move_into</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nested</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_move_into" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.14.</span></p>
 </div>
@@ -10226,6 +10300,10 @@ has failed</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided paths will now expand variables.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
 <p>This call will attempt to move a provided file, directory's contents or
 directory itself (if <code class="docutils literal notranslate"><span class="pre">nested</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>); defined by <code class="docutils literal notranslate"><span class="pre">src</span></code> into a
 destination directory defined by <code class="docutils literal notranslate"><span class="pre">dst</span></code>. If a target directory does not
@@ -10233,8 +10311,7 @@ exist, it will be automatically created.</p>
 <p>In the event that a file or directory could not be moved, an error message
 will be output to standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>). If
 <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the specified file/directory could not
-be moved for any reason, this call will issue a system exit
-(<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
+be moved for any reason, this call will issue a critical exit.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># (input)</span>
 <span class="c1"># my-directory/another-file</span>
@@ -10257,9 +10334,9 @@ be moved for any reason, this call will issue a system exit
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>src</strong> -- the source directory or file</p></li>
 <li><p><strong>dst</strong> -- the destination directory</p></li>
-<li><p><strong>quiet</strong> (<em>optional</em>) -- whether or not to suppress output</p></li>
-<li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
-<li><p><strong>nested</strong> (<em>optional</em>) -- nest a source directory into the destination</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>nested</strong> -- nest a source directory into the destination</p></li>
+<li><p><strong>quiet</strong> -- whether or not to suppress output</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10267,7 +10344,8 @@ be moved for any reason, this call will issue a system exit
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the copy operation fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the copy operation fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -10291,11 +10369,15 @@ has failed</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 4.4: </span>Added the <code class="docutils literal notranslate"><span class="pre">force</span></code> argument.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
 <p>This call will register a provided path into the environment path
 (<code class="docutils literal notranslate"><span class="pre">PATH</span></code>). This can be useful for registering custom paths for host
 tooling already setup in user's build environments. If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set
 to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the specified directory could not be registered for any
-reason, this call will issue a system exit (<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
+reason, this call will issue a critical exit.</p>
 <p>If the provided path is already registered, the call is ignored and will
 return as if a registration was made (<code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
@@ -10305,10 +10387,10 @@ return as if a registration was made (<code class="docutils literal notranslate"
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dir</strong> -- the directory to register</p></li>
-<li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
-<li><p><strong>force</strong> (<em>optional</em>) -- force add even if the directory does not exist</p></li>
-<li><p><strong>prepend</strong> (<em>optional</em>) -- whether this path should be prepended</p></li>
+<li><p><strong>dir_</strong> -- the directory to register</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>force</strong> -- force add even if the directory does not exist</p></li>
+<li><p><strong>prepend</strong> -- whether this path should be prepended</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10316,7 +10398,8 @@ return as if a registration was made (<code class="docutils literal notranslate"
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the registration fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the registration fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -10328,7 +10411,8 @@ has failed</p>
 <p><span class="versionmodified added">Added in version 2.7.</span></p>
 </div>
 <div class="versionchanged">
-<p><span class="versionmodified changed">Changed in version 4.2: </span>This call was originally named <code class="docutils literal notranslate"><span class="pre">releng_register_path</span></code>.</p>
+<p><span class="versionmodified changed">Changed in version 4.2: </span>This call was originally named
+<code class="docutils literal notranslate"><span class="pre">releng_register_path</span></code>.</p>
 </div>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 4.2: </span>Added the <code class="docutils literal notranslate"><span class="pre">prepend</span></code> argument.</p>
@@ -10336,12 +10420,16 @@ has failed</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 4.4: </span>Added the <code class="docutils literal notranslate"><span class="pre">force</span></code> argument.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
 <p>This call will register a provided path into the Python module search path
 (<code class="docutils literal notranslate"><span class="pre">sys.path</span></code>). This can be useful for situations when trying to load a
 local/relative folder containing extensions or other enhancements a
 developer wants to use/import. If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the
 specified directory could not be registered for any reason, this call will
-issue a system exit (<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
+issue a critical exit.</p>
 <p>If the provided path is already registered, the call is ignored and will
 return as if a registration was made (<code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
@@ -10351,10 +10439,10 @@ return as if a registration was made (<code class="docutils literal notranslate"
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dir</strong> -- the directory to register</p></li>
-<li><p><strong>critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
-<li><p><strong>force</strong> (<em>optional</em>) -- force add even if the directory does not exist</p></li>
-<li><p><strong>prepend</strong> (<em>optional</em>) -- whether this path should be prepended</p></li>
+<li><p><strong>dir_</strong> -- the directory to register</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>force</strong> -- force add even if the directory does not exist</p></li>
+<li><p><strong>prepend</strong> -- whether this path should be prepended</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10362,7 +10450,8 @@ return as if a registration was made (<code class="docutils literal notranslate"
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the registration fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the registration fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -10391,7 +10480,7 @@ be output to standard error (unless <code class="docutils literal notranslate"><
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> -- the path to remove</p></li>
-<li><p><strong>quiet</strong> (<em>optional</em>) -- whether or not to suppress output</p></li>
+<li><p><strong>quiet</strong> -- whether or not to suppress output</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10403,7 +10492,7 @@ path could not be removed from the system</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_require_version">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_require_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_require_version" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_require_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_require_version" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.11.</span></p>
 </div>
@@ -10426,9 +10515,9 @@ return <code class="docutils literal notranslate"><span class="pre">False</span>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>minver</strong> -- dotted-separated minimum version string</p></li>
-<li><p><strong>**quiet</strong> (<em>optional</em>) -- whether or not to suppress output</p></li>
-<li><p><strong>**critical</strong> (<em>optional</em>) -- whether or not to stop execution on failure</p></li>
-<li><p><strong>**maxver</strong> (<em>optional</em>) -- dotted-separated maximum version string</p></li>
+<li><p><strong>maxver</strong> -- dotted-separated maximum version string</p></li>
+<li><p><strong>critical</strong> -- whether or not to stop execution on failure</p></li>
+<li><p><strong>quiet</strong> -- whether or not to suppress output</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10436,16 +10525,21 @@ return <code class="docutils literal notranslate"><span class="pre">False</span>
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the version check fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the version check fails with
+    <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_step">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.releng_step" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#releng_tool.releng_step" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
 </div>
 <p>The following is a helper generator that aims to act like a context manager
 for invoking a step of commands once across re-invokes. This may
@@ -10482,24 +10576,24 @@ be ideal:</p>
 </pre></div>
 </div>
 <p>If a directory cannot be detected for use of the file flag, a
-<code class="docutils literal notranslate"><span class="pre">FailedToPrepareStepError</span></code> exception will be thrown.</p>
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code> exception will be thrown.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>key</strong> -- name for the file flag</p></li>
-<li><p><strong>force</strong> (<em>optional</em>) -- force run the step</p></li>
-<li><p><strong>dir</strong> (<em>optional</em>) -- the directory to store the file flag</p></li>
+<li><p><strong>dir_</strong> -- the directory to store the file flag</p></li>
+<li><p><strong>force</strong> -- force run the step</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>FailedToPrepareStepError</strong> -- the step context could not be prepared</p>
+<dd class="field-even"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- the step context could not be prepared</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_symlink">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_symlink</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">link_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lpd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_symlink" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_symlink</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">link_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lpd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_symlink" title="Link to this definition">¶</a></dt>
 <dd><div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This call may not work in Windows environments if the user invoking
@@ -10513,6 +10607,10 @@ releng-tool does not have permission to create symbolic links.</p>
 </div>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided paths will now expand variables.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
 </div>
 <p>This call will attempt to create a symbolic link to a <code class="docutils literal notranslate"><span class="pre">target</span></code> path.
 A provided <code class="docutils literal notranslate"><span class="pre">link_path</span></code> determines where the symbolic link will be
@@ -10553,10 +10651,10 @@ reason, this call will issue a system exit (<code class="docutils literal notran
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> -- the source path to link to</p></li>
 <li><p><strong>link_path</strong> -- the symbolic link path</p></li>
-<li><p><strong>quiet</strong> (<em>optional</em>) -- whether to suppress output</p></li>
-<li><p><strong>critical</strong> (<em>optional</em>) -- whether to stop execution on failure</p></li>
-<li><p><strong>lpd</strong> (<em>optional</em>) -- hint that the link is a directory to create in</p></li>
-<li><p><strong>relative</strong> (<em>optional</em>) -- whether to build a relative link</p></li>
+<li><p><strong>critical</strong> -- whether to stop execution on failure</p></li>
+<li><p><strong>lpd</strong> -- hint that the link is a directory to create in</p></li>
+<li><p><strong>quiet</strong> -- whether to suppress output</p></li>
+<li><p><strong>relative</strong> -- whether to build a relative link</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10564,51 +10662,65 @@ reason, this call will issue a system exit (<code class="docutils literal notran
 symbolic link could not be created</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SystemExit</strong> -- if the symbolic link operation fails with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the symbolic link operation fails
+    with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_tmpdir">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_tmpdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#releng_tool.releng_tmpdir" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_tmpdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dir_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#releng_tool.releng_tmpdir" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.2: </span>Accepts a str, bytes or os.PathLike.</p>
 </div>
 <div class="versionchanged">
-<p><span class="versionmodified changed">Changed in version 2.2: </span>Add support for <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">**wd</span></code>.</p>
+<p><span class="versionmodified changed">Changed in version 2.2: </span>Add support for <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">wd</span></code>.</p>
 </div>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided directory will now expand variables.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
 </div>
 <p>Creates a temporary directory in the provided directory <code class="docutils literal notranslate"><span class="pre">dir_</span></code> (or system
 default, is not provided). This is a context-supported call and will
 automatically remove the directory when completed. If the provided
 directory does not exist, it will be created. If the directory could not be
-created, an <code class="docutils literal notranslate"><span class="pre">FailedToPrepareBaseDirectoryError</span></code> exception will be thrown.</p>
+created, a <code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code> exception will be thrown.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_tmpdir</span><span class="p">()</span> <span class="k">as</span> <span class="n">dir_</span><span class="p">:</span>
     <span class="n">log</span><span class="p">(</span><span class="n">dir_</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>An example of a temporary directory being configured as the working
-directory:</p>
+<p>To use the temporary directory as the working directory:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_tmpdir</span><span class="p">(</span><span class="n">wd</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">dir_</span><span class="p">:</span>
     <span class="c1"># invoked in temporary folder</span>
 
 <span class="c1"># invoked in original working directory</span>
 </pre></div>
 </div>
+<p>To create a temporary directory inside a base folder:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_tmpdir</span><span class="p">(</span><span class="n">OUTPUT_DIR</span><span class="p">)</span> <span class="k">as</span> <span class="n">dir_</span><span class="p">:</span>
+    <span class="n">log</span><span class="p">(</span><span class="n">dir_</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The base directory can also be provided in parts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_tmpdir</span><span class="p">(</span><span class="n">OUTPUT_DIR</span><span class="p">,</span> <span class="s1">'sub-folder'</span><span class="p">)</span> <span class="k">as</span> <span class="n">dir_</span><span class="p">:</span>
+    <span class="n">log</span><span class="p">(</span><span class="n">dir_</span><span class="p">)</span>
+</pre></div>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dir</strong> (<em>optional</em>) -- the directory to create the temporary directory in</p></li>
-<li><p><strong>**wd</strong> (<em>optional</em>) -- whether to use the temporary directory as the
-working directory (defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></li>
+<li><p><strong>dir_</strong> -- the directory path to create the temporary directory in</p></li>
+<li><p><strong>*args</strong> -- additional components of the directory path</p></li>
+<li><p><strong>wd</strong> -- whether to use the temporary directory as the working directory</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>FailedToPrepareBaseDirectoryError</strong> -- the base directory does not exist and
+<dd class="field-even"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- the base directory does not exist and
     could not be created</p>
 </dd>
 </dl>
@@ -10631,16 +10743,24 @@ does not exist, it will be created. This utility call operates in the same
 fashion as the <code class="docutils literal notranslate"><span class="pre">touch</span></code> system command.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_touch</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">):</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">'file was created'</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'file was created/updated'</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">log</span><span class="p">(</span><span class="s1">'file was not created'</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'file was not created/updated'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The path can be provided in parts. For example, to touch a file under
+<code class="docutils literal notranslate"><span class="pre">my-folder/my-file</span></code>, the following could be used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_touch</span><span class="p">(</span><span class="s1">'my-folder'</span><span class="p">,</span> <span class="s1">'my-file'</span><span class="p">):</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'file was created/updated'</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">log</span><span class="p">(</span><span class="s1">'file was not created/updated'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>file</strong> -- the file</p></li>
-<li><p><strong>*args</strong> (<em>optional</em>) -- additional components of the file</p></li>
+<li><p><strong>file</strong> -- the file path</p></li>
+<li><p><strong>*args</strong> -- additional components of the file path</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -10659,6 +10779,10 @@ not be created/updated</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided directory will now expand variables.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
 <p>Moves the current context into the provided working directory <code class="docutils literal notranslate"><span class="pre">dir</span></code>. When
 returned, the original working directory will be restored. If the provided
 directory does not exist, it will be created. If the directory could not be
@@ -10673,26 +10797,28 @@ thrown.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>dir</strong> -- the target working directory</p>
+<dd class="field-odd"><p><strong>dir_</strong> -- the target working directory</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>FailedToPrepareWorkingDirectoryError</strong> -- the working directory does not
-    exist and could not be created</p>
+<dd class="field-even"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- the working directory does not exist and
+    could not be created</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.success">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.success" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.success" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
 </div>
-<p>Logs a success message to standard error with a trailing new line and (if
+<p>Logs a success message to the output stream with a trailing new line and (if
 enabled) a green colorization.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">success</span><span class="p">(</span><span class="s1">'this is a success message'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -10706,16 +10832,18 @@ generating a formatted message</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.verbose">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">verbose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.verbose" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">verbose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.verbose" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
 </div>
-<p>Logs a verbose message to standard out with a trailing new line and (if
+<p>Logs a verbose message to the output stream with a trailing new line and (if
 enabled) an inverted colorization. By default, verbose messages will not be
-output to standard out unless the instance is configured with verbosity.</p>
+logged unless the instance is configured with verbosity.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">verbose</span><span class="p">(</span><span class="s1">'this is a verbose message'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -10730,15 +10858,21 @@ generating a formatted message</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.warn">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">warn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#releng_tool.warn" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">warn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.warn" title="Link to this definition">¶</a></dt>
 <dd><div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Provided message will now expand variables.</p>
 </div>
-<p>Logs a warning message to standard error with a trailing new line and (if
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Exception thrown is now based on
+<code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
+</div>
+<p>Logs a warning message to the output stream with a trailing new line and (if
 enabled) a purple colorization.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">warn</span><span class="p">(</span><span class="s1">'this is a warning message'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The default output stream is standard output unless the runtime is
+configured in an API mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -10748,9 +10882,28 @@ generating a formatted message</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>RelengToolWarningAsError</strong> -- when warnings-are-errors is configured</p>
+<dd class="field-even"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- when warnings-are-errors is configured</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="releng_tool.RelengToolCriticalException">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">RelengToolCriticalException</span></span><a class="headerlink" href="#releng_tool.RelengToolCriticalException" title="Link to this definition">¶</a></dt>
+<dd><div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>This is a base exception used for all critical releng-tool exceptions.</p>
+<p>An example when using in the context of script helpers is as follows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="c1"># invoking a releng-tool call that might throw an exception</span>
+<span class="k">except</span> <span class="n">RelengToolCriticalException</span><span class="p">:</span>
+    <span class="c1"># handle the exception case</span>
+
+    <span class="c1"># re-raise the critical state</span>
+    <span class="k">raise</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </section>
@@ -15695,6 +15848,10 @@ the following environment variables can be used instead:</p>
 <li><p><strong>(note)</strong> Support for Python 3.10 (EOL) has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code> has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code> has been dropped</p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code> to default operating with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p></li>
+<li><p>Ensure Git submodules are fetched when sharing repositories between packages</p></li>
+<li><p>Ensure Python import library cache is cleared after installing host packages</p></li>
+<li><p>Expose releng-tool base exception in imports/script environments</p></li>
 <li><p>Fixed broken staging/target sub-directory path helpers in Windows</p></li>
 <li><p>Improve support processing Cargo package definitions</p></li>
 <li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code> environment/script variable</p></li>
