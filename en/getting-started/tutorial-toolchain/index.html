@@ -450,17 +450,18 @@ toolchain package:</p>
 <ul class="simple">
 <li><p>Architecture: aarch64</p></li>
 <li><p>libc: glibc</p></li>
-<li><p><a class="reference external" href="https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2022.08-1.tar.bz2">https://toolchains.bootlin.com/…/aarch64–glibc–stable-2022.08-1.tar.bz2</a></p></li>
-<li><p><a class="reference external" href="https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2022.08-1.sha256">https://toolchains.bootlin.com/…/aarch64–glibc–stable-2022.08-1.sha256</a></p></li>
-<li><p>(sha256: <code class="docutils literal notranslate"><span class="pre">844df3c99508030ee9cb1152cb182500bb9816ff01968f2e18591d51d766c9e7</span></code>)</p></li>
+<li><p><a class="reference external" href="https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2026.08-1.tar.xz">https://toolchains.bootlin.com/…/aarch64–glibc–stable-2026.08-1.tar.xz</a></p></li>
+<li><p><a class="reference external" href="https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2026.08-1.sha256">https://toolchains.bootlin.com/…/aarch64–glibc–stable-2026.08-1.sha256</a></p></li>
+<li><p>(sha256: <code class="docutils literal notranslate"><span class="pre">0213efac9b5577f20d58de9431960a191347ffc2257b27ffe7250522bf1f7867</span></code>)</p></li>
 </ul>
 <p>Extract and place the toolchain into a desired location. In this example,
 we will place the toolchain under <code class="docutils literal notranslate"><span class="pre">/opt</span></code>. However, users can install the
 toolchain to whatever path they desire:</p>
-<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tar<span class="w"> </span>-vxf<span class="w"> </span>&lt;toolchain-archive&gt;
-<span class="gp">$ </span>mv<span class="w"> </span>aarch64--glibc--stable-2022.08-1<span class="w"> </span>/opt
-<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>/opt/aarch64--glibc--stable-2022.08-1
-<span class="gp">$ </span>relocate-sdk.sh
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sha256sum<span class="w"> </span>aarch64--glibc--stable-2026.08-1.tar.xz
+<span class="gp">$ </span>tar<span class="w"> </span>-vxf<span class="w"> </span>aarch64--glibc--stable-2026.08-1.tar.xz
+<span class="gp">$ </span>mv<span class="w"> </span>aarch64--glibc--stable-2026.08-1<span class="w"> </span>/opt
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>/opt/aarch64--glibc--stable-2026.08-1
+<span class="gp">$ </span>./relocate-sdk.sh
 </pre></div>
 </div>
 <p>Verify the ability to invoke GCC from the toolchain installation:</p>
@@ -563,8 +564,8 @@ definitions/hashes for each package.</p>
 <p>Update the <code class="docutils literal notranslate"><span class="pre">libnl</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/libnl/libnl.rt</span></code>) with
 the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBNL_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'staging'</span>
-<span class="n">LIBNL_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'LGPL-2.1-or-later'</span><span class="p">]</span>
-<span class="n">LIBNL_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'COPYING'</span><span class="p">]</span>
+<span class="n">LIBNL_LICENSE</span> <span class="o">=</span> <span class="s1">'LGPL-2.1-or-later'</span>
+<span class="n">LIBNL_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'COPYING'</span>
 <span class="n">LIBNL_SITE</span> <span class="o">=</span> <span class="s1">'https://github.com/thom311/libnl/releases/download/libnl3_7_0/libnl-3.7.0.tar.gz'</span>
 <span class="n">LIBNL_TYPE</span> <span class="o">=</span> <span class="s1">'autotools'</span>
 <span class="n">LIBNL_VERSION</span> <span class="o">=</span> <span class="s1">'3.7.0'</span>
@@ -641,11 +642,11 @@ changes between versions.</p>
 <p>Update the <code class="docutils literal notranslate"><span class="pre">ncurses</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/ncurses/ncurses.rt</span></code>)
 with the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">NCURSES_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'staging'</span>
-<span class="n">NCURSES_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'X11'</span><span class="p">]</span>
-<span class="n">NCURSES_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'COPYING'</span><span class="p">]</span>
-<span class="n">NCURSES_SITE</span> <span class="o">=</span> <span class="s1">'https://invisible-mirror.net/archives/ncurses/ncurses-$</span><span class="si">{NCURSES_VERSION}</span><span class="s1">.tar.gz'</span>
+<span class="n">NCURSES_LICENSE</span> <span class="o">=</span> <span class="s1">'X11'</span>
+<span class="n">NCURSES_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'COPYING'</span>
+<span class="n">NCURSES_SITE</span> <span class="o">=</span> <span class="s1">'https://ftp.gnu.org/gnu/ncurses/ncurses-$</span><span class="si">{NCURSES_VERSION}</span><span class="s1">.tar.gz'</span>
 <span class="n">NCURSES_TYPE</span> <span class="o">=</span> <span class="s1">'autotools'</span>
-<span class="n">NCURSES_VERSION</span> <span class="o">=</span> <span class="s1">'6.4'</span>
+<span class="n">NCURSES_VERSION</span> <span class="o">=</span> <span class="s1">'6.6'</span>
 
 <span class="n">NCURSES_CONF_ENV</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_ENV</span>
 <span class="n">NCURSES_CONF_DEFS</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_DEFS</span>
@@ -678,11 +679,11 @@ available.</p>
 <p>Since <code class="docutils literal notranslate"><span class="pre">ncurses</span></code> package specifies a remote URL to download library
 sources, we also want to update <code class="docutils literal notranslate"><span class="pre">ncurses.hash</span></code> with the contents:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span># locally computed after verification with:
-#  https://invisible-island.net/archives/ncurses/ncurses-6.4.tar.gz.asc
+#  https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz.sig
 #  19882D92DDA4C400C22C0D56CC2AF4472167BE03
-sha256 6931283d9ac87c5073f30b6290c4c75f21632bb4fc3603ac8100812bed248159 ncurses-6.4.tar.gz
+sha256 355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11 ncurses-6.6.tar.gz
 # locally computed
-sha256 63de87399e9fc8860236082b6b0520e068e9eb1fad0ebd30202aa30bb6f690ac COPYING
+sha256 708999f95527e1ffa670c6fce288c6c600cb477dd04afcc1171422b3dd4ee226 COPYING
 </pre></div>
 </div>
 <p>In the previous <code class="docutils literal notranslate"><span class="pre">libnl</span></code> package, maintainers provided an official SHA-256
@@ -702,11 +703,11 @@ following contents:</p>
     <span class="s1">'ncurses'</span><span class="p">,</span>
 <span class="p">]</span>
 
-<span class="n">HTOP_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'GPL-2.0-or-later'</span><span class="p">]</span>
-<span class="n">HTOP_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'COPYING'</span><span class="p">]</span>
+<span class="n">HTOP_LICENSE</span> <span class="o">=</span> <span class="s1">'GPL-2.0-or-later'</span>
+<span class="n">HTOP_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'COPYING'</span>
 <span class="n">HTOP_SITE</span> <span class="o">=</span> <span class="s1">'https://github.com/htop-dev/htop/releases/download/$</span><span class="si">{HTOP_VERSION}</span><span class="s1">/htop-$</span><span class="si">{HTOP_VERSION}</span><span class="s1">.tar.xz'</span>
 <span class="n">HTOP_TYPE</span> <span class="o">=</span> <span class="s1">'autotools'</span>
-<span class="n">HTOP_VERSION</span> <span class="o">=</span> <span class="s1">'3.2.2'</span>
+<span class="n">HTOP_VERSION</span> <span class="o">=</span> <span class="s1">'3.5.3'</span>
 
 <span class="n">HTOP_CONF_ENV</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_ENV</span>
 <span class="n">HTOP_CONF_DEFS</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_CONF_DEFS</span>
@@ -731,8 +732,8 @@ to configure/build these packages before processing the <code class="docutils li
 </ul>
 <p>Since <code class="docutils literal notranslate"><span class="pre">htop</span></code> package specifies a remote URL to download library sources,
 we also want to update <code class="docutils literal notranslate"><span class="pre">htop.hash</span></code> with the contents:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># https://github.com/htop-dev/htop/releases/download/3.2.2/htop-3.2.2.tar.xz.sha256
-sha256 bac9e9ab7198256b8802d2e3b327a54804dc2a19b77a5f103645b11c12473dc8 htop-3.2.2.tar.xz
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz.sha256
+sha256 a8b164386494cb85bb255a415a3f5f80afe7a0c4491da5d113b3a0f951087e65 htop-3.5.3.tar.xz
 # locally computed
 sha256 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 COPYING
 </pre></div>

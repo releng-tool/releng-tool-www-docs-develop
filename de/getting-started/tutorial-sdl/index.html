@@ -456,8 +456,8 @@ uses the SDL library.</p>
 <h2>The libsdl package<a class="headerlink" href="#the-libsdl-package" title="Link to this heading">¶</a></h2>
 <p>Inside the <code class="docutils literal notranslate"><span class="pre">libsdl</span></code> package, create a package definition
 <code class="docutils literal notranslate"><span class="pre">my-project/package/libsdl/libsdl.rt</span></code> with the following contents:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBSDL_LICENSE</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Zlib'</span><span class="p">]</span>
-<span class="n">LIBSDL_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'LICENSE.txt'</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBSDL_LICENSE</span> <span class="o">=</span> <span class="s1">'Zlib'</span>
+<span class="n">LIBSDL_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'LICENSE.txt'</span>
 <span class="n">LIBSDL_SITE</span> <span class="o">=</span> <span class="s1">'https://www.libsdl.org/release/SDL2-$</span><span class="si">{LIBSDL_VERSION}</span><span class="s1">.tar.gz'</span>
 <span class="n">LIBSDL_TYPE</span> <span class="o">=</span> <span class="s1">'cmake'</span>
 <span class="n">LIBSDL_VERSION</span> <span class="o">=</span> <span class="s1">'2.28.0'</span>
@@ -598,7 +598,9 @@ Inside the <code class="docutils literal notranslate"><span class="pre">sample</
 </div>
 <p>With the following contents:</p>
 <p><a class="reference download internal" download="" href="../../_downloads/13ccd861ae7be5084efebf12527f22ac/CMakeLists.txt"><span class="xref download myst">(<em>CMakeLists.txt</em>)</span></a></p>
-<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.11</span><span class="p">)</span>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># SPDX-License-Identifier: 0BSD</span>
+
+<span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.11</span><span class="p">)</span>
 
 <span class="nb">set</span><span class="p">(</span><span class="s">BASE_DIR</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="p">)</span>
 <span class="nb">set</span><span class="p">(</span><span class="s">INC_DIR</span><span class="w"> </span><span class="o">${</span><span class="nv">BASE_DIR</span><span class="o">}</span><span class="s">/src</span><span class="p">)</span>
@@ -641,8 +643,10 @@ Inside the <code class="docutils literal notranslate"><span class="pre">sample</
 <span class="nb">install</span><span class="w"> </span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">sample</span><span class="w"> </span><span class="s">RUNTIME</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">bin</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><a class="reference download internal" download="" href="../../_downloads/13ccd861ae7be5084efebf12527f22ac/CMakeLists.txt"><span class="xref download myst">(<em>main.c</em>)</span></a></p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;SDL2/SDL.h&gt;</span>
+<p><a class="reference download internal" download="" href="../../_downloads/4a4221abe0c0763f97f82ecdb4d38c35/main.c"><span class="xref download myst">(<em>main.c</em>)</span></a></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// SPDX-License-Identifier: 0BSD</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;SDL2/SDL.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 
