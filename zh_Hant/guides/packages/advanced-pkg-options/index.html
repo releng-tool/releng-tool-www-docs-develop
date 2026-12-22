@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=d81c5e38" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -893,6 +893,18 @@ copy of the project's license file. Specifying <code class="docutils literal not
 projects with the no-extraction flag enabled will result in a warning. By
 default, this option is disabled with a value of <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 </section>
+<section id="pkg-opt-no-mirror">
+<span id="libfoo-no-mirror"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_MIRROR</span></code><a class="headerlink" href="#pkg-opt-no-mirror" title="Link to this heading">¶</a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Flag value to indicate that a package should always fetch from its configured
+site (<a class="reference internal" href="../common-pkg-options/#pkg-opt-site"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></span></a>) even if <a class="reference internal" href="../../configuration/#conf-url-mirror"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code></span></a>
+is configured.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_NO_MIRROR</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+</section>
 <section id="pkg-opt-only-devmode">
 <span id="libfoo-only-devmode"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code><a class="headerlink" href="#pkg-opt-only-devmode" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
@@ -1216,6 +1228,7 @@ outside the releng-tool project.</p>
 <li><a class="reference internal" href="#pkg-opt-max-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-network-isolation"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-no-extraction"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-no-mirror"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_MIRROR</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-only-devmode"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-patch-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PATCH_SUBDIR</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-preextract"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code></a></li>
@@ -1241,5 +1254,6 @@ outside the releng-tool project.</p>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../../_static/theme_overrides.js?v=d10053c6"></script>
     </body>
 </html>

@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=d81c5e38" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -537,7 +537,7 @@ By default, packages not explicitly configured as internal or external are
 assumed to be external packages.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
-    <span class="n">default_internal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>    
+    <span class="n">default_internal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -789,6 +789,9 @@ prefix is typically set to <code class="docutils literal notranslate"><span clas
 </section>
 <section id="conf-url-mirror">
 <span id="url-mirror"></span><h3><code class="docutils literal notranslate"><span class="pre">url_mirror</span></code><a class="headerlink" href="#conf-url-mirror" title="Link to this heading">¶</a></h3>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 4.4: </span>Support added for the <code class="docutils literal notranslate"><span class="pre">revision</span></code> format option.</p>
+</div>
 <p>Specifies a mirror base site to be used for URL fetch requests. If this
 option is set, any URL fetch requests will first be tried on the configured
 mirror before attempting to acquire from the defined site in a package
@@ -802,6 +805,7 @@ definition.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">url_mirror</span></code> configuration also accepts the following format options:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: the name of a package</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">revision</span></code>: the revision of a package</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">version</span></code>: the version of a package</p></li>
 </ul>
 <p>For example:</p>
@@ -812,6 +816,7 @@ definition.</p>
 </pre></div>
 </div>
 <p>Where <code class="docutils literal notranslate"><span class="pre">{name}</span></code> will be replaced by the package name being fetched.</p>
+<p>See also <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-no-mirror"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_MIRROR</span></code></span></a>.</p>
 </section>
 </section>
 <section id="advanced-options">
@@ -850,6 +855,24 @@ For example:</p>
 </div>
 <p>The above transform indicates that all packages using the
 <code class="docutils literal notranslate"><span class="pre">static.example.org</span></code> site will be <code class="docutils literal notranslate"><span class="pre">tgz</span></code> archives.</p>
+</section>
+<section id="conf-default-cargo-target">
+<span id="default-cargo-target"></span><h3><code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code><a class="headerlink" href="#conf-default-cargo-target" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p><a class="reference internal" href="../packages/pkg-type-cargo/"><span class="doc std std-doc">Cargo</span></a> packages can configure their
+cross-compilation target on individual packages using
+<a class="reference internal" href="../packages/pkg-type-cargo/#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a>. However, if a developer
+wishes to configure the default target across all Cargo packages, this
+option may be used.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
+    <span class="o">...</span>
+    <span class="n">default_cargo_target</span><span class="o">=</span><span class="s1">'&lt;tuple&gt;'</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>See also <a class="reference internal" href="../packages/pkg-type-cargo/#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a>.</p>
 </section>
 <section id="conf-default-cmake-build-type">
 <span id="default-cmake-build-type"></span><h3><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code><a class="headerlink" href="#conf-default-cmake-build-type" title="Link to this heading">¶</a></h3>
@@ -901,7 +924,7 @@ opt-out in this scenario by configuring <code class="docutils literal notranslat
 build type on individual packages using
 <a class="reference internal" href="../packages/pkg-type-meson/#pkg-opt-meson-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MESON_BUILD_TYPE</span></code></span></a>. However, if a developer
 wishes to configure the default build type across all Meson packages, this
-option may be used. For example, to default to using the <code class="docutils literal notranslate"><span class="pre">Release</span></code> build type,
+option may be used. For example, to default to using the <code class="docutils literal notranslate"><span class="pre">release</span></code> build type,
 the following may be used:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
     <span class="o">...</span>
@@ -976,6 +999,12 @@ adding them into a project’s <code class="docutils literal notranslate"><span 
 <span id="lint-max-version"></span><h3><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code><a class="headerlink" href="#conf-lint-max-version" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.0.</span></p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Using the environment option
+<a class="reference internal" href="../environment/#env-releng-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION</span></code></span></a> in CI or a calling
+script may result in a better developer experience.</p>
 </div>
 <p>Configures the maximum lint version checks when using the <a class="reference internal" href="../arguments/#action-lint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">lint</span></code></span></a>
 action.</p>
@@ -1191,6 +1220,7 @@ asterisk value with the configured value.</p>
 </li>
 <li><a class="reference internal" href="#advanced-options">Advanced options</a><ul>
 <li><a class="reference internal" href="#conf-cache-ext"><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code></a></li>
+<li><a class="reference internal" href="#conf-default-cargo-target"><code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code></a></li>
 <li><a class="reference internal" href="#conf-default-cmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code></a></li>
 <li><a class="reference internal" href="#conf-default-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></a></li>
 <li><a class="reference internal" href="#conf-default-meson-build-type"><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code></a></li>
@@ -1223,5 +1253,6 @@ asterisk value with the configured value.</p>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/theme_overrides.js?v=d10053c6"></script>
     </body>
 </html>

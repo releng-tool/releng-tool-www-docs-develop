@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=26d2822e" />
+    <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=d81c5e38" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -625,6 +625,7 @@ between the staging/target area with the host system.</p>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="guides/configuration/#advanced-options">Advanced options</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-cache-ext"><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-cargo-target"><code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-cmake-build-type"><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-devmode-ignore-cache"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/configuration/#conf-default-meson-build-type"><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code></a></li>
@@ -734,15 +735,17 @@ between the staging/target area with the host system.</p>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-cache-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-delayed-start"><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-dl-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-global-assets-container-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_ASSETS_CONTAINER_DIR=&lt;dir&gt;</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-global-out-container-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-global-out-container-no-images"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-ignore-running-as-root"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-ignore-unknown-args"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-images-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-print-versions-at-end"><code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END=1</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-out-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-parallel-level"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-quirks"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-releng-quirks"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;quirks&gt;</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/environment/#env-tool-overrides">Tool overrides</a></li>
 </ul>
 </li>
@@ -785,6 +788,7 @@ between the staging/target area with the host system.</p>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-max-jobs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-network-isolation"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-no-extraction"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-no-mirror"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_MIRROR</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-only-devmode"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-patch-subdir"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PATCH_SUBDIR</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/advanced-pkg-options/#pkg-opt-preextract"><code class="docutils literal notranslate"><span class="pre">LIBFOO_PREEXTRACT</span></code></a></li>
@@ -839,6 +843,7 @@ between the staging/target area with the host system.</p>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-name"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-target"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="guides/packages/pkg-type-cargo/#pkg-opt-cargo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
@@ -1167,5 +1172,6 @@ between the staging/target area with the host system.</p>
     <script src="_static/copybutton.js?v=6dbb43f8"></script>
     <script src="_static/tabs.js?v=3ee01567"></script>
     <script src="_static/translations.js?v=4c397337"></script>
+    <script src="_static/theme_overrides.js?v=d10053c6"></script>
     </body>
 </html>

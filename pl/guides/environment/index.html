@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=26d2822e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=d81c5e38" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -593,7 +593,7 @@ directory. For example:</p>
 <span id="njobs"></span><h3><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code><a class="headerlink" href="#env-njobs" title="Link to this heading">¶</a></h3>
 <p>Number of calculated jobs to allow at a given time. Unless explicitly set
 by a system builder on the command line, the calculated number of jobs
-should be equal to the number of physical cores on the host. When building
+should be equal to the number of logical cores on the host. When building
 a specific package and the package overrides the number of jobs to use,
 the <a class="reference internal" href="../packages/advanced-pkg-options/#pkg-opt-fixed-jobs"><span class="std std-ref">package-defined count</span></a> will be used instead. This
 configuration will always be a value of at least one (<code class="docutils literal notranslate"><span class="pre">1</span></code>).</p>
@@ -1387,6 +1387,8 @@ directory is configured. If a user does not override an asset directory using
 the <a class="reference internal" href="../arguments/#arg-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span></code> argument</span></a>, the <code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR</span></code> can be
 used as the container directory override for both cache and download
 content.</p>
+<p>See also
+<a class="reference internal" href="#env-releng-global-assets-container-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_ASSETS_CONTAINER_DIR</span></code></span></a>.</p>
 </section>
 <section id="env-releng-build-id-set">
 <span id="id1"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID=&lt;id&gt;</span></code><a class="headerlink" href="#env-releng-build-id-set" title="Link to this heading">¶</a></h3>
@@ -1403,6 +1405,23 @@ content.</p>
 <p>Instructs releng-tool to avoid populating a build identifier from supported
 vendor CI contexts, in the case where a build identifier is not explicitly
 provided.</p>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Shell</label><div class="tab-content docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RELENG_BUILD_ID_NO_IMPLICIT</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Command</label><div class="tab-content docutils">
+<div class="highlight-batch notranslate"><div class="highlight"><pre><span></span><span class="k">set</span> <span class="nv">RELENG_BUILD_ID_NO_IMPLICIT</span><span class="p">=</span>1
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--3" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--3">PowerShell</label><div class="tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:RELENG_BUILD_ID_NO_IMPLICIT</span><span class="p">=</span><span class="n">1</span>
+</pre></div>
+</div>
+</div>
+</div>
 <p>See also <a class="reference internal" href="#env-releng-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></span></a> and
 <a class="reference internal" href="../tips/passthrough-options/"><span class="doc std std-doc">passthrough options</span></a>.</p>
 </section>
@@ -1432,8 +1451,22 @@ option can be used to override this location.</p>
 <p>Hint to delay execution at the start of a run. releng-tool will print package
 versions at the start of an execution. Users who wish to delay the execution
 for a moment after printing this information can set this variable.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">export</span> <span class="n">RELENG_DELAYED_START</span><span class="o">=</span><span class="mi">1</span>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Shell</label><div class="tab-content docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RELENG_DELAYED_START</span><span class="o">=</span><span class="m">1</span>
 </pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Command</label><div class="tab-content docutils">
+<div class="highlight-batch notranslate"><div class="highlight"><pre><span></span><span class="k">set</span> <span class="nv">RELENG_DELAYED_START</span><span class="p">=</span>1
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--3" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--3">PowerShell</label><div class="tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:RELENG_DELAYED_START</span><span class="p">=</span><span class="n">1</span>
+</pre></div>
+</div>
+</div>
 </div>
 <p>This is to help users perform active inspections of used revisions, allowing
 easy active log reading before packages may trigger extensive log messages.
@@ -1449,6 +1482,66 @@ used is configured to <code class="docutils literal notranslate"><span class="pr
 directory using the <a class="reference internal" href="../arguments/#arg-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--dl-dir</span></code> argument</span></a>, the <code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR</span></code>
 option can be used to override this location.</p>
 <p>See also <a class="reference internal" href="#env-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DL_DIR</span></code></span></a>.</p>
+</section>
+<section id="env-releng-global-assets-container-dir">
+<span id="releng-global-assets-container-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_ASSETS_CONTAINER_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-global-assets-container-dir" title="Link to this heading">¶</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Informacja</p>
+<p>This environment variable is always ignored when either the
+<a class="reference internal" href="../arguments/#arg-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></span></a> or
+<a class="reference internal" href="#env-releng-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR</span></code></span></a> environment variable is used.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Configures a „global” container directory used to hold the cache and
+download contents of releng-tool projects. Projects will typically store assets
+inside respective <code class="docutils literal notranslate"><span class="pre">&lt;root-dir&gt;/cache</span></code> and  <code class="docutils literal notranslate"><span class="pre">&lt;root-dir&gt;/cache</span></code> directories. This
+can be overridden using the <a class="reference internal" href="../arguments/#arg-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></span></a> or
+<a class="reference internal" href="#env-releng-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR</span></code></span></a> environment variable, if a user
+wishes to store content on a different path/partition. While these overrides
+can help, users managing multiple releng-tool projects will need to tailor a
+specific asset directory value for each project they wish to build. To help
+avoid this, this environment variable can be used.</p>
+<p>When configuring this option, the default asset folder for projects will be
+set to the provided container directory along with a project’s root directory
+name:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$RELENG_GLOBAL_ASSETS_CONTAINER_DIR/&lt;root-directory-name&gt;
+</pre></div>
+</div>
+<p>This allows a user to build multiple releng-tool projects with asset data
+placed inside a common directory path without needing to explicitly configure
+a specific asset directory each project’s build.</p>
+<p>For example, if a user stores multiple projects inside a <code class="docutils literal notranslate"><span class="pre">~/projects/</span></code> path
+and configures this option to the path <code class="docutils literal notranslate"><span class="pre">/mnt/releng-assets</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">export</span> <span class="n">RELENG_GLOBAL_ASSETS_CONTAINER_DIR</span><span class="o">=/</span><span class="n">mnt</span><span class="o">/</span><span class="n">releng</span><span class="o">-</span><span class="n">assets</span>
+</pre></div>
+</div>
+<p>The following folder structure should be expected:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>├── usr/
+│   └── home/
+│       └── myuser/
+│           └── projects/
+│               ├── my-project-a/
+│               │   ├── ...
+│               │   └── releng-tool.rt
+│               └── my-project-b/
+│                   ├── ...
+│                   └── releng-tool.rt
+└── mnt/
+    └── releng-assets/
+        ├── my-project-a/
+        │   ├── cache/
+        │   │   └── ...
+        │   └── dl/
+        │       └── ...
+        └── my-project-b/
+            ├── cache/
+            │   └── ...
+            └── dl/
+                └── ...
+</pre></div>
+</div>
 </section>
 <section id="env-releng-global-out-container-dir">
 <span id="releng-global-output-container-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-global-out-container-dir" title="Link to this heading">¶</a></h3>
@@ -1540,6 +1633,23 @@ placed in a project’s root/local output directory.</p>
 </div>
 <p>Suppress the <a class="reference internal" href="../tips/privileged-builds/"><span class="doc std std-doc">warning</span></a> generated when running
 releng-tool with an elevated user.</p>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Shell</label><div class="tab-content docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RELENG_IGNORE_RUNNING_AS_ROOT</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Command</label><div class="tab-content docutils">
+<div class="highlight-batch notranslate"><div class="highlight"><pre><span></span><span class="k">set</span> <span class="nv">RELENG_IGNORE_RUNNING_AS_ROOT</span><span class="p">=</span>1
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--3" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--3">PowerShell</label><div class="tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:RELENG_IGNORE_RUNNING_AS_ROOT</span><span class="p">=</span><span class="n">1</span>
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="env-releng-ignore-unknown-args">
 <span id="releng-ignore-unknown-args"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code><a class="headerlink" href="#env-releng-ignore-unknown-args" title="Link to this heading">¶</a></h3>
@@ -1548,17 +1658,48 @@ releng-tool with an elevated user.</p>
 </div>
 <p>Suppress the warning/error generated when running releng-tool with unknown
 arguments.</p>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Shell</label><div class="tab-content docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RELENG_IGNORE_UNKNOWN_ARGS</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Command</label><div class="tab-content docutils">
+<div class="highlight-batch notranslate"><div class="highlight"><pre><span></span><span class="k">set</span> <span class="nv">RELENG_IGNORE_UNKNOWN_ARGS</span><span class="p">=</span>1
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--3" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--3">PowerShell</label><div class="tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:RELENG_IGNORE_UNKNOWN_ARGS</span><span class="p">=</span><span class="n">1</span>
+</pre></div>
+</div>
+</div>
+</div>
 <p>See also the <a class="reference internal" href="../arguments/#arg-relaxed-args"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code> argument</span></a>.</p>
 </section>
 <section id="env-releng-lint-max-version">
-<span id="releng-lint-max-version"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-lint-max-version" title="Link to this heading">¶</a></h3>
+<span id="releng-lint-max-version"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code><a class="headerlink" href="#env-releng-lint-max-version" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 3.0.</span></p>
 </div>
 <p>Configures the maximum lint version checks when using the <a class="reference internal" href="../arguments/#action-lint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">lint</span></code></span></a>
 action.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">export</span> <span class="n">RELENG_LINT_MAX_VERSION</span><span class="o">=</span><span class="mf">3.0</span>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Shell</label><div class="tab-content docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RELENG_LINT_MAX_VERSION</span><span class="o">=</span><span class="m">3</span>.0
 </pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Command</label><div class="tab-content docutils">
+<div class="highlight-batch notranslate"><div class="highlight"><pre><span></span><span class="k">set</span> <span class="nv">RELENG_LINT_MAX_VERSION</span><span class="p">=</span>3.0
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--3" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--3">PowerShell</label><div class="tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:RELENG_LINT_MAX_VERSION</span><span class="p">=</span><span class="n">3</span><span class="p">.</span><span class="n">0</span>
+</pre></div>
+</div>
+</div>
 </div>
 <p>The version provided maps to the version of a target releng-tool release.</p>
 <p>See also <a class="reference internal" href="../linting/"><span class="doc std std-doc">Linting</span></a> and <a class="reference internal" href="../configuration/#conf-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code></span></a>.</p>
@@ -1573,6 +1714,31 @@ configured to <code class="docutils literal notranslate"><span class="pre">&lt;r
 directory using the <a class="reference internal" href="../arguments/#arg-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--images-dir</span></code> argument</span></a>, the
 <code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code> option can be used to override this location.</p>
 <p>See also <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a>.</p>
+</section>
+<section id="env-releng-print-versions-at-end">
+<span id="releng-print-versions-at-end"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END=1</span></code><a class="headerlink" href="#env-releng-print-versions-at-end" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Print package versions banner at the end of a run. This may be useful for
+users who prefer to inspect the tail of a build output.</p>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Shell</label><div class="tab-content docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RELENG_PRINT_VERSIONS_AT_END</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Command</label><div class="tab-content docutils">
+<div class="highlight-batch notranslate"><div class="highlight"><pre><span></span><span class="k">set</span> <span class="nv">RELENG_PRINT_VERSIONS_AT_END</span><span class="p">=</span>1
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--3" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--3">PowerShell</label><div class="tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:RELENG_PRINT_VERSIONS_AT_END</span><span class="p">=</span><span class="n">1</span>
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="env-releng-out-dir">
 <span id="releng-output-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-out-dir" title="Link to this heading">¶</a></h3>
@@ -1595,13 +1761,30 @@ directory using the <a class="reference internal" href="../arguments/#arg-out-di
 <p><span class="versionmodified changed">Zmienione w wersji 2.9: </span>Added support for negative jobs.</p>
 </div>
 <p>Configures the number of jobs to use (defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>; automatic).</p>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Shell</label><div class="tab-content docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RELENG_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">4</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Command</label><div class="tab-content docutils">
+<div class="highlight-batch notranslate"><div class="highlight"><pre><span></span><span class="k">set</span> <span class="nv">RELENG_PARALLEL_LEVEL</span><span class="p">=</span>4
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--3" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--3">PowerShell</label><div class="tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:RELENG_PARALLEL_LEVEL</span><span class="p">=</span><span class="n">4</span>
+</pre></div>
+</div>
+</div>
+</div>
 <p>If the total number of jobs provided is negative, it will subtract the
 provided value from the automatic job detection count (to a minimum of one).</p>
 <p>See also the <a class="reference internal" href="../arguments/#arg-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--jobs</span></code> argument</span></a>, <a class="reference internal" href="#env-njobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">NJOBS</span></code></span></a> and
 <a class="reference internal" href="#env-njobsconf"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">NJOBSCONF</span></code></span></a>.</p>
 </section>
 <section id="env-releng-quirks">
-<span id="releng-quirks"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code><a class="headerlink" href="#env-releng-quirks" title="Link to this heading">¶</a></h3>
+<span id="releng-quirks"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;quirks&gt;</span></code><a class="headerlink" href="#env-releng-quirks" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.1.</span></p>
 </div>
@@ -1778,15 +1961,17 @@ Consider the following example:</p>
 <li><a class="reference internal" href="#env-releng-cache-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-delayed-start"><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-dl-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-global-assets-container-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_ASSETS_CONTAINER_DIR=&lt;dir&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-global-out-container-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-global-out-container-no-images"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-ignore-running-as-root"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-ignore-unknown-args"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code></a></li>
-<li><a class="reference internal" href="#env-releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-images-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-print-versions-at-end"><code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END=1</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-out-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-parallel-level"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code></a></li>
-<li><a class="reference internal" href="#env-releng-quirks"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;level&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-quirks"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;quirks&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-tool-overrides">Tool overrides</a></li>
 </ul>
 </li>
@@ -1809,5 +1994,6 @@ Consider the following example:</p>
     <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../_static/translations.js?v=4c397337"></script>
+    <script src="../../_static/theme_overrides.js?v=d10053c6"></script>
     </body>
 </html>

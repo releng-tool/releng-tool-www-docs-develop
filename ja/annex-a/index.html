@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=26d2822e" />
+    <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=d81c5e38" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -505,6 +505,7 @@ releng-tool project.</p>
 <pre class="literal-block">releng_config(
     <a class="reference internal" href="../guides/configuration/#conf-cache-ext"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code></span></a>=&lt;callable&gt;,
     <a class="reference internal" href="../guides/configuration/#conf-default-devmode-ignore-cache"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></span></a>=bool,
+    <a class="reference internal" href="../guides/configuration/#conf-default-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code></span></a>=str,
     <a class="reference internal" href="../guides/configuration/#conf-default-cmake-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code></span></a>=str,
     <a class="reference internal" href="../guides/configuration/#conf-default-meson-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code></span></a>=str,
     <a class="reference internal" href="../guides/configuration/#conf-default-internal"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_internal</span></code></span></a>=bool,
@@ -614,22 +615,23 @@ releng-tool (may vary per context):</p>
 <p>Other environment variables accepted by releng-tool:</p>
 <pre class="literal-block"><code class="docutils literal notranslate"><span class="pre">FORCE_COLOR</span></code>
 <code class="docutils literal notranslate"><span class="pre">NO_COLOR</span></code>
-<a class="reference internal" href="../guides/environment/#env-releng-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-build-id-set"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-build-id-no-implicit"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID_NO_IMPLICIT</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-build-variant-set"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-cache-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-delayed-start"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-global-out-container-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-global-out-container-no-images"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-ignore-running-as-root"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-ignore-unknown-args"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-out-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-parallel-level"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL</span></code></span></a>
-<a class="reference internal" href="../guides/environment/#env-releng-quirks"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS</span></code></span></a></pre>
+<a class="reference internal" href="../guides/environment/#env-releng-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR=&lt;dir&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-build-id-set"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID=&lt;id&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-build-id-no-implicit"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_ID_NO_IMPLICIT=1</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-build-variant-set"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_BUILD_VARIANT=&lt;variant&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-cache-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_CACHE_DIR=&lt;dir&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-delayed-start"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DELAYED_START=1</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-dl-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_DL_DIR=&lt;dir&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-global-assets-container-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_ASSETS_CONTAINER_DIR=&lt;dir&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-global-out-container-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR=&lt;dir&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-global-out-container-no-images"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-ignore-running-as-root"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-ignore-unknown-args"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-print-versions-at-end"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END=1</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-out-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></span></a>
+<a class="reference internal" href="../guides/environment/#env-releng-quirks"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;1](env-releng-parallel-level)</span> <span class="pre">[</span></code>RELENG_QUIRKS=<quirks>`</span></a></pre>
 </section>
 <section id="package-types">
 <h2>Package types<a class="headerlink" href="#package-types" title="Link to this heading">¶</a></h2>
@@ -658,6 +660,7 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-build-subdir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></span></a> = '&lt;subdir&gt;'
 <a class="reference internal" href="../guides/packages/pkg-type-cargo/#pkg-opt-cargo-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></span></a> = '&lt;name&gt;'
 <a class="reference internal" href="../guides/packages/pkg-type-cargo/#pkg-opt-cargo-noinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></span></a> = bool
+<a class="reference internal" href="../guides/packages/pkg-type-cargo/#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> = '&lt;tuple&gt;'
 <a class="reference internal" href="../guides/packages/pkg-type-cmake/#pkg-opt-cmake-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CMAKE_BUILD_TYPE</span></code></span></a> = '&lt;build-type&gt;'
   └── Debug, Release, RelWithDebInfo (default), MinSizeRel
 <a class="reference internal" href="../guides/packages/pkg-type-cmake/#pkg-opt-cmake-noinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CMAKE_NOINSTALL</span></code></span></a> = bool
@@ -709,6 +712,7 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="../guides/packages/common-pkg-options/#pkg-opt-needs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></span></a> = ['&lt;pkg&gt;', '&lt;pkg&gt;']
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-network-isolation"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NETWORK_ISOLATION</span></code></span></a> = bool
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-no-extraction"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code></span></a> = bool
+<a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-no-mirror"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_MIRROR</span></code></span></a> = bool
 <a class="reference internal" href="../guides/packages/common-pkg-options/#pkg-opt-license"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></span></a> = '&lt;license&gt;' or ['&lt;license&gt;', '&lt;license&gt;']
 <a class="reference internal" href="../guides/packages/common-pkg-options/#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a> = '&lt;file&gt;' or ['&lt;file&gt;', '&lt;file&gt;']
 <a class="reference internal" href="../guides/packages/advanced-pkg-options/#pkg-opt-only-devmode"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ONLY_DEVMODE</span></code></span></a> = bool, '&lt;mode&gt;' or ['&lt;mode&gt;']
@@ -765,11 +769,11 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_is_verbose_mode" title="releng_tool.releng_is_verbose_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_verbose_mode</span></code></span></a>()
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_join" title="releng_tool.releng_join"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">releng_join</span></code></span></a>(path, *args)
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_ls" title="releng_tool.releng_ls"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_ls</span></code></span></a>(dir_, recursive=False)
-<a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_mkdir" title="releng_tool.releng_mkdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></span></a>(dir_, *args, quiet=False, critical=False)
+<a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_mkdir" title="releng_tool.releng_mkdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></span></a>(dir_, *args, quiet=False, critical=True)
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_move" title="releng_tool.releng_move"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move</span></code></span></a>(src, dst, quiet=False, critical=True, dst_dir=None, nested=False)
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_move_into" title="releng_tool.releng_move_into"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move_into</span></code></span></a>(src, dst, quiet=False, critical=True, nested=False)
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_path" title="releng_tool.releng_path"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">releng_path</span></code></span></a>(*pathsegments)
-<a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a>(path, critical=True, force=False, prepend=False)
+<a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a>(path, critical=True, force=False, key='PATH', prepend=False)
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_register_python_path" title="releng_tool.releng_register_python_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_python_path</span></code></span></a>(path, critical=True, force=False, prepend=False)
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_remove" title="releng_tool.releng_remove"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_remove</span></code></span></a>(path, quiet=False)
 <a class="reference internal" href="../guides/script-helpers/#releng_tool.releng_require_version" title="releng_tool.releng_require_version"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_require_version</span></code></span></a>(minver, maxver=None, quiet=False, critical=True)
@@ -890,5 +894,6 @@ releng-tool (may vary per context):</p>
     <script src="../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../_static/tabs.js?v=3ee01567"></script>
     <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/theme_overrides.js?v=d10053c6"></script>
     </body>
 </html>

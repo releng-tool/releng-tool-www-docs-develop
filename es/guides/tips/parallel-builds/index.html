@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=d81c5e38" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -429,7 +429,7 @@
 <h1>Parallel builds<a class="headerlink" href="#parallel-builds" title="Link to this heading">¶</a></h1>
 <p>A stage for a package (such as a build stage) can take advantage of multiple
 cores to perform the step. By default, releng-tool will attempt to run as many
-jobs for a stage equal to the amount of physical cores on the host system. The
+jobs for a stage equal to the amount of logical cores on the host system. The
 amount of jobs available for a stage can be configured using the
 <a class="reference internal" href="../../arguments/#arg-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--jobs</span></code></span></a> argument. For example, if a user wishes to override the
 amount of jobs attempted for stages to two jobs, the following can be used:</p>
@@ -509,5 +509,6 @@ package if a package cannot support parallel processing using the
     <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../../_static/translations.js?v=f85f4cfb"></script>
+    <script src="../../../_static/theme_overrides.js?v=d10053c6"></script>
     </body>
 </html>

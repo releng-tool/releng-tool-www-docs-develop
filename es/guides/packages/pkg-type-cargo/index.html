@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=26d2822e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=d81c5e38" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -433,6 +433,9 @@
 <div class="versionchanged">
 <p><span class="versionmodified changed">Distinto en la versión 1.4: </span>Added support for dependency patching.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Distinto en la versión 4.4: </span><code class="docutils literal notranslate"><span class="pre">CARGO_BUILD_TARGET</span></code> is no longer filtered.</p>
+</div>
 <p>A Cargo package provides support for processing a <a class="reference external" href="https://doc.rust-lang.org/cargo/">Cargo</a> supported
 module.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'cargo'</span>
@@ -480,6 +483,8 @@ are invoked with:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>CARGO_BUILD_JOBS=&lt;NJOBS&gt;
 </pre></div>
 </div>
+<p>If <a class="reference internal" href="#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> is set, the <code class="docutils literal notranslate"><span class="pre">--target</span></code>
+argument with the respective configuration value will be provided.</p>
 <p>If <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-vcs-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></span></a> is configured to <code class="docutils literal notranslate"><span class="pre">local</span></code>, the
 <code class="docutils literal notranslate"><span class="pre">--locked</span></code> argument is not provided by default.</p>
 <p>If a package defines build options that define a build profile (<code class="docutils literal notranslate"><span class="pre">--profile</span></code>),
@@ -515,6 +520,8 @@ install into (see also <a class="reference internal" href="../common-pkg-options
 <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">install</span></code> may be invoked multiple times for each target it needs to
 install into. Although, if a package defines build options that define a root
 path (<code class="docutils literal notranslate"><span class="pre">--root</span></code>), an install is only invoked once with the provided path.</p>
+<p>If <a class="reference internal" href="#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> is set, the <code class="docutils literal notranslate"><span class="pre">--target</span></code>
+argument with the respective configuration value will be provided.</p>
 <p>The installation stage can be skipped by configuring
 <a class="reference internal" href="#pkg-opt-cargo-noinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></span></a>.</p>
 </div>
@@ -598,6 +605,17 @@ By default, the installation stage is invoked with a value of <code class="docut
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CARGO_NOINSTALL</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
+</section>
+<section id="pkg-opt-cargo-target">
+<span id="libfoo-cargo-target"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code><a class="headerlink" href="#pkg-opt-cargo-target" title="Link to this heading">¶</a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.</span></p>
+</div>
+<p>Provides a cross-compilation target to use for a Cargo package.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CARGO_TARGET</span> <span class="o">=</span> <span class="s1">'&lt;tuple&gt;'</span>
+</pre></div>
+</div>
+<p>See also <a class="reference internal" href="../../configuration/#conf-default-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code></span></a>.</p>
 </section>
 <section id="pkg-opt-cargo-env">
 <span id="libfoo-env"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code><a class="headerlink" href="#pkg-opt-cargo-env" title="Link to this heading">¶</a></h2>
@@ -739,6 +757,7 @@ the installation event. This field is optional.</p>
 <li><a class="reference internal" href="#pkg-opt-cargo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-name"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-target"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-install-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_ENV</span></code></a></li>
@@ -762,5 +781,6 @@ the installation event. This field is optional.</p>
     <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/tabs.js?v=3ee01567"></script>
     <script src="../../../_static/translations.js?v=f85f4cfb"></script>
+    <script src="../../../_static/theme_overrides.js?v=d10053c6"></script>
     </body>
 </html>
