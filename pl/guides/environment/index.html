@@ -1677,6 +1677,17 @@ arguments.</p>
 </div>
 <p>See also the <a class="reference internal" href="../arguments/#arg-relaxed-args"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code> argument</span></a>.</p>
 </section>
+<section id="env-releng-images-dir">
+<span id="releng-images-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-images-dir" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.13.</span></p>
+</div>
+<p>Configures the images directory to use. By default, the images directory used is
+configured to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/images</span></code>. If a user does not override an images
+directory using the <a class="reference internal" href="../arguments/#arg-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--images-dir</span></code> argument</span></a>, the
+<code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code> option can be used to override this location.</p>
+<p>See also <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a>.</p>
+</section>
 <section id="env-releng-lint-max-version">
 <span id="releng-lint-max-version"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code><a class="headerlink" href="#env-releng-lint-max-version" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
@@ -1703,17 +1714,6 @@ action.</p>
 </div>
 <p>The version provided maps to the version of a target releng-tool release.</p>
 <p>See also <a class="reference internal" href="../linting/"><span class="doc std std-doc">Linting</span></a> and <a class="reference internal" href="../configuration/#conf-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code></span></a>.</p>
-</section>
-<section id="env-releng-images-dir">
-<span id="releng-images-dir"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-images-dir" title="Link to this heading">¶</a></h3>
-<div class="versionadded">
-<p><span class="versionmodified added">Added in version 0.13.</span></p>
-</div>
-<p>Configures the images directory to use. By default, the images directory used is
-configured to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/images</span></code>. If a user does not override an images
-directory using the <a class="reference internal" href="../arguments/#arg-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--images-dir</span></code> argument</span></a>, the
-<code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code> option can be used to override this location.</p>
-<p>See also <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a>.</p>
 </section>
 <section id="env-releng-print-versions-at-end">
 <span id="releng-print-versions-at-end"></span><h3><code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END=1</span></code><a class="headerlink" href="#env-releng-print-versions-at-end" title="Link to this heading">¶</a></h3>
@@ -1966,8 +1966,8 @@ Consider the following example:</p>
 <li><a class="reference internal" href="#env-releng-global-out-container-no-images"><code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_NO_IMAGES=1</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-ignore-running-as-root"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_RUNNING_AS_ROOT=1</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-ignore-unknown-args"><code class="docutils literal notranslate"><span class="pre">RELENG_IGNORE_UNKNOWN_ARGS=1</span></code></a></li>
-<li><a class="reference internal" href="#env-releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-images-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code></a></li>
+<li><a class="reference internal" href="#env-releng-lint-max-version"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-print-versions-at-end"><code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END=1</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-out-dir"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></a></li>
 <li><a class="reference internal" href="#env-releng-parallel-level"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code></a></li>

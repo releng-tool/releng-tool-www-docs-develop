@@ -786,7 +786,7 @@ found in the running interpreter (if even different). Users could either:</p>
 <p>This documentation will outline what releng-tool is, how it can be used
 to create projects with various package definitions, with the end goal
 of creating release artifacts for a project.</p>
-<p>releng-tool is made on Python. Package configurations, scripts, etc. are
+<p>releng-tool is built on Python. Package configurations, scripts, etc. are
 Python-compatible scripts, which releng-tool accepts for processing
 configuration files and invoking other tools on a host system. While
 releng-tool supports running on various host systems (e.g. Linux, OS X,
@@ -4868,6 +4868,17 @@ arguments.</p>
 </div>
 <p>See also the <a class="reference internal" href="#arg-relaxed-args"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--relaxed-args</span></code> argument</span></a>.</p>
 </section>
+<section id="env-releng-images-dir">
+<span id="releng-images-dir"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-images-dir" title="Link to this heading">¶</a></h5>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.13.</span></p>
+</div>
+<p>Configures the images directory to use. By default, the images directory used is
+configured to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/images</span></code>. If a user does not override an images
+directory using the <a class="reference internal" href="#arg-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--images-dir</span></code> argument</span></a>, the
+<code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code> option can be used to override this location.</p>
+<p>See also <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a>.</p>
+</section>
 <section id="env-releng-lint-max-version">
 <span id="releng-lint-max-version"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code><a class="headerlink" href="#env-releng-lint-max-version" title="Link to this heading">¶</a></h5>
 <div class="versionadded">
@@ -4894,17 +4905,6 @@ action.</p>
 </div>
 <p>The version provided maps to the version of a target releng-tool release.</p>
 <p>See also <a class="reference internal" href="#document-guides/linting"><span class="doc std std-doc">Linting</span></a> and <a class="reference internal" href="#conf-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">lint_max_version</span></code></span></a>.</p>
-</section>
-<section id="env-releng-images-dir">
-<span id="releng-images-dir"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR=&lt;dir&gt;</span></code><a class="headerlink" href="#env-releng-images-dir" title="Link to this heading">¶</a></h5>
-<div class="versionadded">
-<p><span class="versionmodified added">Added in version 0.13.</span></p>
-</div>
-<p>Configures the images directory to use. By default, the images directory used is
-configured to <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/images</span></code>. If a user does not override an images
-directory using the <a class="reference internal" href="#arg-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--images-dir</span></code> argument</span></a>, the
-<code class="docutils literal notranslate"><span class="pre">RELENG_IMAGES_DIR</span></code> option can be used to override this location.</p>
-<p>See also <a class="reference internal" href="#env-images-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">IMAGES_DIR</span></code></span></a>.</p>
 </section>
 <section id="env-releng-print-versions-at-end">
 <span id="releng-print-versions-at-end"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END=1</span></code><a class="headerlink" href="#env-releng-print-versions-at-end" title="Link to this heading">¶</a></h5>
@@ -6233,7 +6233,7 @@ prefixed with a <code class="docutils literal notranslate"><span class="pre">brz
 </div>
 <p>The value after the prefix is a path which will be provided to a <code class="docutils literal notranslate"><span class="pre">brz</span> <span class="pre">export</span></code>
 call <a class="footnote-reference brackets" href="#brzexport" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Content from a Bazaar or Git repository will be fetched and
-archived into a file during fetch stage. Once a cached archive is made, the
+archived into a file during the fetch stage. Once a cached archive is made, the
 fetch stage will be skipped unless the archive is manually removed.</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Tagged Clone</label><div class="tab-content docutils">
@@ -6266,7 +6266,7 @@ follows:</p>
 <p>The value after the prefix is a space-separated pair, where the first part
 represents the CVSROOT <a class="footnote-reference brackets" href="#cvsroot" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> to use and the second part specifies the
 CVS module <a class="footnote-reference brackets" href="#cvsmodule" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>  to use. Content from a CVS repository will be
-fetched and archived into a file during fetch stage. Once a cached archive
+fetched and archived into a file during the fetch stage. Once a cached archive
 is made, the fetch stage will be skipped unless the archive is manually
 removed.</p>
 <div class="tab-set docutils">
@@ -6373,7 +6373,7 @@ a <code class="docutils literal notranslate"><span class="pre">lore+</span></cod
 </div>
 <p>The site value (less prefix, if used) is used as the URL in a Lore clone
 <a class="footnote-reference brackets" href="#loreclone" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> request. Content from a Lore repository will be fetched and
-archived into a file during fetch stage. Once a cached archive is made, the
+archived into a file during the fetch stage. Once a cached archive is made, the
 fetch stage will be skipped unless the archive is manually removed.</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Branch Clone</label><div class="tab-content docutils">
@@ -6443,7 +6443,7 @@ part specifies the Perforce depot path. Perforce data is fetched using
 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">p4</span> <span class="pre">&lt;option&gt;</span></code> <a class="footnote-reference brackets" href="#git-p4" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a> command. This requires a host to have both
 <a class="reference external" href="https://git-scm.com/">Git</a> and Perforce’s <a class="reference external" href="https://www.perforce.com/manuals/p4guide/Content/P4Guide/chapter.install.html">Helix Command-Line Client (P4)</a>
 installed. Content from a Perforce depot will be fetched and archived into
-a file during fetch stage. Once a cached archive is made, the fetch stage
+a file during the fetch stage. Once a cached archive is made, the fetch stage
 will be skipped unless the archive is manually removed.</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Revision Clone</label><div class="tab-content docutils">
@@ -6493,8 +6493,9 @@ prefixed with a <code class="docutils literal notranslate"><span class="pre">svn
 </div>
 <p>The value after the prefix is a path which will be provided to a
 <code class="docutils literal notranslate"><span class="pre">svn</span> <span class="pre">checkout</span></code> call <a class="footnote-reference brackets" href="#svncheckout" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>. Content from a Subversion repository will
-be fetched and archived into a file during fetch stage. Once a cached archive
-is made, the fetch stage will be skipped unless the archive is manually removed.</p>
+be fetched and archived into a file during the fetch stage. Once a cached
+archive is made, the fetch stage will be skipped unless the archive is
+manually removed.</p>
 <div class="tab-set docutils">
 <input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Explicit Tagged Clone</label><div class="tab-content docutils">
 <p>The following shows an example of cloning a v1.2.3 tag with a fixed SVN
