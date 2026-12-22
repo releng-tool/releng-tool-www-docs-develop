@@ -855,7 +855,7 @@ the <code class="docutils literal notranslate"><span class="pre">--help</span></
 <div class="toctree-wrapper compound">
 <span id="document-getting-started/prelude"></span><section id="prelude">
 <h4>Prelude<a class="headerlink" href="#prelude" title="Link to this heading">¶</a></h4>
-<p>A releng-tool project can define multiple packages, each can be based off of
+<p>A releng-tool project can define multiple packages, each can be based on
 different languages, configured to use custom toolchains and more. Every
 package has multiple stages (such as fetching, configuring, building, etc.)
 which can help contribute to a target sysroot. Once all packages are
@@ -941,23 +941,23 @@ move into the root folder:</p>
 </pre></div>
 </div>
 <p>Inside the <code class="docutils literal notranslate"><span class="pre">liba</span></code> package, a package definition and script-based files will
-be created. First, build the package definition <code class="docutils literal notranslate"><span class="pre">my-project/liba/liba.rt</span></code> with
+be created. First, build the package definition <code class="docutils literal notranslate"><span class="pre">package/liba/liba.rt</span></code> with
 the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBA_VERSION</span> <span class="o">=</span> <span class="s1">'1.0.0'</span>
 </pre></div>
 </div>
 <p>Next, create a build script for the <code class="docutils literal notranslate"><span class="pre">liba</span></code> project
-<code class="docutils literal notranslate"><span class="pre">my-project/liba/liba-build.rt</span></code> with the following contents:</p>
+<code class="docutils literal notranslate"><span class="pre">package/liba/liba-build.rt</span></code> with the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'invoked liba package build stage'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Repeat the same steps for the <code class="docutils literal notranslate"><span class="pre">program-b</span></code> package with the file
-<code class="docutils literal notranslate"><span class="pre">my-project/program-b/program-b.rt</span></code> containing:</p>
+<code class="docutils literal notranslate"><span class="pre">package/program-b/program-b.rt</span></code> containing:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PROGRAM_B_NEEDS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'liba'</span><span class="p">]</span>
 <span class="n">PROGRAM_B_VERSION</span> <span class="o">=</span> <span class="s1">'2.1.0'</span>
 </pre></div>
 </div>
-<p>And <code class="docutils literal notranslate"><span class="pre">my-project/program-b/program-b-build.rt</span></code> containing:</p>
+<p>And <code class="docutils literal notranslate"><span class="pre">package/program-b/program-b-build.rt</span></code> containing:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'invoked program-b package build stage'</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1154,7 +1154,7 @@ project would typically be stored in a version control system such as a
 Git repository. To simplify this tutorial, we will utilize a <code class="docutils literal notranslate"><span class="pre">local</span></code> VCS
 type (typically used for interim development) to help demonstrate the
 sample project.</p>
-<p>Create a package definition <code class="docutils literal notranslate"><span class="pre">my-sdl-project/sample/sample.rt</span></code> with the
+<p>Create a package definition <code class="docutils literal notranslate"><span class="pre">package/sample/sample.rt</span></code> with the
 following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SAMPLE_NEEDS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s1">'libsdl'</span><span class="p">,</span>
@@ -1489,7 +1489,7 @@ toolchain to whatever path they desire:</p>
 </pre></div>
 </div>
 <p>Verify the ability to invoke GCC from the toolchain installation:</p>
-<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>/opt/aarch64--glibc--stable-2022.08-1/bin/aarch64-linux-gcc<span class="w"> </span>--version
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>/opt/aarch64--glibc--stable-2026.08-1/bin/aarch64-linux-gcc<span class="w"> </span>--version
 <span class="go">aarch64-linux-gcc.br_real (Buildroot 2021.11-4428-g6b6741b) 11.3.0</span>
 <span class="go">Copyright (C) 2021 Free Software Foundation, Inc.</span>
 <span class="go">This is free software; see the source for copying conditions.  There is NO</span>
@@ -1533,7 +1533,7 @@ following contents to the configuration:</p>
 <span class="p">)</span>
 
 <span class="c1"># location of the toolchain to use</span>
-<span class="n">MY_TOOLCHAIN_ROOT</span> <span class="o">=</span> <span class="s1">'/opt/aarch64--glibc--stable-2022.08-1'</span>
+<span class="n">MY_TOOLCHAIN_ROOT</span> <span class="o">=</span> <span class="s1">'/opt/aarch64--glibc--stable-2026.08-1'</span>
 <span class="n">MY_TOOLCHAIN_SYSROOT</span> <span class="o">=</span> <span class="n">releng_join</span><span class="p">(</span>
     <span class="n">MY_TOOLCHAIN_ROOT</span><span class="p">,</span> <span class="s1">'aarch64-buildroot-linux-gnu/sysroot'</span><span class="p">)</span>
 
@@ -1585,7 +1585,7 @@ definitions/hashes for each package.</p>
 </section>
 <section id="the-libnl-package">
 <h6>The libnl package<a class="headerlink" href="#the-libnl-package" title="Link to this heading">¶</a></h6>
-<p>Update the <code class="docutils literal notranslate"><span class="pre">libnl</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/libnl/libnl.rt</span></code>) with
+<p>Update the <code class="docutils literal notranslate"><span class="pre">libnl</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">package/libnl/libnl.rt</span></code>) with
 the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBNL_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'staging'</span>
 <span class="n">LIBNL_LICENSE</span> <span class="o">=</span> <span class="s1">'LGPL-2.1-or-later'</span>
@@ -1663,7 +1663,7 @@ changes between versions.</p>
 </section>
 <section id="the-ncurses-package">
 <h6>The ncurses package<a class="headerlink" href="#the-ncurses-package" title="Link to this heading">¶</a></h6>
-<p>Update the <code class="docutils literal notranslate"><span class="pre">ncurses</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/ncurses/ncurses.rt</span></code>)
+<p>Update the <code class="docutils literal notranslate"><span class="pre">ncurses</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">package/ncurses/ncurses.rt</span></code>)
 with the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">NCURSES_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'staging'</span>
 <span class="n">NCURSES_LICENSE</span> <span class="o">=</span> <span class="s1">'X11'</span>
@@ -1720,7 +1720,7 @@ provide a hash of the license document.</p>
 </section>
 <section id="the-htop-package">
 <h6>The htop package<a class="headerlink" href="#the-htop-package" title="Link to this heading">¶</a></h6>
-<p>Update the <code class="docutils literal notranslate"><span class="pre">htop</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/htop/htop.rt</span></code>) with the
+<p>Update the <code class="docutils literal notranslate"><span class="pre">htop</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">package/htop/htop.rt</span></code>) with the
 following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">HTOP_NEEDS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s1">'libnl'</span><span class="p">,</span>
@@ -1801,7 +1801,7 @@ re-trigger all package stages.</p></li>
 </ul>
 <section id="details">
 <h5>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h5>
-<p>As packages are processed in order (based off of detected dependencies, if any),
+<p>As packages are processed in order (based on detected dependencies, if any),
 each package will go through their respective stages:</p>
 <ol class="arabic simple">
 <li><p>Fetching</p></li>
@@ -2256,7 +2256,7 @@ project when multiple packages have been updated.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>query
 </pre></div>
 </div>
-<p>See also <a class="reference internal" href="#document-guides/querying"><span class="doc std std-doc">Querying</span></a> and the <a class="reference internal" href="#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">libfoo-query</span></code></span></a> action.</p>
+<p>See also <a class="reference internal" href="#document-guides/querying"><span class="doc std std-doc">Querying</span></a> and the <a class="reference internal" href="#action-pkg-query"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-query</span></code></span></a> action.</p>
 </section>
 <section id="action-sbom">
 <span id="sbom"></span><h5><code class="docutils literal notranslate"><span class="pre">sbom</span></code><a class="headerlink" href="#action-sbom" title="Link to this heading">¶</a></h5>
@@ -3832,7 +3832,7 @@ In most cases, this value will be the same as
 sub-directory. The value of <a class="reference internal" href="#pkg-opt-build-subdir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></span></a>
 does not adjust the value of <code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code>.</p>
 <p>For example, for a package <code class="docutils literal notranslate"><span class="pre">test</span></code>, the package build base directory may be:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/test-1.0
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/output/build/test-1.0
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#env-pkg-build-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></span></a>.</p>
@@ -3844,23 +3844,23 @@ does not adjust the value of <code class="docutils literal notranslate"><span cl
 </div>
 <p>The directory for a specific package's buildable content. This path is the
 working directory for package stages (e.g. configuration, build, etc.).</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/&lt;pkg-name&gt;[-&lt;pkg-version&gt;]
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/output/build/&lt;pkg-name&gt;[-&lt;pkg-version&gt;]
 </pre></div>
 </div>
 <p>For example, for a package <code class="docutils literal notranslate"><span class="pre">test</span></code> with a version set (e.g.
 <code class="docutils literal notranslate"><span class="pre">PKG_VERSION='1.0'</span></code>), the package build directory may be:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/test-1.0
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/output/build/test-1.0
 </pre></div>
 </div>
 <p>If <a class="reference internal" href="#env-pkg-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_VERSION</span></code></span></a> is not configured, the package build
 directory may be:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/test
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/output/build/test
 </pre></div>
 </div>
 <p>If <a class="reference internal" href="#pkg-opt-build-subdir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></span></a> is configured, the
 sub-directory path will be appended. For example:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span># LIBFOO_BUILD_SUBDIR='subdir/subdir2'
-&lt;root&gt;/build/test/subdir/subdir2
+&lt;root&gt;/output/build/test/subdir/subdir2
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#env-pkg-build-base-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_BASE_DIR</span></code></span></a> and
@@ -3873,7 +3873,7 @@ sub-directory path will be appended. For example:</p>
 </div>
 <p>The directory for where a package's build output will be stored.</p>
 <p>For example, for a package <code class="docutils literal notranslate"><span class="pre">test</span></code>, the package build output directory may be:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/build/test-1.0/releng-output
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/output/build/test-1.0/releng-output
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#env-pkg-build-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PKG_BUILD_DIR</span></code></span></a>.</p>
@@ -3905,7 +3905,7 @@ of an archive from a remote source, after the fetch stage is completed, the
 archive can be found in this location.</p>
 <p>For example, if a package defines a site <code class="docutils literal notranslate"><span class="pre">https://www.example.com/test.tgz</span></code>,
 the resulting cache file may be:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/output/dl/test-1.0.tgz
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;/dl/test-1.0.tgz
 </pre></div>
 </div>
 </section>
@@ -4687,7 +4687,7 @@ option can be used to override this location.</p>
 </div>
 <p>Configures a &quot;global&quot; container directory used to hold the cache and
 download contents of releng-tool projects. Projects will typically store assets
-inside respective <code class="docutils literal notranslate"><span class="pre">&lt;root-dir&gt;/cache</span></code> and  <code class="docutils literal notranslate"><span class="pre">&lt;root-dir&gt;/cache</span></code> directories. This
+inside respective <code class="docutils literal notranslate"><span class="pre">&lt;root-dir&gt;/cache</span></code> and  <code class="docutils literal notranslate"><span class="pre">&lt;root-dir&gt;/dl</span></code> directories. This
 can be overridden using the <a class="reference internal" href="#arg-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></span></a> or
 <a class="reference internal" href="#env-releng-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_ASSETS_DIR</span></code></span></a> environment variable, if a user
 wishes to store content on a different path/partition. While these overrides
@@ -7108,8 +7108,8 @@ argument with the respective configuration value will be provided.</p>
 <p>Provides a means to pass definitions into the build process. This option
 is defined as a dictionary of string pairs. This field is optional.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_BUILD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># adds "-Doption=value" to the command</span>
-    <span class="s1">'option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
+    <span class="c1"># adds "--option=value" to the command</span>
+    <span class="s1">'--option'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -10004,7 +10004,7 @@ option. Like <code class="docutils literal notranslate"><span class="pre">env</s
 key-value pairs. The difference with this option is that the call will use
 the original environment values and update select values which match in the
 updated environment request. When <code class="docutils literal notranslate"><span class="pre">env</span></code> and <code class="docutils literal notranslate"><span class="pre">env_update</span></code> are both
-provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated the options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
+provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
 instead of the original environment of the caller.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the execution fails for any reason,
 this call will issue a critical exit. By default, the critical flag is
@@ -10094,7 +10094,7 @@ option. Like <code class="docutils literal notranslate"><span class="pre">env</s
 key-value pairs. The difference with this option is that the call will use
 the original environment values and update select values which match in the
 updated environment request. When <code class="docutils literal notranslate"><span class="pre">env</span></code> and <code class="docutils literal notranslate"><span class="pre">env_update</span></code> are both
-provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated the options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
+provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
 instead of the original environment of the caller.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">releng_execute_rv</span><span class="p">(</span><span class="s1">'echo'</span><span class="p">,</span> <span class="s1">'env-$TEST'</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s1">'TEST'</span><span class="p">:</span> <span class="s1">'test'</span><span class="p">})</span>
 <span class="c1"># out: env-test</span>
@@ -10532,7 +10532,7 @@ be moved for any reason, this call will issue a critical exit.</p>
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the copy operation fails with
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the move operation fails with
     <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
@@ -10597,7 +10597,7 @@ be moved for any reason, this call will issue a critical exit.</p>
 has failed</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the copy operation fails with
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> -- if the move operation fails with
     <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
@@ -10761,9 +10761,9 @@ path could not be removed from the system</p>
 Invoking this function with a dotted-separated <code class="docutils literal notranslate"><span class="pre">version</span></code> string, the
 string will be parsed and compared with the running releng-tool version.
 If the required version is met, this method will have no effect. In the
-event that the required version is not met, the exception <code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>
-will be raised if the critical flag is set; otherwise this call will
-return <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+event that the required version is not met, a critical exception will be
+raised if the critical flag is set; otherwise this call will return
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ensure we are using releng-tool v1</span>
 <span class="n">releng_require_version</span><span class="p">(</span><span class="s1">'1.0.0'</span><span class="p">)</span>
@@ -10886,7 +10886,7 @@ it will be automatically created. In the event that a symbolic link or
 directory could not be created, an error message will be output to
 standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>). If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is
 set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the symbolic link could not be created for any
-reason, this call will issue a system exit (<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
+reason, a critical exception will be raised if the critical flag is set.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># my-link -&gt; my-file</span>
 <span class="n">releng_symlink</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-link'</span><span class="p">)</span>
@@ -10943,7 +10943,7 @@ symbolic link could not be created</p>
 <code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
 </div>
 <p>Creates a temporary directory in the provided directory <code class="docutils literal notranslate"><span class="pre">dir_</span></code> (or system
-default, is not provided). This is a context-supported call and will
+default, if not provided). This is a context-supported call and will
 automatically remove the directory when completed. If the provided
 directory does not exist, it will be created. If the directory could not be
 created, a <code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code> exception will be thrown.</p>
@@ -11044,8 +11044,7 @@ not be created/updated</p>
 <p>Moves the current context into the provided working directory <code class="docutils literal notranslate"><span class="pre">dir</span></code>. When
 returned, the original working directory will be restored. If the provided
 directory does not exist, it will be created. If the directory could not be
-created, an <code class="docutils literal notranslate"><span class="pre">FailedToPrepareWorkingDirectoryError</span></code> exception will be
-thrown.</p>
+created, a critical exception will be thrown.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_wd</span><span class="p">(</span><span class="s1">'my-directory/'</span><span class="p">):</span>
     <span class="c1"># invoked in 'my-directory'</span>
@@ -11444,7 +11443,7 @@ build, the <code class="docutils literal notranslate"><span class="pre">licenses
 </pre></div>
 </div>
 <p>License information can then be found in the root directory's
-<code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/licenses</span></code> folder.</p>
+<code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/output/licenses</span></code> folder.</p>
 </section>
 <span id="document-guides/tips/revision-overrides-in-ci"></span><section id="revision-overrides-in-ci">
 <h4>Revision Overrides in CI<a class="headerlink" href="#revision-overrides-in-ci" title="Link to this heading">¶</a></h4>
@@ -11628,7 +11627,7 @@ suppress these warnings.</p>
 </pre></div>
 </div>
 <p>Package content will be downloaded into the respective <code class="docutils literal notranslate"><span class="pre">dl/</span></code> or <code class="docutils literal notranslate"><span class="pre">cache/</span></code>
-folders into the output directory. Future builds for the project should no
+folders into the root directory. Future builds for the project should no
 longer need external access until these folders are removed.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -16518,10 +16517,10 @@ via <code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_I
 define a development revision</p></li>
 <li><p>Fixed issue where <code class="docutils literal notranslate"><span class="pre">releng_copy</span></code> may fail when provided a single part
 relative destination</p></li>
-<li><p>Fixed issue where HTML-based software build of materials would be empty</p></li>
+<li><p>Fixed issue where HTML-based software bill of materials would be empty</p></li>
 <li><p>Introduce support for Meson-based packages</p></li>
 <li><p>Prevent processing packages when SBOM generation is explicitly requested</p></li>
-<li><p>Support SPDX-tailored software build of materials</p></li>
+<li><p>Support SPDX-tailored software bill of materials</p></li>
 <li><p>Support module-specific local-sources to accept <code class="docutils literal notranslate"><span class="pre">:</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>,
 allowing certain shells to take advantage of path auto-completion</p></li>
 </ul>
@@ -16537,7 +16536,7 @@ allowing certain shells to take advantage of path auto-completion</p></li>
 <li><p>Introduce extension support for event listeners</p></li>
 <li><p>Make projects will now be provided a <code class="docutils literal notranslate"><span class="pre">PREFIX</span></code> override</p></li>
 <li><p>Source distribution now includes completion scripts and tests</p></li>
-<li><p>Support setting software build of materials format in project configuration</p></li>
+<li><p>Support setting software bill of materials format in project configuration</p></li>
 </ul>
 </section>
 <section id="v0-14-2023-02-05">
@@ -16555,7 +16554,7 @@ issues finding includes/libraries with <code class="docutils literal notranslate
 <li><p>Support <code class="docutils literal notranslate"><span class="pre">.releng</span></code> extensions for scripts</p></li>
 <li><p>Support automatic include injection for CMake staging/target/host areas</p></li>
 <li><p>Support for Poetry Python setup type</p></li>
-<li><p>Support generating a software build of materials</p></li>
+<li><p>Support generating a software bill of materials (SBOM)</p></li>
 <li><p>Support treating releng-tool warnings as errors with <code class="docutils literal notranslate"><span class="pre">--werror</span></code> argument</p></li>
 <li><p>Support user paths in package-specific local-sources overrides</p></li>
 </ul>
@@ -16672,7 +16671,7 @@ output folder after execution</p></li>
 <li><p>Introduce support for package-specific distclean</p></li>
 <li><p>Introduce support for package-specific license processing</p></li>
 <li><p>Package-specific extraction/patching no longer requires dependency processing</p></li>
-<li><p>Rework <code class="docutils literal notranslate"><span class="pre">LIBTOOL_GIT_REFSPECS</span></code> to provide more control over custom revisions
+<li><p>Rework <code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code> to provide more control over custom revisions
 that can be fixed (i.e. no longer fixed on <code class="docutils literal notranslate"><span class="pre">&lt;target&gt;/*/head</span></code>; instead, a
 configured value-wildcard string should be used)</p></li>
 <li><p>Support auto-detecting Python interpreter path overrides in windows</p></li>
@@ -16711,7 +16710,7 @@ flags like <code class="docutils literal notranslate"><span class="pre">RELENG_R
 variables)</p></li>
 <li><p>Fixed issued when capturing with <code class="docutils literal notranslate"><span class="pre">releng_execute</span></code> which did not suppress
 output by default</p></li>
-<li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBTOOL_GIT_CONFIG</span></code> for package git-specific configurations</p></li>
+<li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code> for package git-specific configurations</p></li>
 <li><p>Introduce a <code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">init</span></code> action for a quick-sample project</p></li>
 <li><p>Introduce support for distclean</p></li>
 <li><p>Introduce support for prerequisites</p></li>
@@ -16972,7 +16971,8 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#env-releng-lint-max-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_LINT_MAX_VERSION=&lt;version&gt;</span></code></span></a>
 <a class="reference internal" href="#env-releng-print-versions-at-end"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END=1</span></code></span></a>
 <a class="reference internal" href="#env-releng-out-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR=&lt;dir&gt;</span></code></span></a>
-<a class="reference internal" href="#env-releng-quirks"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;1](env-releng-parallel-level)</span> <span class="pre">[</span></code>RELENG_QUIRKS=<quirks>`</span></a></pre>
+<a class="reference internal" href="#env-releng-parallel-level"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_PARALLEL_LEVEL=&lt;level&gt;</span></code></span></a>
+<a class="reference internal" href="#env-releng-quirks"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_QUIRKS=&lt;quirks&gt;</span></code></span></a></pre>
 </section>
 <section id="package-types">
 <h3>Package types<a class="headerlink" href="#package-types" title="Link to this heading">¶</a></h3>
@@ -17030,7 +17030,7 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#pkg-opt-git-depth"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_DEPTH</span></code></span></a> = int # &gt;= 0
 <a class="reference internal" href="#pkg-opt-git-object-format"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_OBJECT_FORMAT</span></code></span></a> = '&lt;format&gt;'
   └── sha1, sha256
-<a class="reference internal" href="#pkg-opt-git-refspecs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code></span></a> = ['&lt;refspec&gt;'] # e.g. pull
+<a class="reference internal" href="#pkg-opt-git-refspecs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code></span></a> = ['&lt;refspec&gt;'] # e.g. ['pull/*']
 <a class="reference internal" href="#pkg-opt-git-submodules"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code></span></a> = bool
 <a class="reference internal" href="#pkg-opt-git-verify-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_VERIFY_REVISION</span></code></span></a> = bool
 <a class="reference internal" href="#pkg-opt-host-provides"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_HOST_PROVIDES</span></code></span></a> = '&lt;tool&gt;' or ['&lt;tool-a&gt;', '&lt;tool-b&gt;']
@@ -17090,7 +17090,7 @@ releng-tool (may vary per context):</p>
 <pre class="literal-block"><a class="reference internal" href="#releng_tool.debug" title="releng_tool.debug"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">debug</span></code></span></a>(msg, *args)
 <a class="reference internal" href="#releng_tool.err" title="releng_tool.err"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">err</span></code></span></a>(msg, *args)
 <a class="reference internal" href="#releng_tool.hint" title="releng_tool.hint"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">hint</span></code></span></a>(msg, *args)
-<a class="reference internal" href="#releng_tool.log" title="releng_tool.log"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">log</span></code></span></a>(msg, *args)
+<a class="reference internal" href="#releng_tool.log" title="releng_tool.log"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">log</span></code></span></a>(msg, *args, end='\n', expand=True)
 <a class="reference internal" href="#releng_tool.note" title="releng_tool.note"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">note</span></code></span></a>(msg, *args)
 <a class="reference internal" href="#releng_tool.releng_cat" title="releng_tool.releng_cat"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_cat</span></code></span></a>(file, *args)
 <a class="reference internal" href="#releng_tool.releng_copy" title="releng_tool.releng_copy"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_copy</span></code></span></a>(src, dst, quiet=False, critical=True, dst_dir=None, nested=False)
@@ -17109,17 +17109,16 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#releng_tool.releng_is_debug_mode" title="releng_tool.releng_is_debug_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_debug_mode</span></code></span></a>()
 <a class="reference internal" href="#releng_tool.releng_is_verbose_mode" title="releng_tool.releng_is_verbose_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_verbose_mode</span></code></span></a>()
 <a class="reference internal" href="#releng_tool.releng_join" title="releng_tool.releng_join"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">releng_join</span></code></span></a>(path, *args)
-<a class="reference internal" href="#releng_tool.releng_ls" title="releng_tool.releng_ls"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_ls</span></code></span></a>(dir_, recursive=False)
+<a class="reference internal" href="#releng_tool.releng_ls" title="releng_tool.releng_ls"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_ls</span></code></span></a>(dir_=None, recursive=False)
 <a class="reference internal" href="#releng_tool.releng_mkdir" title="releng_tool.releng_mkdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></span></a>(dir_, *args, quiet=False, critical=True)
 <a class="reference internal" href="#releng_tool.releng_move" title="releng_tool.releng_move"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move</span></code></span></a>(src, dst, quiet=False, critical=True, dst_dir=None, nested=False)
 <a class="reference internal" href="#releng_tool.releng_move_into" title="releng_tool.releng_move_into"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move_into</span></code></span></a>(src, dst, quiet=False, critical=True, nested=False)
 <a class="reference internal" href="#releng_tool.releng_path" title="releng_tool.releng_path"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">releng_path</span></code></span></a>(*pathsegments)
-<a class="reference internal" href="#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a>(path, critical=True, force=False, key='PATH', prepend=False)
-<a class="reference internal" href="#releng_tool.releng_register_python_path" title="releng_tool.releng_register_python_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_python_path</span></code></span></a>(path, critical=True, force=False, prepend=False)
+<a class="reference internal" href="#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a>(dir_, critical=True, force=False, key='PATH', prepend=False)
+<a class="reference internal" href="#releng_tool.releng_register_python_path" title="releng_tool.releng_register_python_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_python_path</span></code></span></a>(dir_, critical=True, force=False, prepend=False)
 <a class="reference internal" href="#releng_tool.releng_remove" title="releng_tool.releng_remove"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_remove</span></code></span></a>(path, quiet=False)
 <a class="reference internal" href="#releng_tool.releng_require_version" title="releng_tool.releng_require_version"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_require_version</span></code></span></a>(minver, maxver=None, quiet=False, critical=True)
-<a class="reference internal" href="#document-guides/extensions/extensions"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">releng_setup</span></code></span></a>(app)
-<a class="reference internal" href="#releng_tool.releng_step" title="releng_tool.releng_step"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_step</span></code></span></a>(key, force=False, dir_=None)
+<a class="reference internal" href="#releng_tool.releng_step" title="releng_tool.releng_step"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_step</span></code></span></a>(key, dir_=None, force=False)
 <a class="reference internal" href="#releng_tool.releng_symlink" title="releng_tool.releng_symlink"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_symlink</span></code></span></a>(target, link_path, quiet=False, critical=True, lpd=False, relative=True)
 <a class="reference internal" href="#releng_tool.releng_tmpdir" title="releng_tool.releng_tmpdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_tmpdir</span></code></span></a>(dir_=None, *args, wd=False)
 <a class="reference internal" href="#releng_tool.releng_touch" title="releng_tool.releng_touch"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_touch</span></code></span></a>(file, *args)

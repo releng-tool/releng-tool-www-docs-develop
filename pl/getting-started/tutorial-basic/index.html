@@ -439,23 +439,23 @@ move into the root folder:</p>
 </pre></div>
 </div>
 <p>Inside the <code class="docutils literal notranslate"><span class="pre">liba</span></code> package, a package definition and script-based files will
-be created. First, build the package definition <code class="docutils literal notranslate"><span class="pre">my-project/liba/liba.rt</span></code> with
+be created. First, build the package definition <code class="docutils literal notranslate"><span class="pre">package/liba/liba.rt</span></code> with
 the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBA_VERSION</span> <span class="o">=</span> <span class="s1">'1.0.0'</span>
 </pre></div>
 </div>
 <p>Next, create a build script for the <code class="docutils literal notranslate"><span class="pre">liba</span></code> project
-<code class="docutils literal notranslate"><span class="pre">my-project/liba/liba-build.rt</span></code> with the following contents:</p>
+<code class="docutils literal notranslate"><span class="pre">package/liba/liba-build.rt</span></code> with the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'invoked liba package build stage'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Repeat the same steps for the <code class="docutils literal notranslate"><span class="pre">program-b</span></code> package with the file
-<code class="docutils literal notranslate"><span class="pre">my-project/program-b/program-b.rt</span></code> containing:</p>
+<code class="docutils literal notranslate"><span class="pre">package/program-b/program-b.rt</span></code> containing:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PROGRAM_B_NEEDS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'liba'</span><span class="p">]</span>
 <span class="n">PROGRAM_B_VERSION</span> <span class="o">=</span> <span class="s1">'2.1.0'</span>
 </pre></div>
 </div>
-<p>And <code class="docutils literal notranslate"><span class="pre">my-project/program-b/program-b-build.rt</span></code> containing:</p>
+<p>And <code class="docutils literal notranslate"><span class="pre">package/program-b/program-b-build.rt</span></code> containing:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'invoked program-b package build stage'</span><span class="p">)</span>
 </pre></div>
 </div>

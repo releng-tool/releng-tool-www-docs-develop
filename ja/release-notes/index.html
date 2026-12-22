@@ -886,10 +886,10 @@ via <code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_I
 define a development revision</p></li>
 <li><p>Fixed issue where <code class="docutils literal notranslate"><span class="pre">releng_copy</span></code> may fail when provided a single part
 relative destination</p></li>
-<li><p>Fixed issue where HTML-based software build of materials would be empty</p></li>
+<li><p>Fixed issue where HTML-based software bill of materials would be empty</p></li>
 <li><p>Introduce support for Meson-based packages</p></li>
 <li><p>Prevent processing packages when SBOM generation is explicitly requested</p></li>
-<li><p>Support SPDX-tailored software build of materials</p></li>
+<li><p>Support SPDX-tailored software bill of materials</p></li>
 <li><p>Support module-specific local-sources to accept <code class="docutils literal notranslate"><span class="pre">:</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>,
 allowing certain shells to take advantage of path auto-completion</p></li>
 </ul>
@@ -905,7 +905,7 @@ allowing certain shells to take advantage of path auto-completion</p></li>
 <li><p>Introduce extension support for event listeners</p></li>
 <li><p>Make projects will now be provided a <code class="docutils literal notranslate"><span class="pre">PREFIX</span></code> override</p></li>
 <li><p>Source distribution now includes completion scripts and tests</p></li>
-<li><p>Support setting software build of materials format in project configuration</p></li>
+<li><p>Support setting software bill of materials format in project configuration</p></li>
 </ul>
 </section>
 <section id="v0-14-2023-02-05">
@@ -923,7 +923,7 @@ issues finding includes/libraries with <code class="docutils literal notranslate
 <li><p>Support <code class="docutils literal notranslate"><span class="pre">.releng</span></code> extensions for scripts</p></li>
 <li><p>Support automatic include injection for CMake staging/target/host areas</p></li>
 <li><p>Support for Poetry Python setup type</p></li>
-<li><p>Support generating a software build of materials</p></li>
+<li><p>Support generating a software bill of materials (SBOM)</p></li>
 <li><p>Support treating releng-tool warnings as errors with <code class="docutils literal notranslate"><span class="pre">--werror</span></code> argument</p></li>
 <li><p>Support user paths in package-specific local-sources overrides</p></li>
 </ul>
@@ -1040,7 +1040,7 @@ output folder after execution</p></li>
 <li><p>Introduce support for package-specific distclean</p></li>
 <li><p>Introduce support for package-specific license processing</p></li>
 <li><p>Package-specific extraction/patching no longer requires dependency processing</p></li>
-<li><p>Rework <code class="docutils literal notranslate"><span class="pre">LIBTOOL_GIT_REFSPECS</span></code> to provide more control over custom revisions
+<li><p>Rework <code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_REFSPECS</span></code> to provide more control over custom revisions
 that can be fixed (i.e. no longer fixed on <code class="docutils literal notranslate"><span class="pre">&lt;target&gt;/*/head</span></code>; instead, a
 configured value-wildcard string should be used)</p></li>
 <li><p>Support auto-detecting Python interpreter path overrides in windows</p></li>
@@ -1079,7 +1079,7 @@ flags like <code class="docutils literal notranslate"><span class="pre">RELENG_R
 variables)</p></li>
 <li><p>Fixed issued when capturing with <code class="docutils literal notranslate"><span class="pre">releng_execute</span></code> which did not suppress
 output by default</p></li>
-<li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBTOOL_GIT_CONFIG</span></code> for package git-specific configurations</p></li>
+<li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code> for package git-specific configurations</p></li>
 <li><p>Introduce a <code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">init</span></code> action for a quick-sample project</p></li>
 <li><p>Introduce support for distclean</p></li>
 <li><p>Introduce support for prerequisites</p></li>

@@ -465,7 +465,7 @@ toolchain to whatever path they desire:</p>
 </pre></div>
 </div>
 <p>Verify the ability to invoke GCC from the toolchain installation:</p>
-<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>/opt/aarch64--glibc--stable-2022.08-1/bin/aarch64-linux-gcc<span class="w"> </span>--version
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>/opt/aarch64--glibc--stable-2026.08-1/bin/aarch64-linux-gcc<span class="w"> </span>--version
 <span class="go">aarch64-linux-gcc.br_real (Buildroot 2021.11-4428-g6b6741b) 11.3.0</span>
 <span class="go">Copyright (C) 2021 Free Software Foundation, Inc.</span>
 <span class="go">This is free software; see the source for copying conditions.  There is NO</span>
@@ -509,7 +509,7 @@ following contents to the configuration:</p>
 <span class="p">)</span>
 
 <span class="c1"># location of the toolchain to use</span>
-<span class="n">MY_TOOLCHAIN_ROOT</span> <span class="o">=</span> <span class="s1">'/opt/aarch64--glibc--stable-2022.08-1'</span>
+<span class="n">MY_TOOLCHAIN_ROOT</span> <span class="o">=</span> <span class="s1">'/opt/aarch64--glibc--stable-2026.08-1'</span>
 <span class="n">MY_TOOLCHAIN_SYSROOT</span> <span class="o">=</span> <span class="n">releng_join</span><span class="p">(</span>
     <span class="n">MY_TOOLCHAIN_ROOT</span><span class="p">,</span> <span class="s1">'aarch64-buildroot-linux-gnu/sysroot'</span><span class="p">)</span>
 
@@ -561,7 +561,7 @@ definitions/hashes for each package.</p>
 </section>
 <section id="the-libnl-package">
 <h2>The libnl package<a class="headerlink" href="#the-libnl-package" title="Link to this heading">¶</a></h2>
-<p>Update the <code class="docutils literal notranslate"><span class="pre">libnl</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/libnl/libnl.rt</span></code>) with
+<p>Update the <code class="docutils literal notranslate"><span class="pre">libnl</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">package/libnl/libnl.rt</span></code>) with
 the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBNL_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'staging'</span>
 <span class="n">LIBNL_LICENSE</span> <span class="o">=</span> <span class="s1">'LGPL-2.1-or-later'</span>
@@ -639,7 +639,7 @@ changes between versions.</p>
 </section>
 <section id="the-ncurses-package">
 <h2>The ncurses package<a class="headerlink" href="#the-ncurses-package" title="Link to this heading">¶</a></h2>
-<p>Update the <code class="docutils literal notranslate"><span class="pre">ncurses</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/ncurses/ncurses.rt</span></code>)
+<p>Update the <code class="docutils literal notranslate"><span class="pre">ncurses</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">package/ncurses/ncurses.rt</span></code>)
 with the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">NCURSES_INSTALL_TYPE</span> <span class="o">=</span> <span class="s1">'staging'</span>
 <span class="n">NCURSES_LICENSE</span> <span class="o">=</span> <span class="s1">'X11'</span>
@@ -696,7 +696,7 @@ provide a hash of the license document.</p>
 </section>
 <section id="the-htop-package">
 <h2>The htop package<a class="headerlink" href="#the-htop-package" title="Link to this heading">¶</a></h2>
-<p>Update the <code class="docutils literal notranslate"><span class="pre">htop</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">my-tc-project/htop/htop.rt</span></code>) with the
+<p>Update the <code class="docutils literal notranslate"><span class="pre">htop</span></code> package definition (<code class="docutils literal notranslate"><span class="pre">package/htop/htop.rt</span></code>) with the
 following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">HTOP_NEEDS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s1">'libnl'</span><span class="p">,</span>

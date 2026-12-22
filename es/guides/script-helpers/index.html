@@ -858,7 +858,7 @@ option. Like <code class="docutils literal notranslate"><span class="pre">env</s
 key-value pairs. The difference with this option is that the call will use
 the original environment values and update select values which match in the
 updated environment request. When <code class="docutils literal notranslate"><span class="pre">env</span></code> and <code class="docutils literal notranslate"><span class="pre">env_update</span></code> are both
-provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated the options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
+provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
 instead of the original environment of the caller.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the execution fails for any reason,
 this call will issue a critical exit. By default, the critical flag is
@@ -948,7 +948,7 @@ option. Like <code class="docutils literal notranslate"><span class="pre">env</s
 key-value pairs. The difference with this option is that the call will use
 the original environment values and update select values which match in the
 updated environment request. When <code class="docutils literal notranslate"><span class="pre">env</span></code> and <code class="docutils literal notranslate"><span class="pre">env_update</span></code> are both
-provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated the options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
+provided, <code class="docutils literal notranslate"><span class="pre">env_update</span></code> will be updated options based off of <code class="docutils literal notranslate"><span class="pre">env</span></code>
 instead of the original environment of the caller.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">releng_execute_rv</span><span class="p">(</span><span class="s1">'echo'</span><span class="p">,</span> <span class="s1">'env-$TEST'</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s1">'TEST'</span><span class="p">:</span> <span class="s1">'test'</span><span class="p">})</span>
 <span class="c1"># out: env-test</span>
@@ -1386,7 +1386,7 @@ be moved for any reason, this call will issue a critical exit.</p>
 has failed</p>
 </dd>
 <dt class="field-odd">Muestra<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> – if the copy operation fails with
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> – if the move operation fails with
     <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
@@ -1451,7 +1451,7 @@ be moved for any reason, this call will issue a critical exit.</p>
 has failed</p>
 </dd>
 <dt class="field-odd">Muestra<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> – if the copy operation fails with
+<dd class="field-odd"><p><a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><strong>RelengToolCriticalException</strong></a> – if the move operation fails with
     <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p>
 </dd>
 </dl>
@@ -1615,9 +1615,9 @@ path could not be removed from the system</p>
 Invoking this function with a dotted-separated <code class="docutils literal notranslate"><span class="pre">version</span></code> string, the
 string will be parsed and compared with the running releng-tool version.
 If the required version is met, this method will have no effect. In the
-event that the required version is not met, the exception <code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>
-will be raised if the critical flag is set; otherwise this call will
-return <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+event that the required version is not met, a critical exception will be
+raised if the critical flag is set; otherwise this call will return
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ensure we are using releng-tool v1</span>
 <span class="n">releng_require_version</span><span class="p">(</span><span class="s1">'1.0.0'</span><span class="p">)</span>
@@ -1740,7 +1740,7 @@ it will be automatically created. In the event that a symbolic link or
 directory could not be created, an error message will be output to
 standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>). If <code class="docutils literal notranslate"><span class="pre">critical</span></code> is
 set to <code class="docutils literal notranslate"><span class="pre">True</span></code> and the symbolic link could not be created for any
-reason, this call will issue a system exit (<code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>).</p>
+reason, a critical exception will be raised if the critical flag is set.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># my-link -&gt; my-file</span>
 <span class="n">releng_symlink</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">,</span> <span class="s1">'my-link'</span><span class="p">)</span>
@@ -1797,7 +1797,7 @@ symbolic link could not be created</p>
 <code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code>.</p>
 </div>
 <p>Creates a temporary directory in the provided directory <code class="docutils literal notranslate"><span class="pre">dir_</span></code> (or system
-default, is not provided). This is a context-supported call and will
+default, if not provided). This is a context-supported call and will
 automatically remove the directory when completed. If the provided
 directory does not exist, it will be created. If the directory could not be
 created, a <code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code> exception will be thrown.</p>
@@ -1898,8 +1898,7 @@ not be created/updated</p>
 <p>Moves the current context into the provided working directory <code class="docutils literal notranslate"><span class="pre">dir</span></code>. When
 returned, the original working directory will be restored. If the provided
 directory does not exist, it will be created. If the directory could not be
-created, an <code class="docutils literal notranslate"><span class="pre">FailedToPrepareWorkingDirectoryError</span></code> exception will be
-thrown.</p>
+created, a critical exception will be thrown.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">releng_wd</span><span class="p">(</span><span class="s1">'my-directory/'</span><span class="p">):</span>
     <span class="c1"># invoked in 'my-directory'</span>
