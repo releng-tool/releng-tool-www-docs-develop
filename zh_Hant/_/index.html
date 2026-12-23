@@ -1048,7 +1048,7 @@ uses the SDL library.</p>
 <section id="the-libsdl-package">
 <h6>The libsdl package<a class="headerlink" href="#the-libsdl-package" title="Link to this heading">¶</a></h6>
 <p>Inside the <code class="docutils literal notranslate"><span class="pre">libsdl</span></code> package, create a package definition
-<code class="docutils literal notranslate"><span class="pre">my-project/package/libsdl/libsdl.rt</span></code> with the following contents:</p>
+<code class="docutils literal notranslate"><span class="pre">my-sdl-project/package/libsdl/libsdl.rt</span></code> with the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBSDL_LICENSE</span> <span class="o">=</span> <span class="s1">'Zlib'</span>
 <span class="n">LIBSDL_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'LICENSE.txt'</span>
 <span class="n">LIBSDL_SITE</span> <span class="o">=</span> <span class="s1">'https://www.libsdl.org/release/SDL2-$</span><span class="si">{LIBSDL_VERSION}</span><span class="s1">.tar.gz'</span>
@@ -3030,7 +3030,7 @@ releng-tool.</p>
     <span class="n">environment</span><span class="o">=</span><span class="p">{</span>
         <span class="s1">'MY_ENV_1'</span><span class="p">:</span> <span class="s1">'First example'</span><span class="p">,</span>
         <span class="s1">'MY_ENV_2'</span><span class="p">:</span> <span class="s1">'Another example'</span><span class="p">,</span>
-    <span class="p">}</span><span class="o">.</span>
+    <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -5849,7 +5849,7 @@ registered in the releng-tool pipeline will get processed for a build. If a
 developer wishes to introduce a new package that is aimed for development,
 they may use various conditionals to avoid enabling a package in the main
 pipeline.</p>
-<p>This option aims to make a developers life a bit more flexible by allowing a
+<p>This option aims to make a developer's life a bit more flexible by allowing a
 package to be excluded even if registered in the package chain. This can
 allow a project to easily prepare for a future package integration with a
 single flag until the primary build is ready to enable the new package. By
@@ -5900,7 +5900,7 @@ By default, this option is disabled with a value of <code class="docutils litera
 <p>Ideally, package configurations can utilize <a class="reference internal" href="#pkg-opt-needs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></span></a> to
 manage the order of processed packages. However, in the scenario where package
 dependencies result in a cyclic dependency, releng-tool will report an error
-since a known dependency order is require for a consistent build pipeline.</p>
+since a known dependency order is required for a consistent build pipeline.</p>
 <p>In situations where two or more packages do depend on each other, developers
 can utilize this pre-extraction flag to hint that packages should already be
 extracted before any other package attempts to configure/build. For example,
@@ -6705,7 +6705,7 @@ the following would be expected:</p>
 </pre></div>
 </div>
 <p>Verification is performed using the host system's <code class="docutils literal notranslate"><span class="pre">gpg</span></code>. For
-verification's to succeed, the system must already have the required
+verification to succeed, the system must already have the required
 public keys registered.</p>
 </section>
 <span id="document-guides/packages/pkg-type-script"></span><section id="script-package-default">
@@ -9669,8 +9669,6 @@ generating a formatted message</p></li>
 <p><span class="versionmodified changed">Changed in version 2.10: </span>Added support for <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">expand</span></code>.</p>
 </div>
 <p>Logs a (normal) message to the output stream with a trailing new line.</p>
-<p>The default output stream is standard output unless the runtime is
-configured in an API mode.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">log</span><span class="p">(</span><span class="s1">'this is a message'</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -13337,7 +13335,7 @@ alongside the releng-tool project:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>├── my-awesome-extension/
 │   ├── my_awesome_extension/
 │   │   ├── __init__.py
-│   │   └── MyAwesomePackageType.py
+│   │   └── mapt.py
 │   ├── LICENSE
 │   ├── README.md
 │   ...
@@ -13364,7 +13362,7 @@ definition will be created/used to handle various stages of a package.</p>
 <p class="admonition-title">Note</p>
 <p>All extension package types must be prefixed with <code class="docutils literal notranslate"><span class="pre">ext-</span></code>.</p>
 </div>
-<p>For <code class="docutils literal notranslate"><span class="pre">MyAwesomePackageType.py</span></code>, add the following contents:</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">mapt.py</span></code>, add the following contents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyAwesomePackageType</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">opts</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="s1">'TODO -- configure stage:'</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
@@ -13428,8 +13426,7 @@ a run:</p>
 <h6 aria-level="7">Implement the configuration stage<a class="headerlink" href="#implement-the-configuration-stage" title="Link to this heading">¶</a></h6>
 <p>With the extension being triggered at expected locations, we can now provide
 implementation for these hooks to trigger the required <code class="docutils literal notranslate"><span class="pre">prepare</span></code> and <code class="docutils literal notranslate"><span class="pre">build</span></code>
-scripts. The following steps will edit the existing
-<code class="docutils literal notranslate"><span class="pre">MyAwesomePackageType.py</span></code> file.</p>
+scripts. The following steps will edit the existing <code class="docutils literal notranslate"><span class="pre">mapt.py</span></code> file.</p>
 <p>First, add some utility calls for the upcoming implementation:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">releng_tool</span><span class="w"> </span><span class="kn">import</span> <span class="n">releng_execute</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">releng_tool</span><span class="w"> </span><span class="kn">import</span> <span class="n">releng_exists</span>
@@ -14088,7 +14085,7 @@ releng-tool
 <section id="support-for-xmake-package-types">
 <h5>Support for Xmake package types<a class="headerlink" href="#support-for-xmake-package-types" title="Link to this heading">¶</a></h5>
 <p>Introduction of the <a class="reference internal" href="#document-guides/packages/pkg-type-xmake"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">xmake</span></code> package type</span></a>
-for <a class="reference external" href="https://xmake.io/">Xmake</a>-based packages. This new package type allow a developer
+for <a class="reference external" href="https://xmake.io/">Xmake</a>-based packages. This new package type allows a developer
 to easily invoke Xmake calls at various stages without needing to invoke these
 tools inside a scripts package.</p>
 </section>
@@ -14664,7 +14661,7 @@ normalizing profile strings to be forwarded to project/package scripts.</p>
 <section id="support-flexible-visual-studio-developer-command-prompt-installs">
 <h5>Support flexible Visual Studio Developer Command Prompt installs<a class="headerlink" href="#support-flexible-visual-studio-developer-command-prompt-installs" title="Link to this heading">¶</a></h5>
 <p>For projects using the <a class="reference internal" href="#conf-vsdevcmd"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">vsdevcmd</span></code></span></a> option, it was not
-consistent to which Visual Studio installation was used based on how
+consistent which Visual Studio installation was used based on how
 releng-tool invoked <a class="reference external" href="https://github.com/microsoft/vswhere">Visual Studio Locator (vswhere)</a>. This release
 aims to be more consistent and flexible for the automatic selection by:</p>
 <ul class="simple">
@@ -14689,8 +14686,8 @@ package configuration to select a specific product type to use.</p>
 will now attempt to include package revision values where applicable. The
 version entry for packages have always used <a class="reference internal" href="#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a>
 (or fallback to <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a> if a version is not
-configured). However, the version/revision is sometimes be a branch and may
-not be helpful in identifying of what sources are used.</p>
+configured). However, the version/revision is sometimes a branch and may
+not be helpful in identifying what sources are used.</p>
 <p>For Git and Mercurial VCS types, the commit hash is now queried and included
 for package entries. For other VCS types, if the revision value does not match
 the configured version value, the revision value will now be included.</p>
@@ -14998,7 +14995,7 @@ modules. When a submodule was processed in previous versions, releng-tool
 would incorrectly determine the revision based on the most recent release of
 a target branch instead of the fixed revision tracked by the Git repository
 (unless a package defined an explicit revision to use).</p>
-<p>This releases corrects this by querying the specific revision in the Git
+<p>This release corrects this by querying the specific revision in the Git
 repository for the submodule path instead of incorrectly relying on a
 submodule configuration used for synchronization.</p>
 </section>
