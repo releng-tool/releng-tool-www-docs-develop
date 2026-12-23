@@ -2001,7 +2001,7 @@ cache file and re-download it from the configured site:</p>
 <section id="automatically-re-fetch-development-branches">
 <h5>Automatically re-fetch development branches<a class="headerlink" href="#automatically-re-fetch-development-branches" title="Link to this heading">¶</a></h5>
 <p>When operating in <a class="reference internal" href="#document-guides/development-mode"><span class="doc std std-doc">development mode</span></a> where a
-package has a development-specific source based off a branch, it may be
+package has a development-specific source based on a branch, it may be
 preferred to always ensure the most recent sources are fetched. For
 example, consider <code class="docutils literal notranslate"><span class="pre">libfoo</span></code> with a development revision <code class="docutils literal notranslate"><span class="pre">main</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'git+git@example.com:base/libfoo.git'</span>
@@ -3302,7 +3302,7 @@ definition.</p>
 <p>A transform for cache extension interpreting. This is an advanced
 configuration and is not recommended for use except for special use cases
 outlined below.</p>
-<p>When releng-tool fetches assets from remote sites, the site value can used
+<p>When releng-tool fetches assets from remote sites, the site value can be used
 to determine the resulting filename of a cached asset. For example,
 downloading an asset from <code class="docutils literal notranslate"><span class="pre">https://example.org/my-file.tgz</span></code>, the locally
 downloaded file will result in a <code class="docutils literal notranslate"><span class="pre">.tgz</span></code> extension. However, not all defined
@@ -3568,7 +3568,7 @@ was started from within a Visual Studio Developer Command Prompt.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>The version of which Visual Studio application it used is determined with
+<p>The version of which Visual Studio application is used is determined with
 the help of <a class="reference external" href="https://github.com/microsoft/vswhere">Visual Studio Locator</a> (vswhere). By default, the
 newest version of Visual Studio and the most recent installed version is
 used (assuming the installation includes a <code class="docutils literal notranslate"><span class="pre">VsDevCmd.bat</span></code> script).</p>
@@ -5394,7 +5394,7 @@ clean state.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_DEVMODE_IGNORE_CACHE</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
-<p>By default, this option is not defined and results can vary based off the site
+<p>By default, this option is not defined and results can vary based on the site
 type being fetched. In most cases, fetch operations will treat the default case
 of this option as disabled (<code class="docutils literal notranslate"><span class="pre">False</span></code>). DVCS site types may elect to enable this
 option by default (<code class="docutils literal notranslate"><span class="pre">True</span></code>) if the target revision is a branch.</p>
@@ -5928,14 +5928,13 @@ prefix value.</p>
 <p>Specifies a revision value for a package. When a package fetches content
 using source management tools, the revision value is used to determine
 which sources should be acquired (e.g. a tag). If a revision is not
-defined package, a package will use the configured
-<a class="reference internal" href="#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a>.</p>
+defined, a package will use the configured <a class="reference internal" href="#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="s1">'libfoo-v2.1'</span>
 </pre></div>
 </div>
 <p>For users planning to take advantage of
 <a class="reference internal" href="#document-guides/development-mode"><span class="doc std std-doc">development mode</span></a> capabilities, multiple
-revisions can be configured based off the mode:</p>
+revisions can be configured based on the mode:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_REVISION</span> <span class="o">=</span> <span class="p">{</span>
     <span class="n">DEFAULT_REVISION</span><span class="p">:</span> <span class="s1">'libfoo-v2.1'</span><span class="p">,</span>
     <span class="s1">'develop'</span><span class="p">:</span> <span class="s1">'main'</span><span class="p">,</span>
@@ -5993,7 +5992,7 @@ set the VCS type.</p>
 </div>
 <p>Explicitly sets the version control system type to use when acquiring
 sources. releng-tool attempts to automatically determine the VCS type of
-a package based off a <a class="reference internal" href="#pkg-opt-site"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></span></a> value. In some
+a package based on a <a class="reference internal" href="#pkg-opt-site"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_SITE</span></code></span></a> value. In some
 scenarios, a site value may be unable to specify a desired prefix/postfix.
 A developer can instead explicitly set the VCS type to be used no matter
 what the site value is configured as.</p>
@@ -6020,7 +6019,7 @@ what the site value is configured as.</p>
 type, the extension type can be set in this option.</p>
 <p>For users planning to take advantage of
 <a class="reference internal" href="#document-guides/development-mode"><span class="doc std std-doc">development mode</span></a> capabilities with mode-specific
-sites, users can provide an explicit VCS type based off a configured mode:</p>
+sites, users can provide an explicit VCS type based on a configured mode:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_VCS_TYPE</span> <span class="o">=</span> <span class="p">{</span>
     <span class="n">DEFAULT_REVISION</span><span class="p">:</span> <span class="s1">'git'</span><span class="p">,</span>
     <span class="s1">'legacy'</span><span class="p">:</span> <span class="s1">'cvs'</span><span class="p">,</span>
@@ -6612,7 +6611,7 @@ unexpected asset was downloaded.</p>
 <li><p>Any URL-based site asset have a hash entry defined for the asset (to ensure
 the package sources are not corrupted or have been unexpectedly replaced).</p></li>
 <li><p>A hash entry should exist for license files (additional sanity check if a
-package's license has change).</p></li>
+package's license has changed).</p></li>
 </ul>
 <p>To create a hash file for a package, add a <code class="docutils literal notranslate"><span class="pre">&lt;my-package&gt;.hash</span></code> file
 inside the package's directory. For example, for a <code class="docutils literal notranslate"><span class="pre">libfoo</span></code> package, the
@@ -6639,7 +6638,7 @@ sha1 602effb4893c7504ffee8a8efcd265d86cd21609 LICENSE
 <p>Comments are permitted in the file. Lines leading with a <code class="docutils literal notranslate"><span class="pre">#</span></code> character or
 inlined leading <code class="docutils literal notranslate"><span class="pre">#</span></code> character after a whitespace character will be ignored.</p>
 <p>Supported hash types will vary on the Python interpreter <a class="footnote-reference brackets" href="#hashlib" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> used.
-Typically, this include FIPS secure hash algorithms (e.g. <code class="docutils literal notranslate"><span class="pre">sha1</span></code>,
+Typically, this includes FIPS secure hash algorithms (e.g. <code class="docutils literal notranslate"><span class="pre">sha1</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sha224</span></code>, <code class="docutils literal notranslate"><span class="pre">sha256</span></code>, <code class="docutils literal notranslate"><span class="pre">sha384</span></code> and <code class="docutils literal notranslate"><span class="pre">sha512</span></code>) as well as (but not
 recommended) RSA'S MD5 algorithm. For hash algorithms requiring a key length,
 a user can define a hash entry using the format <code class="docutils literal notranslate"><span class="pre">&lt;hash-type&gt;:&lt;key-length&gt;</span></code>.
@@ -7279,7 +7278,7 @@ the installation event. This field is optional.</p>
 <p><span class="versionmodified changed">Changed in version 4.1: </span>releng-tool now populates <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code>.</p>
 </div>
 <div class="versionchanged">
-<p><span class="versionmodified changed">Changed in version 4.2: </span>releng-tool default enables <code class="docutils literal notranslate"><span class="pre">CMAKE_EXPORT_COMPILE_COMMANDS</span></code>.</p>
+<p><span class="versionmodified changed">Changed in version 4.2: </span>releng-tool now default enables <code class="docutils literal notranslate"><span class="pre">CMAKE_EXPORT_COMPILE_COMMANDS</span></code>.</p>
 </div>
 <p>A CMake package provides support for processing a <a class="reference external" href="https://cmake.org/">CMake</a> supported
 module.</p>
@@ -11748,7 +11747,7 @@ pristine state or avoid unnecessary fetches/rebuilds.</p>
 <li><p><a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a></p></li>
 </ul>
 <p>The list is ordered by how much cleaning is performed.</p>
-<p>Cleaning operations will remove files based off the configured root and output
+<p>Cleaning operations will remove files based on the configured root and output
 directory. If an output directory is provided (i.e. <code class="docutils literal notranslate"><span class="pre">--out-dir</span> <span class="pre">&lt;dir&gt;</span></code>)
 during a clean event, select folders inside this directory will be removed
 instead of the output directory (if any) found in the root directory.</p>
@@ -12030,7 +12029,7 @@ an environment is configured to use the <code class="docutils literal notranslat
 </pre></div>
 </div>
 <p>This package would use the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch instead.</p>
-<p>Projects can also target specific sites based off the development mode. This
+<p>Projects can also target specific sites based on the development mode. This
 can be useful if a package uses a built archive for a stable release, but
 having development sources fetched from a repository. For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="p">{</span>
@@ -12530,7 +12529,7 @@ releng-tool run:</p>
 This is to help packages find dependencies using find operations using
 <a class="reference external" href="https://cmake.org/cmake/help/latest/command/find_package.html#config-mode-search-procedure">&quot;Config&quot; mode</a>.</p>
 <p>While the use of this configuration should work for most scenarios, it may
-be problematic for project's using CMake toolchain definitions with
+be problematic for projects using CMake toolchain definitions with
 cross-compiling considerations. For example, a toolchain configuration may setup
 <a class="reference external" href="https://cmake.org/cmake/help/latest/variable/CMAKE_FIND_ROOT_PATH_MODE_PROGRAM.html"><code class="docutils literal notranslate"><span class="pre">CMAKE_FIND_ROOT_PATH_MODE_PROGRAM</span></code></a> to not
 be <code class="docutils literal notranslate"><span class="pre">NEVER</span></code>. In turn, if a package is aimed to be cross-compiled and find
@@ -12657,7 +12656,7 @@ a new fetch of sources for a development-configured revision. However, if a
 remote is not available during a rebuild event, the process will fail since
 the package cannot be re-fetched from the configured site. To help a builder
 hint that using the cache is fine for an invoke, this quirk can be provided to
-avoid any re-fetch attempt. For example, using the command line::</p>
+avoid any re-fetch attempt. For example, using the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">disable_devmode_ignore_cache</span>
 </pre></div>
 </div>
@@ -14706,7 +14705,7 @@ well as printing out each environment variable used for the process executions.<
 Studio Developer Command Prompt (<code class="docutils literal notranslate"><span class="pre">VsDevCmd.bat</span></code>) variables into the
 releng-tool process, this implementation relies on
 <a class="reference external" href="https://github.com/microsoft/vswhere">Visual Studio Locator (vswhere)</a> to find which version of Visual
-Studios to use. While finding the tooling works for most installations,
+Studio to use. While finding the tooling works for most installations,
 environments that rely on Visual Studio Build Tools may fail to inject since
 it is not a product type that is automatically included in a search.</p>
 <p>This latest release of releng-tool now forces the inclusion of all product
@@ -15206,7 +15205,7 @@ time-consuming.</p>
 even if a package has already completed stages before. Specifically, when
 running with a <a class="reference internal" href="#action-punch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">punch</span></code></span></a> action, a releng-tool run will
 operate very similar as if the action was not set. However, if a package
-has already be configured, built or installed; these actions will be
+has already been configured, built or installed; these actions will be
 performed again in the same manner as if a user invoked
 <a class="reference internal" href="#action-pkg-reconfigure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;package&gt;-reconfigure</span></code></span></a>,
 <a class="reference internal" href="#action-pkg-rebuild"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;package&gt;-rebuild</span></code></span></a> or
@@ -15409,7 +15408,7 @@ documents should be compliant with the specification.</p>
 <section id="support-for-meson-package-types">
 <h5>Support for Meson package types<a class="headerlink" href="#support-for-meson-package-types" title="Link to this heading">¶</a></h5>
 <p>Introduction of the <code class="docutils literal notranslate"><span class="pre">meson</span></code> package type. This new package type allows a
-developer to easily invoke Meson targets at various stages, without needing
+developer to easily invoke Meson targets at various stages, without needing to
 invoke these tools inside a scripts package.</p>
 </section>
 <section id="accept-module-specific-local-sources-using">
@@ -15580,7 +15579,7 @@ registered in the project's configuration script. See the
 for more details.</p>
 <p><s>Note that releng-tool will not generate a warning if the license value
 <code class="docutils literal notranslate"><span class="pre">Proprietary</span></code> is provided.</s> <br />
-<strong>Edit</strong>: As of v1.1+, we no longer a <code class="docutils literal notranslate"><span class="pre">Proprietary</span></code> marking; use a
+<strong>Edit</strong>: As of v1.1+, we no longer accept a <code class="docutils literal notranslate"><span class="pre">Proprietary</span></code> marking; use a
 <a class="reference external" href="https://spdx.github.io/spdx-spec/v2.3/other-licensing-information-detected/">license identifier field</a> instead.</p>
 </section>
 <section id="new-environment-script-variables">
@@ -15695,7 +15694,7 @@ package definition:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">LIBFOO</span></code> package would normally fetch an archive folder based off the
+<p>The <code class="docutils literal notranslate"><span class="pre">LIBFOO</span></code> package would normally fetch an archive folder based on the
 configured version value. When operating in a <code class="docutils literal notranslate"><span class="pre">test</span></code> development mode, sources
 for <code class="docutils literal notranslate"><span class="pre">LIBFOO</span></code> will now be fetched from the provided Git repository using the
 <code class="docutils literal notranslate"><span class="pre">main</span></code> branch.</p>
@@ -16050,7 +16049,7 @@ the following could be used:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'rsync+anonymous@192.51.100.4:~/project'</span>
 </pre></div>
 </div>
-<p>What specific source paths are support will vary based off the host's
+<p>What specific source paths are support will vary based on the host's
 installed <code class="docutils literal notranslate"><span class="pre">rsync</span></code> tool.</p>
 </section>
 <section id="remove-the-requirement-for-a-package-version-configuration">
@@ -16664,7 +16663,7 @@ package's build directory with the cached revision instead of the remote
 revision</p></li>
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_SUBMODULES</span></code> for package Git-specific configurations</p></li>
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code> helper script function</p></li>
-<li><p>Introduce statistic tracking (stage durations) which generate to into the
+<li><p>Introduce statistic tracking (stage durations) which generate into the
 output folder after execution</p></li>
 <li><p>Introduce support for package-specific distclean</p></li>
 <li><p>Introduce support for package-specific license processing</p></li>

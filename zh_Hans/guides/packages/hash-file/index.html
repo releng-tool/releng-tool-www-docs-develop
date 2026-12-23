@@ -444,7 +444,7 @@ unexpected asset was downloaded.</p>
 <li><p>Any URL-based site asset have a hash entry defined for the asset (to ensure
 the package sources are not corrupted or have been unexpectedly replaced).</p></li>
 <li><p>A hash entry should exist for license files (additional sanity check if a
-package's license has change).</p></li>
+package's license has changed).</p></li>
 </ul>
 <p>To create a hash file for a package, add a <code class="docutils literal notranslate"><span class="pre">&lt;my-package&gt;.hash</span></code> file
 inside the package's directory. For example, for a <code class="docutils literal notranslate"><span class="pre">libfoo</span></code> package, the
@@ -471,7 +471,7 @@ sha1 602effb4893c7504ffee8a8efcd265d86cd21609 LICENSE
 <p>Comments are permitted in the file. Lines leading with a <code class="docutils literal notranslate"><span class="pre">#</span></code> character or
 inlined leading <code class="docutils literal notranslate"><span class="pre">#</span></code> character after a whitespace character will be ignored.</p>
 <p>Supported hash types will vary on the Python interpreter <a class="footnote-reference brackets" href="#hashlib" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> used.
-Typically, this include FIPS secure hash algorithms (e.g. <code class="docutils literal notranslate"><span class="pre">sha1</span></code>,
+Typically, this includes FIPS secure hash algorithms (e.g. <code class="docutils literal notranslate"><span class="pre">sha1</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sha224</span></code>, <code class="docutils literal notranslate"><span class="pre">sha256</span></code>, <code class="docutils literal notranslate"><span class="pre">sha384</span></code> and <code class="docutils literal notranslate"><span class="pre">sha512</span></code>) as well as (but not
 recommended) RSA'S MD5 algorithm. For hash algorithms requiring a key length,
 a user can define a hash entry using the format <code class="docutils literal notranslate"><span class="pre">&lt;hash-type&gt;:&lt;key-length&gt;</span></code>.
