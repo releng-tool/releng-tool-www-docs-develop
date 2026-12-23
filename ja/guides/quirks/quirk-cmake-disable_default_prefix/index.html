@@ -433,9 +433,9 @@ This is to help packages find dependencies using find operations using
 <a class="reference external" href="https://cmake.org/cmake/help/latest/command/find_package.html#config-mode-search-procedure">&quot;Config&quot; mode</a>.</p>
 <p>While the use of this configuration should work for most scenarios, it may
 be problematic for projects using CMake toolchain definitions with
-cross-compiling considerations. For example, a toolchain configuration may setup
-<a class="reference external" href="https://cmake.org/cmake/help/latest/variable/CMAKE_FIND_ROOT_PATH_MODE_PROGRAM.html"><code class="docutils literal notranslate"><span class="pre">CMAKE_FIND_ROOT_PATH_MODE_PROGRAM</span></code></a> to not
-be <code class="docutils literal notranslate"><span class="pre">NEVER</span></code>. In turn, if a package is aimed to be cross-compiled and find
+cross-compiling considerations. For example, a toolchain configuration may set
+up <a class="reference external" href="https://cmake.org/cmake/help/latest/variable/CMAKE_FIND_ROOT_PATH_MODE_PROGRAM.html"><code class="docutils literal notranslate"><span class="pre">CMAKE_FIND_ROOT_PATH_MODE_PROGRAM</span></code></a> to
+not be <code class="docutils literal notranslate"><span class="pre">NEVER</span></code>. In turn, if a package is aimed to be cross-compiled and find
 operations are performed for executables, the CMake project may find staging
 executables that cannot run on the host system.</p>
 <p>One workaround for a package is to override/unset the <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code>
