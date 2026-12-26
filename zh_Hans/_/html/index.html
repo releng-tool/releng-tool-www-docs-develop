@@ -362,7 +362,7 @@
     <hr class="injected-sidebar-tree-spacer" />
     <div class="injected-sidebar-extras">
         <a class="reference" href="releng-tool.pdf">🗎 PDF</a>
-        <a class="reference" href="_/">🗏 Full Page</a>
+        <a class="reference" href="_/html/">🗏 Full HTML</a>
     </div>
 
     <hr class="injected-sidebar-tree-spacer" />
@@ -633,18 +633,11 @@ invoke the following commands:</p>
 </div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">OS X</label><div class="tab-content docutils">
-<p>From a terminal, invoke the following commands if using <code class="docutils literal notranslate"><span class="pre">pipx</span></code>:</p>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">macOS</label><div class="tab-content docutils">
+<p>From a terminal, invoke the following commands:</p>
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>brew<span class="w"> </span>install<span class="w"> </span>pipx
 <span class="gp">$ </span>pipx<span class="w"> </span>ensurepath
 <span class="gp">$ </span>pipx<span class="w"> </span>install<span class="w"> </span>releng-tool
-<span class="gp">$ </span>releng-tool<span class="w"> </span>--version
-<span class="go">releng-tool &lt;version&gt;</span>
-</pre></div>
-</div>
-<p>Or, if using <code class="docutils literal notranslate"><span class="pre">pip</span></code>:</p>
-<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>easy_install<span class="w"> </span>pip
-<span class="gp">$ </span>sudo<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>releng-tool
 <span class="gp">$ </span>releng-tool<span class="w"> </span>--version
 <span class="go">releng-tool &lt;version&gt;</span>
 </pre></div>
@@ -789,7 +782,7 @@ of creating release artifacts for a project.</p>
 <p>releng-tool is built on Python. Package configurations, scripts, etc. are
 Python-compatible scripts, which releng-tool accepts for processing
 configuration files and invoking other tools on a host system. While
-releng-tool supports running on various host systems (e.g. Linux, OS X,
+releng-tool supports running on various host systems (e.g. Linux, macOS,
 Windows, etc.), this guide will primarily show examples following a
 POSIX-styled file system.</p>
 <section id="running-releng-tool">
@@ -855,10 +848,10 @@ the <code class="docutils literal notranslate"><span class="pre">--help</span></
 <div class="toctree-wrapper compound">
 <span id="document-getting-started/prelude"></span><section id="prelude">
 <h4>Prelude<a class="headerlink" href="#prelude" title="Link to this heading">¶</a></h4>
-<p>A releng-tool project can define multiple packages, each can be based on
-different languages, configured to use custom toolchains and more. Every
+<p>A releng-tool project can define multiple packages, each of which can be based
+on different languages, configured to use custom toolchains and more. Every
 package has multiple stages (such as fetching, configuring, building, etc.)
-which can help contribute to a target sysroot. Once all packages are
+that help contribute to a target sysroot. Once all packages are
 processed, the target sysroot can be packaged for distribution.</p>
 <p>The following outlines the common directory/file locations for a releng-tool
 project:</p>
@@ -1028,9 +1021,9 @@ application created will be run on the host system to show the results of
 a build. Typically, a project would configure/use toolchains to build
 projects to ensure the resulting files can run on a desired target.</p>
 </div>
-<p>This tutorial shows an example creating a <a class="reference external" href="https://www.libsdl.org/">Simple DirectMedia Layer</a>
+<p>This tutorial shows an example of creating a <a class="reference external" href="https://www.libsdl.org/">Simple DirectMedia Layer</a>
 (SDL) sample project, utilizing CMake, which can be built on various
-platforms (Linux, OS X or Windows). Users of this tutorial can use any
+platforms (Linux, macOS or Windows). Users of this tutorial can use any
 platform they desire (commands may vary).</p>
 <section id="preparing">
 <h6>Preparing<a class="headerlink" href="#preparing" title="Link to this heading">¶</a></h6>
@@ -1434,24 +1427,24 @@ ready to be built. While in the <code class="docutils literal notranslate"><span
 <h6>Testing<a class="headerlink" href="#testing" title="Link to this heading">¶</a></h6>
 <p>With the project built, we will run the recently created SDL application
 to verify our initial releng-tool project definitions. With Linux or
-OS X, navigate to the target directory's bin path and invoke the created
+macOS, navigate to the target directory's bin path and invoke the created
 sample application:</p>
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>output/target/usr/bin
 <span class="gp">$ </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>../lib<span class="w"> </span>./sample
 </pre></div>
 </div>
 <p>With Windows, users can navigate to <code class="docutils literal notranslate"><span class="pre">output/target/bin</span></code> using the file
-explorer and click-open the <code class="docutils literal notranslate"><span class="pre">sample.exe</span></code> executable.</p>
+explorer and double-click the <code class="docutils literal notranslate"><span class="pre">sample.exe</span></code> executable.</p>
 <p>In all cases, a window should be presented with the releng-tool logo:</p>
 <p><img alt="Sample Linux" src="_images/sdl-sample-linux.png" />
-<img alt="Sample OS X" src="_images/sdl-sample-osx.png" />
+<img alt="Sample macOS" src="_images/sdl-sample-osx.png" />
 <img alt="Sample Windows" src="_images/sdl-sample-win32.png" /></p>
 <p>This concludes this tutorial.</p>
 </section>
 </section>
 <span id="document-getting-started/tutorial-toolchain"></span><section id="tutorial-a-toolchain-example">
 <h5>Tutorial &quot;A toolchain example&quot;<a class="headerlink" href="#tutorial-a-toolchain-example" title="Link to this heading">¶</a></h5>
-<p>This tutorial shows an example creating an application using a
+<p>This tutorial shows an example of creating an application using a
 pre-built toolchain. In this example, we will use a pre-built toolchain
 which (in theory) has been used to prepare a Linux image for an embedded
 device. With the same toolchain, we can define a releng-tool project that
@@ -2677,7 +2670,7 @@ environment variables.</p>
 been made.</p></li>
 <li><p>If an explicit fetch request is made (<a class="reference internal" href="#action-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fetch</span></code></span></a> or
 <a class="reference internal" href="#action-pkg-fetch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-fetch</span></code></span></a>), any packages which cache to a file
-will have their cache files deleted to be re-fetched.</p></li>
+will have their cache files deleted before being re-fetched.</p></li>
 </ul>
 <p>See also <a class="reference internal" href="#env-releng-force"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RELENG_FORCE</span></code></span></a>.</p>
 </section>
@@ -3167,7 +3160,7 @@ exists for a package, its provided revision value will be used as if
 <a class="reference internal" href="#pkg-opt-version"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VERSION</span></code></span></a> or <a class="reference internal" href="#pkg-opt-revision"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_REVISION</span></code></span></a>)
 takes precedence over revision values defined by this configuration option.</p></li>
 <li><p>If this option is used and a revision is not defined for a package, packages
-will use their standard way to resolving a revision.</p></li>
+will use their standard way of resolving a revision.</p></li>
 </ul>
 </section>
 <section id="conf-sbom-format">
@@ -4660,7 +4653,7 @@ for a moment after printing this information can set this variable.</p>
 </div>
 </div>
 <p>This is to help users perform active inspections of used revisions, allowing
-easy active log reading before packages may trigger extensive log messages.
+easier log inspection before packages may trigger extensive log messages.
 Execution is delayed ten (10) seconds.</p>
 </section>
 <section id="env-releng-dl-dir">
@@ -5113,13 +5106,6 @@ Outlining the license of a package is suggested for users who wish to build a
 software bill of materials (SBOM) document or provide a helpful hint to other
 developers applicable licenses for a given package.
 It is recommended to use <a class="reference external" href="https://spdx.org/licenses/">SPDX registered licenses</a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">'GPL-2.0-only'</span><span class="p">,</span>
-    <span class="s1">'MIT'</span><span class="p">,</span>
-<span class="p">]</span>
-</pre></div>
-</div>
-<p>Or:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="s1">'GPL-2.0-or-later WITH Bison-exception-2.2'</span>
 </pre></div>
 </div>
@@ -5127,21 +5113,27 @@ It is recommended to use <a class="reference external" href="https://spdx.org/li
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="s1">'LicenseRef-MyCompanyLicense'</span>
 </pre></div>
 </div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'GPL-2.0-only'</span><span class="p">,</span>
+    <span class="s1">'MIT'</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+</div>
 <p>See also <a class="reference internal" href="#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a>.</p>
 </section>
 <section id="pkg-opt-license-files">
 <span id="libfoo-license-files"></span><h5><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code><a class="headerlink" href="#pkg-opt-license-files" title="Link to this heading">¶</a></h5>
 <p>A string or list of strings identifying the license files found inside the
-package sources which typically would match up to the defined <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code>
-entries (respectively).</p>
+package sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'LICENSE'</span>
+</pre></div>
+</div>
+<p>Or:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s1">'LICENSE.GPLv2'</span><span class="p">,</span>
     <span class="s1">'LICENSE.MIT'</span><span class="p">,</span>
 <span class="p">]</span>
-</pre></div>
-</div>
-<p>Or:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'LICENSE'</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#pkg-opt-license"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></span></a>.</p>
@@ -5493,7 +5485,7 @@ software bill of materials (SBOM).</p>
 <p>Specifies a filename extension for the package. A package may be cached inside
 the download directory to be used when the extraction phase is invoked.
 releng-tool attempts to determine the most ideal extension for this cache file;
-however some cases the detected extension may be incorrect. To deal with this
+however in some cases the detected extension may be incorrect. To deal with this
 situation, a developer can explicitly specify the extension value using this
 option.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_EXTENSION</span> <span class="o">=</span> <span class="s1">'tgz'</span>
@@ -5819,7 +5811,7 @@ package the releng-tool project defines.</p>
 <p>Limitations exist when using the <code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code> option. Since
 releng-tool will not be used to extract a package's archive (if any), hash
 entries for files found inside the archive cannot be checked against. If
-any files other than the archive itself is listed, releng-tool will stop
+any files other than the archive itself are listed, releng-tool will stop
 processing due to a hash check failure. In addition, since releng-tool does
 not have the extracted contents of an archive, it is unable to acquire a
 copy of the project's license file. Specifying <code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code> for
@@ -6167,7 +6159,7 @@ variables available for use. Developers may also be interested in using a
 <h4>Package post-processing<a class="headerlink" href="#package-post-processing" title="Link to this heading">¶</a></h4>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This page is about package-specific post-processing. If looking for
+<p>This section is about package-specific post-processing. If looking for
 post-processing support for an entire project, see
 <a class="reference internal" href="#document-guides/post-processing"><span class="doc std std-doc">project post-processing</span></a>.</p>
 </div>
@@ -9151,7 +9143,7 @@ their options.</p>
 <p>Specifies whether the Waf package should skip an attempt to invoke the
 install command. Ideally, projects can support an install invoke to help
 install files into a target (or staging) environment. Not all Waf projects
-may support an install stage, or there can be cases where installation stage
+may support an install stage, or there can be cases where the installation stage
 for a package to fail due to issues with some host environments. A developer
 can specify this no-install flag to skip a Waf-driven install request and
 manage installation actions through other means (such as post-processing).
@@ -9497,7 +9489,8 @@ is not recommended to use these options.</p>
 <section id="pkg-opt-dependencies">
 <span id="libfoo-dependencies"></span><h5><code class="docutils literal notranslate"><span class="pre">LIBFOO_DEPENDENCIES</span></code><a class="headerlink" href="#pkg-opt-dependencies" title="Link to this heading">¶</a></h5>
 <div class="deprecated">
-<p><span class="versionmodified deprecated">Deprecated since version 1.3: </span>Packages should use <a class="reference internal" href="#pkg-opt-needs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></span></a> instead.</p>
+<p><span class="versionmodified deprecated">Deprecated since version 1.3: </span>Packages should switch to using <a class="reference internal" href="#pkg-opt-needs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_NEEDS</span></code></span></a> instead. This
+option is planned to be removed after a 4.4 release.</p>
 </div>
 <p>List of package dependencies a given project has. If a project depends on
 another package, the package name should be listed in this option. This ensures
@@ -9530,7 +9523,7 @@ support for a specific package, see
 <div class="admonition-prospect admonition">
 <p class="admonition-title">Prospect</p>
 <p>At this time, releng-tool supports only post-build scripts. It is planned to
-introduced support for some image-related helpers (i.e. package helpers).
+introduce support for some image-related helpers (i.e. package helpers).
 This may introduce a reserved <code class="docutils literal notranslate"><span class="pre">releng-tool-post-image.rt</span></code> script in
 future releases.</p>
 </div>
@@ -10299,7 +10292,7 @@ for this run.</p>
 <p><span class="versionmodified added">Added in version 2.10.</span></p>
 </div>
 <p>Allows a caller to determine whether or not the instance is actively
-configured with debug messaging. This allow a caller to have the option to
+configured with debug messaging. This allows a caller to have the option to
 decide whether or not it needs to prepare a message for a <code class="docutils literal notranslate"><span class="pre">debug</span></code> call,
 if the message to be built may incur a performance cost.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_is_debug_mode</span><span class="p">():</span>
@@ -10324,9 +10317,9 @@ if the message to be built may incur a performance cost.</p>
 <p><span class="versionmodified added">Added in version 2.10.</span></p>
 </div>
 <p>Allows a caller to determine whether or not the instance is actively
-configured with verbose messaging. This allow a caller to have the option to
-decide whether or not it needs to prepare a message for a <code class="docutils literal notranslate"><span class="pre">verbose</span></code> call,
-if the message to be built may include a performance cost.</p>
+configured with verbose messaging. This allows a caller to have the option
+to decide whether or not it needs to prepare a message for a <code class="docutils literal notranslate"><span class="pre">verbose</span></code>
+call, if the message to be built may include a performance cost.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">releng_is_verbose_mode</span><span class="p">():</span>
     <span class="n">msg</span> <span class="o">=</span> <span class="n">generate_info</span><span class="p">()</span>
     <span class="n">verbose</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
@@ -11246,7 +11239,7 @@ example, import a specific function:</p>
 possibility of having multiple licenses associated with them. Each project
 may vary: some may have only proprietary sources and may not care about
 tracking this information, some may only use open source software and
-require to populate license information for a final package, or a mix.</p>
+require populating license information for a final package, or a mix.</p>
 <p>When license information is populated for a project, each project's license
 information (<a class="reference internal" href="#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a>) will be
 populated into a single license document. If a developer defines the
@@ -11282,10 +11275,10 @@ generated license document(s) when preparing final archives/packages.</p>
 <h4>Parallel builds<a class="headerlink" href="#parallel-builds" title="Link to this heading">¶</a></h4>
 <p>A stage for a package (such as a build stage) can take advantage of multiple
 cores to perform the step. By default, releng-tool will attempt to run as many
-jobs for a stage equal to the amount of logical cores on the host system. The
-amount of jobs available for a stage can be configured using the
+jobs for a stage equal to the number of logical cores on the host system. The
+number of jobs available for a stage can be configured using the
 <a class="reference internal" href="#arg-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--jobs</span></code></span></a> argument. For example, if a user wishes to override the
-amount of jobs attempted for stages to two jobs, the following can be used:</p>
+number of jobs attempted for stages to two jobs, the following can be used:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>--jobs<span class="w"> </span><span class="m">2</span>
 </pre></div>
 </div>
@@ -11295,7 +11288,7 @@ For example, to use one less job than normally used:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>--jobs<span class="w"> </span>-1
 </pre></div>
 </div>
-<p>Note that a developer may adjust the amount of jobs allowed for a specific
+<p>Note that a developer may adjust the number of jobs allowed for a specific
 package if a package cannot support parallel processing using the
 <a class="reference internal" href="#pkg-opt-fixed-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_FIXED_JOBS</span></code></span></a> or
 <a class="reference internal" href="#pkg-opt-max-jobs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_MAX_JOBS</span></code></span></a> package options.</p>
@@ -11484,7 +11477,7 @@ releng-tool will utilize these revisions for these packages. The <code class="do
 will use its existing revision in the package definition.</p>
 <p>This can be demonstrated in a shell as follows:</p>
 <div class="tab-set docutils">
-<input checked="True" class="tab-input" id="tab-set--26-input--1" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--1">Linux/OS X</label><div class="tab-content docutils">
+<input checked="True" class="tab-input" id="tab-set--26-input--1" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--1">Linux/macOS</label><div class="tab-content docutils">
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">LIBA_FORCE_REVISION</span><span class="o">=</span>v2.3.4
 <span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">MY_APP_FORCE_REVISION</span><span class="o">=</span>feature/new-stuff
 <span class="gp">$ </span>releng-tool
@@ -12119,7 +12112,7 @@ extraction and patching stages in order to prevent undesired manipulation
 of developer-prepared sources. Another consideration to note is the use
 of clean operators while in local-sources mode. Continuing with the above
 example, if a user invokes <code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">liba-clean</span></code>, the operation will
-not remove the <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/../liba</span></code> folder. Responsibility to managing a
+not remove the <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/../liba</span></code> folder. Responsibility for managing a
 clean <code class="docutils literal notranslate"><span class="pre">liba</span></code> package will be left with the user.</p>
 <p>To enable local-sources mode, invoking <code class="docutils literal notranslate"><span class="pre">releng-tool</span></code> with the
 <code class="docutils literal notranslate"><span class="pre">--local-sources</span></code> (or <code class="docutils literal notranslate"><span class="pre">-L</span></code>) argument will enable the mode. Future calls to
@@ -12324,7 +12317,7 @@ equivalent:</p>
 <p><span class="versionmodified added">Added in version 3.1.</span></p>
 </div>
 <p>Developers can configure projects to run in a network isolation mode for
-non-fetch stages. This helps promote the use of using only fetch-related
+non-fetch stages. This helps promote using only fetch-related
 stages to acquire remote sources, and help support capabilities such as
 <a class="reference internal" href="#document-guides/tips/offline-builds"><span class="doc std std-doc">offline builds</span></a>.</p>
 <p>When this feature is enabled, proxy-related environment variables are
@@ -12364,8 +12357,8 @@ restricted.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 4.4.</span></p>
 </div>
-<p>The releng-tool application provides the ability to query for information about
-a configured state. Query requests can be used to fetch for information such
+<p>The releng-tool application provides the ability to query information about
+a configured state. Query requests can be used to fetch information such
 as output directories for a project or a specific package.</p>
 <p>A user can output all queryable information using:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query
@@ -12543,7 +12536,7 @@ option to use a default/unset value:</p>
 </pre></div>
 </div>
 <p>However, if multiple packages are a concern for a project, developers may
-utilizes this quirk to disable this feature. The feature can be disabled using
+utilize this quirk to disable this feature. The feature can be disabled using
 the <code class="docutils literal notranslate"><span class="pre">releng.cmake.disable_default_prefix</span></code> quirk using the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">cmake</span><span class="o">.</span><span class="n">disable_default_prefix</span>
 </pre></div>
@@ -12805,7 +12798,7 @@ attempt to acquire these sources by only pulling applicable revision
 references needed for a build (i.e. &quot;quick fetching&quot;, in the context of
 releng-tool). For example, if a project defines a Git tag to fetch, only
 the <code class="docutils literal notranslate"><span class="pre">refs/tags/&lt;tag&gt;</span></code> reference will be fetched.</p>
-<p>If a user does not want to utilizing quick-fetching for Git packages, this
+<p>If a user does not want to utilize quick-fetching for Git packages, this
 can be disabled by using the <code class="docutils literal notranslate"><span class="pre">releng.git.no_quick_fetch</span></code> quirk. For example,
 using the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">git</span><span class="o">.</span><span class="n">no_quick_fetch</span>
@@ -12872,7 +12865,7 @@ using the command line:</p>
 <p>For projects that configure extensions, if an extension fails to load (either
 missing or a bad extension definition), the releng-tool process will stop with
 an error.</p>
-<p>If a user wants to ignore the failed loading of extension for a given run,
+<p>If a user wants to ignore the failed loading of extensions for a given run,
 they may do so by configuring the <code class="docutils literal notranslate"><span class="pre">releng.ignore_failed_extensions</span></code> quirk.
 For example, using the command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">releng</span><span class="o">-</span><span class="n">tool</span> <span class="o">--</span><span class="n">quirk</span> <span class="n">releng</span><span class="o">.</span><span class="n">ignore_failed_extensions</span>
@@ -13095,7 +13088,7 @@ architecture configuration, this feature can be disabled using the quirk
 <p>releng-tool will default generate Xmake dependency folders for configured
 modes. This involves detecting available targets of a package, along with
 knowing the mode, to generate these folders. This is performed since in
-some environment (e.g. OS X), it has been observed that dependencies may
+some environments (e.g. macOS), it has been observed that dependencies may
 fail to install when Xmake believes the parent folder of a dependency exists
 but does not.</p>
 <p>Not all environments require pre-building these folders. If a developer
@@ -13327,7 +13320,7 @@ requirements.</p>
 <h6>Creating a custom package type extension<a class="headerlink" href="#creating-a-custom-package-type-extension" title="Link to this heading">¶</a></h6>
 <section id="initial-skeleton">
 <h6 aria-level="7">Initial skeleton<a class="headerlink" href="#initial-skeleton" title="Link to this heading">¶</a></h6>
-<p>A first step is to setup the initial file structure for the extension. Assuming
+<p>A first step is to set up the initial file structure for the extension. Assuming
 there exists a checked out releng-tool project (<code class="docutils literal notranslate"><span class="pre">my-releng-tool-project</span></code>) to
 be tested against, create a new extension folder named <code class="docutils literal notranslate"><span class="pre">my-awesome-extension</span></code>
 alongside the releng-tool project:</p>
@@ -13723,7 +13716,8 @@ their working directory can use the <code class="docutils literal notranslate"><
 </section>
 <span id="document-help"></span><section id="requesting-help">
 <h2>请求协助<a class="headerlink" href="#requesting-help" title="Link to this heading">¶</a></h2>
-<p>如果你在使用 releng-tool 时，或开发扩展时遇到问题，请不要犹豫在这个项目的 GitHub 页面上创建一个问题：</p>
+<p>If experiencing issues with using releng-tool, developing extensions, etc.; do
+not hesitate to create an issue on this project's GitHub page:</p>
 <blockquote>
 <div><p>releng-tool — Issues <br />
 <a class="reference external" href="https://github.com/releng-tool/releng-tool/issues">https://github.com/releng-tool/releng-tool/issues</a></p>
@@ -14123,7 +14117,7 @@ stop.</p>
 <h5>Support network isolation for package's non-fetch stages<a class="headerlink" href="#support-network-isolation-for-package-s-non-fetch-stages" title="Link to this heading">¶</a></h5>
 <p>Developers can now configure projects to run in a
 <a class="reference internal" href="#document-guides/network-isolation"><span class="doc std std-doc">network isolation</span></a> mode for non-fetch stages.
-This helps promote the use of using only fetch-related stages to acquire
+This helps promote using only fetch-related stages to acquire
 remote sources, and help support capabilities such as
 <a class="reference internal" href="#document-guides/tips/offline-builds"><span class="doc std std-doc">offline builds</span></a>.</p>
 <p>Network isolation mode can be configured at the project-level using
@@ -16098,6 +16092,7 @@ the following environment variables can be used instead:</p>
 <section id="development">
 <h3>Development<a class="headerlink" href="#development" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><strong>(note)</strong> Last version supporting deprecated project/post-build script names</p></li>
 <li><p><strong>(note)</strong> Last version supporting extensionless package definitions/scripts</p></li>
 <li><p><strong>(note)</strong> Support for Python 3.10 (EOL) has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code> has been dropped</p></li>

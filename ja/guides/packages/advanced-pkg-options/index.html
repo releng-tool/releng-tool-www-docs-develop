@@ -361,7 +361,7 @@
     <hr class="injected-sidebar-tree-spacer" />
     <div class="injected-sidebar-extras">
         <a class="reference" href="../../../releng-tool.pdf">🗎 PDF</a>
-        <a class="reference" href="../../../_/">🗏 Full Page</a>
+        <a class="reference" href="../../../_/html/">🗏 Full HTML</a>
     </div>
 
     <hr class="injected-sidebar-tree-spacer" />
@@ -560,7 +560,7 @@ software bill of materials (SBOM).</p>
 <p>Specifies a filename extension for the package. A package may be cached inside
 the download directory to be used when the extraction phase is invoked.
 releng-tool attempts to determine the most ideal extension for this cache file;
-however some cases the detected extension may be incorrect. To deal with this
+however in some cases the detected extension may be incorrect. To deal with this
 situation, a developer can explicitly specify the extension value using this
 option.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_EXTENSION</span> <span class="o">=</span> <span class="s1">'tgz'</span>
@@ -886,7 +886,7 @@ package the releng-tool project defines.</p>
 <p>Limitations exist when using the <code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_EXTRACTION</span></code> option. Since
 releng-tool will not be used to extract a package's archive (if any), hash
 entries for files found inside the archive cannot be checked against. If
-any files other than the archive itself is listed, releng-tool will stop
+any files other than the archive itself are listed, releng-tool will stop
 processing due to a hash check failure. In addition, since releng-tool does
 not have the extracted contents of an archive, it is unable to acquire a
 copy of the project's license file. Specifying <code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code> for

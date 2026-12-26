@@ -361,7 +361,7 @@
     <hr class="injected-sidebar-tree-spacer" />
     <div class="injected-sidebar-extras">
         <a class="reference" href="../../../releng-tool.pdf">🗎 PDF</a>
-        <a class="reference" href="../../../_/">🗏 Full Page</a>
+        <a class="reference" href="../../../_/html/">🗏 Full HTML</a>
     </div>
 
     <hr class="injected-sidebar-tree-spacer" />
@@ -483,13 +483,6 @@ Outlining the license of a package is suggested for users who wish to build a
 software bill of materials (SBOM) document or provide a helpful hint to other
 developers applicable licenses for a given package.
 It is recommended to use <a class="reference external" href="https://spdx.org/licenses/">SPDX registered licenses</a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">'GPL-2.0-only'</span><span class="p">,</span>
-    <span class="s1">'MIT'</span><span class="p">,</span>
-<span class="p">]</span>
-</pre></div>
-</div>
-<p>Or:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="s1">'GPL-2.0-or-later WITH Bison-exception-2.2'</span>
 </pre></div>
 </div>
@@ -497,21 +490,27 @@ It is recommended to use <a class="reference external" href="https://spdx.org/li
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="s1">'LicenseRef-MyCompanyLicense'</span>
 </pre></div>
 </div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'GPL-2.0-only'</span><span class="p">,</span>
+    <span class="s1">'MIT'</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+</div>
 <p>See also <a class="reference internal" href="#pkg-opt-license-files"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code></span></a>.</p>
 </section>
 <section id="pkg-opt-license-files">
 <span id="libfoo-license-files"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE_FILES</span></code><a class="headerlink" href="#pkg-opt-license-files" title="Link to this heading">¶</a></h2>
 <p>A string or list of strings identifying the license files found inside the
-package sources which typically would match up to the defined <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code>
-entries (respectively).</p>
+package sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'LICENSE'</span>
+</pre></div>
+</div>
+<p>Or:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s1">'LICENSE.GPLv2'</span><span class="p">,</span>
     <span class="s1">'LICENSE.MIT'</span><span class="p">,</span>
 <span class="p">]</span>
-</pre></div>
-</div>
-<p>Or:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_LICENSE_FILES</span> <span class="o">=</span> <span class="s1">'LICENSE'</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#pkg-opt-license"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_LICENSE</span></code></span></a>.</p>

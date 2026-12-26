@@ -361,7 +361,7 @@
     <hr class="injected-sidebar-tree-spacer" />
     <div class="injected-sidebar-extras">
         <a class="reference" href="../../releng-tool.pdf">🗎 PDF</a>
-        <a class="reference" href="../../_/">🗏 Full Page</a>
+        <a class="reference" href="../../_/html/">🗏 Full HTML</a>
     </div>
 
     <hr class="injected-sidebar-tree-spacer" />
@@ -435,9 +435,9 @@ application created will be run on the host system to show the results of
 a build. Typically, a project would configure/use toolchains to build
 projects to ensure the resulting files can run on a desired target.</p>
 </div>
-<p>This tutorial shows an example creating a <a class="reference external" href="https://www.libsdl.org/">Simple DirectMedia Layer</a>
+<p>This tutorial shows an example of creating a <a class="reference external" href="https://www.libsdl.org/">Simple DirectMedia Layer</a>
 (SDL) sample project, utilizing CMake, which can be built on various
-platforms (Linux, OS X or Windows). Users of this tutorial can use any
+platforms (Linux, macOS or Windows). Users of this tutorial can use any
 platform they desire (commands may vary).</p>
 <section id="preparing">
 <h2>Preparing<a class="headerlink" href="#preparing" title="Link to this heading">¶</a></h2>
@@ -841,17 +841,17 @@ ready to be built. While in the <code class="docutils literal notranslate"><span
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">¶</a></h2>
 <p>With the project built, we will run the recently created SDL application
 to verify our initial releng-tool project definitions. With Linux or
-OS X, navigate to the target directory’s bin path and invoke the created
+macOS, navigate to the target directory’s bin path and invoke the created
 sample application:</p>
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>output/target/usr/bin
 <span class="gp">$ </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>../lib<span class="w"> </span>./sample
 </pre></div>
 </div>
 <p>With Windows, users can navigate to <code class="docutils literal notranslate"><span class="pre">output/target/bin</span></code> using the file
-explorer and click-open the <code class="docutils literal notranslate"><span class="pre">sample.exe</span></code> executable.</p>
+explorer and double-click the <code class="docutils literal notranslate"><span class="pre">sample.exe</span></code> executable.</p>
 <p>In all cases, a window should be presented with the releng-tool logo:</p>
 <p><img alt="Sample Linux" src="../../_images/sdl-sample-linux.png" />
-<img alt="Sample OS X" src="../../_images/sdl-sample-osx.png" />
+<img alt="Sample macOS" src="../../_images/sdl-sample-osx.png" />
 <img alt="Sample Windows" src="../../_images/sdl-sample-win32.png" /></p>
 <p>This concludes this tutorial.</p>
 </section>
