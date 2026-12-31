@@ -441,13 +441,12 @@ module.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'cargo'</span>
 </pre></div>
 </div>
-<p>During the configuration stage of a Cargo package, <code class="docutils literal notranslate"><span class="pre">cargo</span></code> will be invoked to
-generate build files for the module. After fetching and extracting a package,
-<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">vendor</span></code> will be invoked to download any defined dependencies defined
-in <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code>. After all dependencies are acquired, a build stage will
-be triggered using <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">build</span></code>, followed by an installation stage using
-<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">install</span></code>. Each stage can be configured to manipulate environment
-variables and options used by the Cargo executable.</p>
+<p>After fetching and extracting a package, <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">vendor</span></code> will be invoked to
+download any defined dependencies defined in <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code>. After all
+dependencies are acquired, a build stage will be triggered using
+<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">build</span></code>, followed by an installation stage using <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">install</span></code>. Each
+stage can be configured to manipulate environment variables and options used
+by the Cargo executable.</p>
 <p>Cargo packages are handled a bit differently compared to other package
 types. In order to support having Cargo application packages work with
 library dependencies managed in a releng-tool project, all Cargo packages
@@ -483,6 +482,8 @@ are invoked with:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>CARGO_BUILD_JOBS=&lt;NJOBS&gt;
 </pre></div>
 </div>
+<p>If <a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></span></a> is set, the
+<code class="docutils literal notranslate"><span class="pre">+&lt;toolchain&gt;</span></code> argument will be added right after the <code class="docutils literal notranslate"><span class="pre">cargo</span></code> executable.</p>
 <p>If <a class="reference internal" href="#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> is set, the <code class="docutils literal notranslate"><span class="pre">--target</span></code>
 argument with the respective configuration value will be provided.</p>
 <p>If <a class="reference internal" href="../advanced-pkg-options/#pkg-opt-vcs-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></span></a> is configured to <code class="docutils literal notranslate"><span class="pre">local</span></code>, the
@@ -520,6 +521,8 @@ install into (see also <a class="reference internal" href="../common-pkg-options
 <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">install</span></code> may be invoked multiple times for each target it needs to
 install into. Although, if a package defines build options that define a root
 path (<code class="docutils literal notranslate"><span class="pre">--root</span></code>), an install is only invoked once with the provided path.</p>
+<p>If <a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></span></a> is set, the
+<code class="docutils literal notranslate"><span class="pre">+&lt;toolchain&gt;</span></code> argument will be added right after the <code class="docutils literal notranslate"><span class="pre">cargo</span></code> executable.</p>
 <p>If <a class="reference internal" href="#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> is set, the <code class="docutils literal notranslate"><span class="pre">--target</span></code>
 argument with the respective configuration value will be provided.</p>
 <p>The installation stage can be skipped by configuring
@@ -605,6 +608,19 @@ By default, the installation stage is invoked with a value of <code class="docut
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CARGO_NOINSTALL</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
+</section>
+<section id="pkg-opt-cargo-rust-toolchain">
+<span id="libfoo-cargo-rust-toolchain"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code><a class="headerlink" href="#pkg-opt-cargo-rust-toolchain" title="Link to this heading">¶</a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 5.0.</span></p>
+</div>
+<p>Configure the Rust toolchain to use for a Cargo package.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CARGO_RUST_TOOLCHAIN</span> <span class="o">=</span> <span class="s1">'&lt;toolchain&gt;'</span>
+</pre></div>
+</div>
+<p>For example, setting this value to <code class="docutils literal notranslate"><span class="pre">nightly</span></code> will result in Cargo calls to be
+invoked with <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">+nightly</span> <span class="pre">&lt;args&gt;</span></code>.</p>
+<p>See also <a class="reference internal" href="../../configuration/#conf-default-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cargo_rust_toolchain</span></code></span></a>.</p>
 </section>
 <section id="pkg-opt-cargo-target">
 <span id="libfoo-cargo-target"></span><h2><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code><a class="headerlink" href="#pkg-opt-cargo-target" title="Link to this heading">¶</a></h2>
@@ -757,6 +773,7 @@ the installation event. This field is optional.</p>
 <li><a class="reference internal" href="#pkg-opt-cargo-build-opts"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_OPTS</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-name"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-noinstall"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></a></li>
+<li><a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-target"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-env"><code class="docutils literal notranslate"><span class="pre">LIBFOO_ENV</span></code></a></li>
 <li><a class="reference internal" href="#pkg-opt-cargo-install-defs"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_DEFS</span></code></a></li>

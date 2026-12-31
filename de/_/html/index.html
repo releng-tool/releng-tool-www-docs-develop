@@ -2196,7 +2196,7 @@ which may be set. The <code class="docutils literal notranslate"><span class="pr
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 5.0.</span></p>
 </div>
-<p>Perform only prerequisites checks.</p>
+<p>Perform only prerequisite checks.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>prerequisites
 </pre></div>
 </div>
@@ -3323,6 +3323,24 @@ For example:</p>
 </div>
 <p>The above transform indicates that all packages using the
 <code class="docutils literal notranslate"><span class="pre">static.example.org</span></code> site will be <code class="docutils literal notranslate"><span class="pre">tgz</span></code> archives.</p>
+</section>
+<section id="conf-default-cargo-rust-toolchain">
+<span id="default-cargo-rust-toolchain"></span><h5><code class="docutils literal notranslate"><span class="pre">default_cargo_rust_toolchain</span></code><a class="headerlink" href="#conf-default-cargo-rust-toolchain" title="Link to this heading">¶</a></h5>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 5.0.</span></p>
+</div>
+<p><a class="reference internal" href="#document-guides/packages/pkg-type-cargo"><span class="doc std std-doc">Cargo</span></a> packages can configure their
+Rust toolchain on individual packages using
+<a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></span></a>. However, if a
+developer wishes to configure the default Rust toolchain across all Cargo
+packages, this option may be used.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
+    <span class="o">...</span>
+    <span class="n">default_cargo_rust_toolchain</span><span class="o">=</span><span class="s1">'&lt;toolchain&gt;'</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>See also <a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></span></a>.</p>
 </section>
 <section id="conf-default-cargo-target">
 <span id="default-cargo-target"></span><h5><code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code><a class="headerlink" href="#conf-default-cargo-target" title="Link to this heading">¶</a></h5>
@@ -5700,7 +5718,7 @@ help ensure required host tools are available before attempting to build a
 project. If a package is designed to provide a host package (e.g. when using
 <a class="reference internal" href="#pkg-opt-install-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_INSTALL_TYPE</span></code></span></a> with the <code class="docutils literal notranslate"><span class="pre">host</span></code> option),
 these packages can provide tools other packages may rely on. However,
-prerequisites checks will occur before these packages may be built,
+prerequisite checks will occur before these packages may be built,
 preventing a build from running. This option allows a developer to hint
 at what tools a host package may provide. By specifying the name of a tool
 in this option, an initial prerequisites check will not fail if a tool is
@@ -6250,8 +6268,10 @@ fetch stage will be skipped unless the archive is manually removed.</p>
 with a <code class="docutils literal notranslate"><span class="pre">cvs+</span></code> or other common CVSROOT value. A site can be defined as
 follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">':pserver:anonymous@cvs.example.com:/var/lib/cvsroot mymodule'</span>
-<span class="c1"># (or)</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'cvs+:ext:cvs@cvs.example.org:/usr/local/cvsroot mymodule'</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'cvs+:ext:cvs@cvs.example.org:/usr/local/cvsroot mymodule'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a space-separated pair, where the first part
@@ -6467,7 +6487,7 @@ Adding or replacing options can be done by using the
 <span id="scp-site"></span><h5>SCP site<a class="headerlink" href="#site-scp" title="Link to this heading">¶</a></h5>
 <p>To define an SCP-based location, the site value must be prefixed with a <code class="docutils literal notranslate"><span class="pre">scp+</span></code>
 value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'scp+[user@]host:]file'</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'scp+[[user@]host:]file'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a path which will be provided to a <code class="docutils literal notranslate"><span class="pre">scp</span></code> call’s
@@ -6482,7 +6502,7 @@ prefixed with a <code class="docutils literal notranslate"><span class="pre">svn
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'svn+https://svn.example.com/repos/libfoo/c/branches/libfoo-1.2'</span>
 </pre></div>
 </div>
-<p>The value after the prefix is a path which will be provided to a
+<p>The value after the prefix is a path which will be provided to an
 <code class="docutils literal notranslate"><span class="pre">svn</span> <span class="pre">checkout</span></code> call <a class="footnote-reference brackets" href="#svncheckout" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>. Content from a Subversion repository will
 be fetched and archived into a file during the fetch stage. Once a cached
 archive is made, the fetch stage will be skipped unless the archive is
@@ -7007,13 +7027,12 @@ module.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_TYPE</span> <span class="o">=</span> <span class="s1">'cargo'</span>
 </pre></div>
 </div>
-<p>During the configuration stage of a Cargo package, <code class="docutils literal notranslate"><span class="pre">cargo</span></code> will be invoked to
-generate build files for the module. After fetching and extracting a package,
-<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">vendor</span></code> will be invoked to download any defined dependencies defined
-in <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code>. After all dependencies are acquired, a build stage will
-be triggered using <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">build</span></code>, followed by an installation stage using
-<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">install</span></code>. Each stage can be configured to manipulate environment
-variables and options used by the Cargo executable.</p>
+<p>After fetching and extracting a package, <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">vendor</span></code> will be invoked to
+download any defined dependencies defined in <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code>. After all
+dependencies are acquired, a build stage will be triggered using
+<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">build</span></code>, followed by an installation stage using <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">install</span></code>. Each
+stage can be configured to manipulate environment variables and options used
+by the Cargo executable.</p>
 <p>Cargo packages are handled a bit differently compared to other package
 types. In order to support having Cargo application packages work with
 library dependencies managed in a releng-tool project, all Cargo packages
@@ -7049,6 +7068,8 @@ are invoked with:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>CARGO_BUILD_JOBS=&lt;NJOBS&gt;
 </pre></div>
 </div>
+<p>If <a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></span></a> is set, the
+<code class="docutils literal notranslate"><span class="pre">+&lt;toolchain&gt;</span></code> argument will be added right after the <code class="docutils literal notranslate"><span class="pre">cargo</span></code> executable.</p>
 <p>If <a class="reference internal" href="#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> is set, the <code class="docutils literal notranslate"><span class="pre">--target</span></code>
 argument with the respective configuration value will be provided.</p>
 <p>If <a class="reference internal" href="#pkg-opt-vcs-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_VCS_TYPE</span></code></span></a> is configured to <code class="docutils literal notranslate"><span class="pre">local</span></code>, the
@@ -7086,6 +7107,8 @@ install into (see also <a class="reference internal" href="#pkg-opt-install-type
 <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">install</span></code> may be invoked multiple times for each target it needs to
 install into. Although, if a package defines build options that define a root
 path (<code class="docutils literal notranslate"><span class="pre">--root</span></code>), an install is only invoked once with the provided path.</p>
+<p>If <a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></span></a> is set, the
+<code class="docutils literal notranslate"><span class="pre">+&lt;toolchain&gt;</span></code> argument will be added right after the <code class="docutils literal notranslate"><span class="pre">cargo</span></code> executable.</p>
 <p>If <a class="reference internal" href="#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> is set, the <code class="docutils literal notranslate"><span class="pre">--target</span></code>
 argument with the respective configuration value will be provided.</p>
 <p>The installation stage can be skipped by configuring
@@ -7171,6 +7194,19 @@ By default, the installation stage is invoked with a value of <code class="docut
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CARGO_NOINSTALL</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
+</section>
+<section id="pkg-opt-cargo-rust-toolchain">
+<span id="libfoo-cargo-rust-toolchain"></span><h5><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code><a class="headerlink" href="#pkg-opt-cargo-rust-toolchain" title="Link to this heading">¶</a></h5>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 5.0.</span></p>
+</div>
+<p>Configure the Rust toolchain to use for a Cargo package.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_CARGO_RUST_TOOLCHAIN</span> <span class="o">=</span> <span class="s1">'&lt;toolchain&gt;'</span>
+</pre></div>
+</div>
+<p>For example, setting this value to <code class="docutils literal notranslate"><span class="pre">nightly</span></code> will result in Cargo calls to be
+invoked with <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">+nightly</span> <span class="pre">&lt;args&gt;</span></code>.</p>
+<p>See also <a class="reference internal" href="#conf-default-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cargo_rust_toolchain</span></code></span></a>.</p>
 </section>
 <section id="pkg-opt-cargo-target">
 <span id="libfoo-cargo-target"></span><h5><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code><a class="headerlink" href="#pkg-opt-cargo-target" title="Link to this heading">¶</a></h5>
@@ -8205,7 +8241,7 @@ Meson packages.</p>
 install command. Ideally, projects will have an <a class="reference external" href="https://mesonbuild.com/Commands.html#install">install</a>
 options configured to define how a project will install files into a target
 (or staging) environment. Not all Meson projects have installation options
-configured, or there can be cases where installation stage for a package to
+configured, or there can be cases where the installation stage for a package can
 fail due to issues with some host environments. A developer can specify this
 no-install flag to skip a Meson-driven install request and manage installation
 actions through other means (such as post-processing). By default, the
@@ -9145,7 +9181,7 @@ their options.</p>
 install command. Ideally, projects can support an install invoke to help
 install files into a target (or staging) environment. Not all Waf projects
 may support an install stage, or there can be cases where the installation stage
-for a package to fail due to issues with some host environments. A developer
+for a package can fail due to issues with some host environments. A developer
 can specify this no-install flag to skip a Waf-driven install request and
 manage installation actions through other means (such as post-processing).
 By default, the installation stage is invoked with a value of <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
@@ -9438,7 +9474,7 @@ mode is used for all Xmake packages.</p>
 install command. Ideally, projects will have an <a class="reference external" href="https://xmake.io/guide/basic-commands/install-and-uninstall.html">install</a>
 options configured to define how a project will install files into a target
 (or staging) environment. Not all Xmake projects have installation options
-configured, or there can be cases where installation stage for a package to
+configured, or there can be cases where the installation stage for a package can
 fail due to issues with some host environments. A developer can specify this
 no-install flag to skip an Xmake-driven install request and manage installation
 actions through other means (such as post-processing). By default, the
@@ -9897,8 +9933,10 @@ If not, the variable will be defined with the provided default value.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">val</span> <span class="o">=</span> <span class="n">releng_define</span><span class="p">(</span><span class="s1">'MY_DEFINE'</span><span class="p">,</span> <span class="s1">'default-value'</span><span class="p">)</span>
 <span class="n">log</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
-<span class="c1"># (or)</span>
-<span class="n">releng_define</span><span class="p">(</span><span class="s1">'MY_DEFINE'</span><span class="p">,</span> <span class="s1">'default-value'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_define</span><span class="p">(</span><span class="s1">'MY_DEFINE'</span><span class="p">,</span> <span class="s1">'default-value'</span><span class="p">)</span>
 <span class="n">log</span><span class="p">(</span><span class="n">MY_DEFINE</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -10722,8 +10760,10 @@ removed due to an error other than unable to be found, an error message will
 be output to standard error (unless <code class="docutils literal notranslate"><span class="pre">quiet</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
 <p>An example when using in the context of script helpers is as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_remove</span><span class="p">(</span><span class="s1">'my-file'</span><span class="p">)</span>
-<span class="c1"># (or)</span>
-<span class="n">releng_remove</span><span class="p">(</span><span class="s1">'my-directory/'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_remove</span><span class="p">(</span><span class="s1">'my-directory/'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -10742,7 +10782,7 @@ path could not be removed from the system</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_require_version">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_require_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_require_version" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_require_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">critical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#releng_tool.releng_require_version" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.11.</span></p>
 </div>
@@ -10988,7 +11028,7 @@ created, a <code class="docutils literal notranslate"><span class="pre">RelengTo
 <div class="versionchanged">
 <p><span class="versionmodified changed">Geändert in Version 2.7: </span>Provided file will now expand variables.</p>
 </div>
-<p>Attempts to update the access/modifications times on a file. If the file
+<p>Attempts to update the access/modification times on a file. If the file
 does not exist, it will be created. This utility call operates in the same
 fashion as the <code class="docutils literal notranslate"><span class="pre">touch</span></code> system command.</p>
 <p>An example when using in the context of script helpers is as follows:</p>
@@ -13225,7 +13265,8 @@ alongside the releng-tool project(s):</p>
 as preparing a <code class="docutils literal notranslate"><span class="pre">my_awesome_extension</span></code> Python package folder to hold the
 extension implementation. For the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file, add the following
 contents:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">releng_tool</span><span class="w"> </span><span class="kn">import</span> <span class="n">releng_copy</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">releng_tool</span><span class="w"> </span><span class="kn">import</span> <span class="n">releng_copy</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">releng_setup</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
     <span class="n">app</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s1">'post-build-finished'</span><span class="p">,</span> <span class="n">my_awesome_postbuild_handler</span><span class="p">)</span>
@@ -13268,7 +13309,7 @@ extension-managed <code class="docutils literal notranslate"><span class="pre">N
 Update the extension with the following:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_awesome_postbuild_handler</span><span class="p">(</span><span class="n">env</span><span class="p">):</span>
     <span class="c1"># find the NOTICE PDF document</span>
-    <span class="n">notice_pdf</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s1">'ROOT_DIR'</span><span class="p">]</span> <span class="o">/</span> <span class="s1">'assets'</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
+    <span class="n">notice_pdf</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'assets'</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
 
     <span class="c1"># copy this file into the target directory</span>
     <span class="n">target</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s1">'TARGET_DIR'</span><span class="p">]</span> <span class="o">/</span> <span class="s1">'NOTICE.pdf'</span>
@@ -16110,10 +16151,12 @@ the following environment variables can be used instead:</p>
 <li><p>Fixed extension triggering for custom VCS types</p></li>
 <li><p>Fixed incorrect SPDX custom license warning when using numerical characters</p></li>
 <li><p>Fixed unexpected failure when linting for RT106 with a <code class="docutils literal notranslate"><span class="pre">None</span></code> set license</p></li>
-<li><p>Improve support processing Cargo package definitions</p></li>
+<li><p>Improve support processing Cargo package dependencies</p></li>
 <li><p>Include commit revision for Git/HG in CycloneDX SBOMs</p></li>
+<li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code> to configure a Rust toolchain</p></li>
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code> to configure a Cargo target</p></li>
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBFOO_NO_MIRROR</span></code> to prevent any mirror usage on a package</p></li>
+<li><p>Introduce <code class="docutils literal notranslate"><span class="pre">default_cargo_rust_toolchain</span></code> project configuration</p></li>
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code> project configuration</p></li>
 <li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">RELENG_INPUT_ACTION</span></code> environment/script variable</p></li>
 <li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">RELENG_QUERY</span></code> environment/script variable</p></li>
@@ -16842,6 +16885,7 @@ releng-tool project.</p>
 <pre class="literal-block">releng_config(
     <a class="reference internal" href="#conf-cache-ext"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">cache_ext</span></code></span></a>=&lt;callable&gt;,
     <a class="reference internal" href="#conf-default-devmode-ignore-cache"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_devmode_ignore_cache</span></code></span></a>=bool,
+    <a class="reference internal" href="#conf-default-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cargo_rust_toolchain</span></code></span></a>=str,
     <a class="reference internal" href="#conf-default-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code></span></a>=str,
     <a class="reference internal" href="#conf-default-cmake-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cmake_build_type</span></code></span></a>=str,
     <a class="reference internal" href="#conf-default-meson-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_meson_build_type</span></code></span></a>=str,
@@ -16998,6 +17042,7 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#pkg-opt-build-subdir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_BUILD_SUBDIR</span></code></span></a> = '&lt;subdir&gt;'
 <a class="reference internal" href="#pkg-opt-cargo-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NAME</span></code></span></a> = '&lt;name&gt;'
 <a class="reference internal" href="#pkg-opt-cargo-noinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_NOINSTALL</span></code></span></a> = bool
+<a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></span></a> = '&lt;toolchain&gt;'
 <a class="reference internal" href="#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> = '&lt;tuple&gt;'
 <a class="reference internal" href="#pkg-opt-cmake-build-type"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CMAKE_BUILD_TYPE</span></code></span></a> = '&lt;build-type&gt;'
   └── Debug, Release, RelWithDebInfo (default), MinSizeRel
@@ -17090,33 +17135,33 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#releng_tool.log" title="releng_tool.log"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">log</span></code></span></a>(msg, *args, end='\n', expand=True)
 <a class="reference internal" href="#releng_tool.note" title="releng_tool.note"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">note</span></code></span></a>(msg, *args)
 <a class="reference internal" href="#releng_tool.releng_cat" title="releng_tool.releng_cat"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_cat</span></code></span></a>(file, *args)
-<a class="reference internal" href="#releng_tool.releng_copy" title="releng_tool.releng_copy"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_copy</span></code></span></a>(src, dst, quiet=False, critical=True, dst_dir=None, nested=False)
-<a class="reference internal" href="#releng_tool.releng_copy_into" title="releng_tool.releng_copy_into"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_copy_into</span></code></span></a>(src, dst, quiet=False, critical=True, nested=False)
+<a class="reference internal" href="#releng_tool.releng_copy" title="releng_tool.releng_copy"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_copy</span></code></span></a>(src, dst, *, critical=True, dst_dir=None, nested=False, quiet=False)
+<a class="reference internal" href="#releng_tool.releng_copy_into" title="releng_tool.releng_copy_into"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_copy_into</span></code></span></a>(src, dst, *, critical=True, nested=False, quiet=False)
 <a class="reference internal" href="#releng_tool.releng_define" title="releng_tool.releng_define"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_define</span></code></span></a>(var, default=None)
-<a class="reference internal" href="#releng_tool.releng_env" title="releng_tool.releng_env"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_env</span></code></span></a>(key, value=None, overwrite=True)
-<a class="reference internal" href="#releng_tool.releng_execute" title="releng_tool.releng_execute"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute</span></code></span></a>(args, cwd=None, env=None, env_update=None, quiet=False, critical=True,
-               poll=False, capture=None, expand=True, args_str=False, ignore_stderr=False)
-<a class="reference internal" href="#releng_tool.releng_execute_rv" title="releng_tool.releng_execute_rv"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code></span></a>(command, args, cwd=None, env=None, env_update=None, expand=True,
-                  args_str=False, ignore_stderr=False, newline='\n')
+<a class="reference internal" href="#releng_tool.releng_env" title="releng_tool.releng_env"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_env</span></code></span></a>(key, value=None, *, overwrite=True)
+<a class="reference internal" href="#releng_tool.releng_execute" title="releng_tool.releng_execute"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute</span></code></span></a>(args, *, args_str=False, capture=None, critical=True, cwd=None,
+               env=None, env_update=None, expand=True, ignore_stderr=False, quiet=False)
+<a class="reference internal" href="#releng_tool.releng_execute_rv" title="releng_tool.releng_execute_rv"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code></span></a>(command, *args, args_str=False, cwd=None, env=None, env_update=None,
+                  expand=True, ignore_stderr=False, newline='\n')
 <a class="reference internal" href="#releng_tool.releng_exists" title="releng_tool.releng_exists"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_exists</span></code></span></a>(path, *args)
 <a class="reference internal" href="#releng_tool.releng_exit" title="releng_tool.releng_exit"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_exit</span></code></span></a>(msg=None, code=None)
 <a class="reference internal" href="#releng_tool.releng_expand" title="releng_tool.releng_expand"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_expand</span></code></span></a>(obj, kv=None)
-<a class="reference internal" href="#releng_tool.releng_include" title="releng_tool.releng_include"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_include</span></code></span></a>(file_path, source=False)
+<a class="reference internal" href="#releng_tool.releng_include" title="releng_tool.releng_include"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_include</span></code></span></a>(file_path, *, source=False)
 <a class="reference internal" href="#releng_tool.releng_is_api_mode" title="releng_tool.releng_is_api_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_api_mode</span></code></span></a>()
 <a class="reference internal" href="#releng_tool.releng_is_debug_mode" title="releng_tool.releng_is_debug_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_debug_mode</span></code></span></a>()
 <a class="reference internal" href="#releng_tool.releng_is_verbose_mode" title="releng_tool.releng_is_verbose_mode"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_is_verbose_mode</span></code></span></a>()
 <a class="reference internal" href="#releng_tool.releng_join" title="releng_tool.releng_join"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">releng_join</span></code></span></a>(path, *args)
-<a class="reference internal" href="#releng_tool.releng_ls" title="releng_tool.releng_ls"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_ls</span></code></span></a>(dir_=None, recursive=False)
-<a class="reference internal" href="#releng_tool.releng_mkdir" title="releng_tool.releng_mkdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></span></a>(dir_, *args, quiet=False, critical=True)
-<a class="reference internal" href="#releng_tool.releng_move" title="releng_tool.releng_move"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move</span></code></span></a>(src, dst, quiet=False, critical=True, dst_dir=None, nested=False)
-<a class="reference internal" href="#releng_tool.releng_move_into" title="releng_tool.releng_move_into"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move_into</span></code></span></a>(src, dst, quiet=False, critical=True, nested=False)
+<a class="reference internal" href="#releng_tool.releng_ls" title="releng_tool.releng_ls"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_ls</span></code></span></a>(dir_=None, *, recursive=False)
+<a class="reference internal" href="#releng_tool.releng_mkdir" title="releng_tool.releng_mkdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></span></a>(dir_, *args, critical=True, quiet=False)
+<a class="reference internal" href="#releng_tool.releng_move" title="releng_tool.releng_move"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move</span></code></span></a>(src, dst, *, critical=True, dst_dir=None, nested=False, quiet=False)
+<a class="reference internal" href="#releng_tool.releng_move_into" title="releng_tool.releng_move_into"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_move_into</span></code></span></a>(src, dst, *, critical=True, nested=False, quiet=False)
 <a class="reference internal" href="#releng_tool.releng_path" title="releng_tool.releng_path"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">releng_path</span></code></span></a>(*pathsegments)
-<a class="reference internal" href="#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a>(dir_, critical=True, force=False, key='PATH', prepend=False)
-<a class="reference internal" href="#releng_tool.releng_register_python_path" title="releng_tool.releng_register_python_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_python_path</span></code></span></a>(dir_, critical=True, force=False, prepend=False)
-<a class="reference internal" href="#releng_tool.releng_remove" title="releng_tool.releng_remove"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_remove</span></code></span></a>(path, quiet=False)
-<a class="reference internal" href="#releng_tool.releng_require_version" title="releng_tool.releng_require_version"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_require_version</span></code></span></a>(minver, maxver=None, quiet=False, critical=True)
-<a class="reference internal" href="#releng_tool.releng_step" title="releng_tool.releng_step"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_step</span></code></span></a>(key, dir_=None, force=False)
-<a class="reference internal" href="#releng_tool.releng_symlink" title="releng_tool.releng_symlink"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_symlink</span></code></span></a>(target, link_path, quiet=False, critical=True, lpd=False, relative=True)
+<a class="reference internal" href="#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a>(dir_, *, critical=True, force=False, key='PATH', prepend=False)
+<a class="reference internal" href="#releng_tool.releng_register_python_path" title="releng_tool.releng_register_python_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_python_path</span></code></span></a>(dir_, *, critical=True, force=False, prepend=False)
+<a class="reference internal" href="#releng_tool.releng_remove" title="releng_tool.releng_remove"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_remove</span></code></span></a>(path, *, quiet=False)
+<a class="reference internal" href="#releng_tool.releng_require_version" title="releng_tool.releng_require_version"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_require_version</span></code></span></a>(minver, *, critical=True, maxver=None, quiet=False)
+<a class="reference internal" href="#releng_tool.releng_step" title="releng_tool.releng_step"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_step</span></code></span></a>(key, *, dir_=None, force=False)
+<a class="reference internal" href="#releng_tool.releng_symlink" title="releng_tool.releng_symlink"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_symlink</span></code></span></a>(target, link_path, *, critical=True, lpd=False, relative=True, quiet=False)
 <a class="reference internal" href="#releng_tool.releng_tmpdir" title="releng_tool.releng_tmpdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_tmpdir</span></code></span></a>(dir_=None, *args, wd=False)
 <a class="reference internal" href="#releng_tool.releng_touch" title="releng_tool.releng_touch"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_touch</span></code></span></a>(file, *args)
 <a class="reference internal" href="#releng_tool.releng_wd" title="releng_tool.releng_wd"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_wd</span></code></span></a>(dir_)

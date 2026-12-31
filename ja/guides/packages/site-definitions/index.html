@@ -478,8 +478,10 @@ fetch stage will be skipped unless the archive is manually removed.</p>
 with a <code class="docutils literal notranslate"><span class="pre">cvs+</span></code> or other common CVSROOT value. A site can be defined as
 follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">':pserver:anonymous@cvs.example.com:/var/lib/cvsroot mymodule'</span>
-<span class="c1"># (or)</span>
-<span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'cvs+:ext:cvs@cvs.example.org:/usr/local/cvsroot mymodule'</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'cvs+:ext:cvs@cvs.example.org:/usr/local/cvsroot mymodule'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a space-separated pair, where the first part
@@ -695,7 +697,7 @@ Adding or replacing options can be done by using the
 <span id="scp-site"></span><h2>SCP site<a class="headerlink" href="#site-scp" title="Link to this heading">¶</a></h2>
 <p>To define an SCP-based location, the site value must be prefixed with a <code class="docutils literal notranslate"><span class="pre">scp+</span></code>
 value. A site can be defined as follows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'scp+[user@]host:]file'</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'scp+[[user@]host:]file'</span>
 </pre></div>
 </div>
 <p>The value after the prefix is a path which will be provided to a <code class="docutils literal notranslate"><span class="pre">scp</span></code> call's
@@ -710,7 +712,7 @@ prefixed with a <code class="docutils literal notranslate"><span class="pre">svn
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LIBFOO_SITE</span> <span class="o">=</span> <span class="s1">'svn+https://svn.example.com/repos/libfoo/c/branches/libfoo-1.2'</span>
 </pre></div>
 </div>
-<p>The value after the prefix is a path which will be provided to a
+<p>The value after the prefix is a path which will be provided to an
 <code class="docutils literal notranslate"><span class="pre">svn</span> <span class="pre">checkout</span></code> call <a class="footnote-reference brackets" href="#svncheckout" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>. Content from a Subversion repository will
 be fetched and archived into a file during the fetch stage. Once a cached
 archive is made, the fetch stage will be skipped unless the archive is
