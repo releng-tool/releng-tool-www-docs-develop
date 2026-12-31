@@ -476,12 +476,16 @@ releng-tool, please see the project's <a class="reference external" href="https:
 <li><p><strong>(note)</strong> Support for Python 3.10 (EOL) has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code> has been dropped</p></li>
 <li><p><strong>(note)</strong> Support for <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code> has been dropped</p></li>
+<li><p>API extension interface is now typed</p></li>
 <li><p>Adding lint check (RT201)</p></li>
+<li><p>Avoid use of Windows 8.3 filenames when using <code class="docutils literal notranslate"><span class="pre">releng_tmpdir</span></code></p></li>
 <li><p>Change <code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code> to default operating with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p></li>
 <li><p>Ensure Git submodules are fetched when sharing repositories between packages</p></li>
 <li><p>Ensure Python import library cache is cleared after installing host packages</p></li>
 <li><p>Expose releng-tool base exception in imports/script environments</p></li>
 <li><p>Fixed broken staging/target sub-directory path helpers in Windows</p></li>
+<li><p>Fixed certain execute-helper scenarios when bytes argument types are provided</p></li>
+<li><p>Fixed extension triggering for custom VCS types</p></li>
 <li><p>Fixed incorrect SPDX custom license warning when using numerical characters</p></li>
 <li><p>Fixed unexpected failure when linting for RT106 with a <code class="docutils literal notranslate"><span class="pre">None</span></code> set license</p></li>
 <li><p>Improve support processing Cargo package definitions</p></li>
@@ -500,6 +504,7 @@ releng-tool, please see the project's <a class="reference external" href="https:
 <li><p>Support a <code class="docutils literal notranslate"><span class="pre">key</span></code> argument for the <code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code> helper</p></li>
 <li><p>Support global assets containers (<code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_ASSETS_CONTAINER_DIR</span></code>)</p></li>
 <li><p>Support printing package versions at end (<code class="docutils literal notranslate"><span class="pre">RELENG_PRINT_VERSIONS_AT_END</span></code>)</p></li>
+<li><p>Support user paths in directory arguments</p></li>
 </ul>
 </section>
 <section id="v4-3-2026-11-01">
