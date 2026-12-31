@@ -2673,7 +2673,7 @@ environment variables.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.11.</span></p>
 </div>
-<p>Triggers a forced request for the releng-tool invoke. This entails:</p>
+<p>Triggers a forced request for the releng-tool invocation. This entails:</p>
 <ul class="simple">
 <li><p>Packages will be processed as if a re-configuration request has
 been made.</p></li>
@@ -3056,7 +3056,7 @@ an extension could not be loaded.</p>
 <section id="conf-external-packages">
 <span id="external-packages"></span><h5><code class="docutils literal notranslate"><span class="pre">external_packages</span></code><a class="headerlink" href="#conf-external-packages" title="Link to this heading">¶</a></h5>
 <p>A list of external package locations. By default, packages for a project
-will be searched for in root directory’s package folder (<code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/package</span></code>).
+will be searched for in the root directory’s package folder (<code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/package</span></code>).
 In some build environments, some packages may be required or may be preferred
 to be located in another location/repository. To allow packages to be
 loaded from another package container directory, one or more package
@@ -3956,7 +3956,7 @@ development mode, the environment variable will be set to a value of one
 </section>
 <section id="env-pkg-internal">
 <span id="pkg-internal"></span><h5><code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL</span></code><a class="headerlink" href="#env-pkg-internal" title="Link to this heading">¶</a></h5>
-<p>Whether or not the package is considered „internal“. If internal, the
+<p>Whether the package is considered „internal“. If internal, the
 environment variable will be set to a value of one (i.e. <code class="docutils literal notranslate"><span class="pre">PKG_INTERNAL=1</span></code>).</p>
 <p>See also <a class="reference internal" href="#document-guides/intern-extern-pkgs"><span class="doc std std-doc">internal and external packages</span></a>.</p>
 </section>
@@ -9603,7 +9603,7 @@ of a build process:</p>
 <p>A developer can take advantage of <a class="reference internal" href="#document-guides/environment"><span class="doc std std-doc">environment variables</span></a> and
 <a class="reference internal" href="#document-guides/script-helpers"><span class="doc std std-doc">script helpers</span></a> for additional support.</p>
 <p>It is important to note that post-processing scripts will be invoked each
-time a <code class="docutils literal notranslate"><span class="pre">releng-tool</span></code> invoke reaches the final stage of a build. A developer
+time a <code class="docutils literal notranslate"><span class="pre">releng-tool</span></code> invocation reaches the final stage of a build. A developer
 should attempt to implement the post-processing scripts in a way that it can
 be invoked multiple times. For example, if a developer decides to move a
 file out of the target directory into an interim directory when building
@@ -11226,7 +11226,7 @@ populated:</p>
 <p>This is to prevent conflicts between project-specific argument processing and
 action-specific features.</p>
 </div>
-<p>A list of arguments forwarded into a releng-tool invoke. If a caller uses
+<p>A list of arguments forwarded into a releng-tool invocation. If a caller uses
 the <code class="docutils literal notranslate"><span class="pre">--</span></code> argument, all trailing arguments will be populated into
 „forwarded argument“ list. A project may use these arguments for their own
 tailoring.</p>
@@ -11476,8 +11476,8 @@ of <code class="docutils literal notranslate"><span class="pre">.debug</span></c
 </section>
 <span id="document-guides/tips/license-generation"></span><section id="license-generation">
 <h4>License generation<a class="headerlink" href="#license-generation" title="Link to this heading">¶</a></h4>
-<p>At the end of a <code class="docutils literal notranslate"><span class="pre">releng-tool</span></code> invoke, the final stages will compile a list of
-package license information (if licenses are defined). If a user wishes to
+<p>At the end of a <code class="docutils literal notranslate"><span class="pre">releng-tool</span></code> invocation, the final stages will compile a list
+of package license information (if licenses are defined). If a user wishes to
 compile a project’s list of license information without performing an entire
 build, the <code class="docutils literal notranslate"><span class="pre">licenses</span></code> action can be used:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>licenses
@@ -14346,7 +14346,7 @@ support delays in patch application for upstream release versions. However,
 maintainers of a releng-tool project may also experience the same delays
 when waiting for the application of packages on development streams they
 cannot control. With this release, developers will have new options to
-hint whether or not patches are applied to a package no matter what mode
+hint whether patches are applied to a package no matter what mode
 is configured.</p>
 <p>The default patching strategy has not changed from previous releases. Patches
 for a package are still automatically detected and applied for non-development
@@ -15849,7 +15849,7 @@ can perform variable assignments through the command line. For example:</p>
 </pre></div>
 </div>
 <p>This new feature enables such a capability by scanning the argument options
-of a releng-tool invoke and applying key-value pair entries into the
+of a releng-tool invocation and applying key-value pair entries into the
 working environment. Before, users would have to perform something such
 as the following:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="o">*</span><span class="n">nix</span><span class="p">)</span>
@@ -16190,7 +16190,7 @@ the following environment variables can be used instead:</p>
 <li><p>Support a build variant value via an environment variable or command line</p></li>
 <li><p>Support implicit build identifier from various vendor CI contexts</p></li>
 <li><p>Support passing a build identifier via an environment variable</p></li>
-<li><p>Update SPDX license database to v3.29</p></li>
+<li><p>Updated SPDX license database to v3.29</p></li>
 </ul>
 </section>
 <section id="v4-2-2026-08-29">
@@ -16240,7 +16240,7 @@ the following environment variables can be used instead:</p>
 <li><p>Ensure an appropriate working directory is set when using a patch-script</p></li>
 <li><p>Fix Meson/Waf installs when using <code class="docutils literal notranslate"><span class="pre">staging_and_target</span></code></p></li>
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code> not expanding by default</p></li>
-<li><p>Include detected revisions <code class="docutils literal notranslate"><span class="pre">printpkgs</span></code> action output</p></li>
+<li><p>Include detected revisions in <code class="docutils literal notranslate"><span class="pre">printpkgs</span></code> action output</p></li>
 <li><p>Include pathlib’s <code class="docutils literal notranslate"><span class="pre">Path</span></code>, <code class="docutils literal notranslate"><span class="pre">os</span></code> and <code class="docutils literal notranslate"><span class="pre">sys</span></code> into script contexts</p></li>
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">releng_step</span></code> helper script function</p></li>
 <li><p>Introduce support for Lore sites</p></li>
@@ -16326,8 +16326,8 @@ the following environment variables can be used instead:</p>
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">revisions</span></code> project configuration</p></li>
 <li><p>Introduce support for Waf-based packages</p></li>
 <li><p>Support exit code overrides on a successful run</p></li>
-<li><p>Update SPDX license database to v3.28</p></li>
-<li><p>Update <code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code> to also accept a path-like value</p></li>
+<li><p>Updated SPDX license database to v3.28</p></li>
+<li><p>Updated <code class="docutils literal notranslate"><span class="pre">sysroot_prefix</span></code> to also accept a path-like value</p></li>
 </ul>
 </section>
 <section id="v2-7-0-2026-02-08">
@@ -16367,7 +16367,7 @@ the following environment variables can be used instead:</p>
 <li><p>Ensure <code class="docutils literal notranslate"><span class="pre">CMAKE_MODULE_PATH</span></code> paths are pre-populated to avoid directory building</p></li>
 <li><p>Handle trailing path-slash in a local sources package reference</p></li>
 <li><p>Support a pre-defined <code class="docutils literal notranslate"><span class="pre">CMAKE_FIND_ROOT_PATH</span></code> for staging/target/host areas</p></li>
-<li><p>Update SPDX license database to v3.27</p></li>
+<li><p>Updated SPDX license database to v3.27</p></li>
 </ul>
 </section>
 <section id="v2-5-0-2025-06-22">
@@ -16494,7 +16494,7 @@ via <code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_I
 <li><p>Support injecting Visual Studio development environment variables</p></li>
 <li><p>Support newer GitLab CI flag for automatic debugging mode</p></li>
 <li><p>Support preallocated list/dictionary package configurations</p></li>
-<li><p>Update SPDX license database to v3.26</p></li>
+<li><p>Updated SPDX license database to v3.26</p></li>
 <li><p>Utilize forwarded arguments as fallback for <code class="docutils literal notranslate"><span class="pre">libfoo-exec</span></code> action</p></li>
 </ul>
 </section>
@@ -16516,7 +16516,7 @@ via <code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_I
 <li><p>Support multiple path components in <code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></p></li>
 <li><p>Support variable expansion for <code class="docutils literal notranslate"><span class="pre">releng_execute</span></code> arguments</p></li>
 <li><p>Unknown arguments will now generate an error by default</p></li>
-<li><p>Update SPDX license database to v3.25</p></li>
+<li><p>Updated SPDX license database to v3.25</p></li>
 </ul>
 </section>
 <section id="v1-2-2024-07-01">
@@ -16524,7 +16524,7 @@ via <code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_I
 <ul class="simple">
 <li><p>Introduce the <code class="docutils literal notranslate"><span class="pre">punch</span></code> action to support forced rebuild of packages</p></li>
 <li><p>Support automatic package preparation for compatible local-sourced packages</p></li>
-<li><p>Update SPDX license database to v3.24</p></li>
+<li><p>Updated SPDX license database to v3.24</p></li>
 </ul>
 </section>
 <section id="v1-1-2024-03-29">
@@ -16534,14 +16534,14 @@ via <code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_I
 <li><p>Support SPDX license identifier field for custom licenses</p></li>
 <li><p>Support environment output directory override (<code class="docutils literal notranslate"><span class="pre">RELENG_OUTPUT_DIR</span></code>)</p></li>
 <li><p>Support global output containers (<code class="docutils literal notranslate"><span class="pre">RELENG_GLOBAL_OUTPUT_CONTAINER_DIR</span></code>)</p></li>
-<li><p>Update SPDX license database to v3.23</p></li>
+<li><p>Updated SPDX license database to v3.23</p></li>
 </ul>
 </section>
 <section id="v1-0-2023-12-22">
 <h3>1.0 (2023-12-22)<a class="headerlink" href="#v1-0-2023-12-22" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT</span></code> and <code class="docutils literal notranslate"><span class="pre">RELENG_SCRIPT_DIR</span></code> variables</p></li>
-<li><p>Update SPDX license database to v3.22</p></li>
+<li><p>Updated SPDX license database to v3.22</p></li>
 </ul>
 </section>
 <section id="v0-17-2023-08-06">
@@ -16556,7 +16556,7 @@ via <code class="docutils literal notranslate"><span class="pre">LIBFOO_PYTHON_I
 <li><p>Support Git repository interaction in output directories for Git-based sources</p></li>
 <li><p>Support ability to unconfigure development/local-sources mode</p></li>
 <li><p>Support the existence of a <code class="docutils literal notranslate"><span class="pre">NO_COLOR</span></code> environment variable</p></li>
-<li><p>Update SPDX license database to v3.21</p></li>
+<li><p>Updated SPDX license database to v3.21</p></li>
 </ul>
 </section>
 <section id="v0-16-2023-05-07">
@@ -16757,7 +16757,7 @@ to force re-invoking a specific stage</p></li>
 <li><p>Always register optional flags inside scripts (allowing developers to use
 flags like <code class="docutils literal notranslate"><span class="pre">RELENG_RECONFIGURE</span></code> without needing to check environment
 variables)</p></li>
-<li><p>Fixed issued when capturing with <code class="docutils literal notranslate"><span class="pre">releng_execute</span></code> which did not suppress
+<li><p>Fixed issue when capturing with <code class="docutils literal notranslate"><span class="pre">releng_execute</span></code> which did not suppress
 output by default</p></li>
 <li><p>Introduce <code class="docutils literal notranslate"><span class="pre">LIBFOO_GIT_CONFIG</span></code> for package git-specific configurations</p></li>
 <li><p>Introduce a <code class="docutils literal notranslate"><span class="pre">releng-tool</span> <span class="pre">init</span></code> action for a quick-sample project</p></li>
