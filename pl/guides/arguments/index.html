@@ -777,7 +777,7 @@ generated.</p>
 <p><span class="versionmodified added">Added in version 1.4.</span></p>
 </div>
 <p>Prepares a package to be ready to invoke its configuration stage. A
-successful end state results in the specified package will have
+successful end state results in the specified package having
 completed its patch stage. If the package has already been processed
 before, it will be cleaned ahead of time to start fresh.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-fresh
@@ -956,6 +956,15 @@ understand this action’s effect.</p>
 <section id="option-arguments">
 <h2>Option arguments<a class="headerlink" href="#option-arguments" title="Link to this heading">¶</a></h2>
 <p>The following outlines available options:</p>
+<section id="arg-api">
+<span id="api"></span><h3><code class="docutils literal notranslate"><span class="pre">--api</span></code><a class="headerlink" href="#arg-api" title="Link to this heading">¶</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.10.</span></p>
+</div>
+<p>Invoke releng-tool in an API mode, generating programmatic responses to the
+standard output stream.</p>
+<p>See also <a class="reference internal" href="../api-mode/"><span class="doc std std-doc">API mode</span></a>.</p>
+</section>
 <section id="arg-assets-dir">
 <span id="assets-dir-dir-var"></span><h3><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#arg-assets-dir" title="Link to this heading">¶</a></h3>
 <div class="versionadded">
@@ -1374,6 +1383,7 @@ package with version <code class="docutils literal notranslate"><span class="pre
 </ul>
 </li>
 <li><a class="reference internal" href="#option-arguments">Option arguments</a><ul>
+<li><a class="reference internal" href="#arg-api"><code class="docutils literal notranslate"><span class="pre">--api</span></code></a></li>
 <li><a class="reference internal" href="#arg-assets-dir"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></a></li>
 <li><a class="reference internal" href="#arg-build-id"><code class="docutils literal notranslate"><span class="pre">--build-id</span> <span class="pre">&lt;id&gt;</span></code></a></li>
 <li><a class="reference internal" href="#arg-build-variant"><code class="docutils literal notranslate"><span class="pre">--build-variant</span> <span class="pre">&lt;variant&gt;</span></code></a></li>

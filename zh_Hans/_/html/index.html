@@ -829,9 +829,9 @@ directory for project information to process. For example, if a folder
 </pre></div>
 </div>
 <p>On a successful execution, it is most likely that the releng-tool process
-will have an asset (or multiple) generated into an <code class="docutils literal notranslate"><span class="pre">images/</span></code> location. It is
-up to the developer of a releng-tool project to decide how content is packaged
-and where generated files will be stored.</p>
+will have an asset (or multiple) generated into an <code class="docutils literal notranslate"><span class="pre">output/images/</span></code> location.
+It is up to the developer of a releng-tool project to decide how content is
+packaged and where generated files will be stored.</p>
 <p>If a user wishes to pass the directory of a project location via command line,
 the argument <code class="docutils literal notranslate"><span class="pre">--root-dir</span></code> can be used:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>--root-dir<span class="w"> </span>my-project/
@@ -2401,7 +2401,7 @@ generated.</p>
 <p><span class="versionmodified added">Added in version 1.4.</span></p>
 </div>
 <p>Prepares a package to be ready to invoke its configuration stage. A
-successful end state results in the specified package will have
+successful end state results in the specified package having
 completed its patch stage. If the package has already been processed
 before, it will be cleaned ahead of time to start fresh.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>releng-tool<span class="w"> </span>&lt;pkg&gt;-fresh
@@ -2580,6 +2580,15 @@ understand this action's effect.</p>
 <section id="option-arguments">
 <h4>Option arguments<a class="headerlink" href="#option-arguments" title="Link to this heading">¶</a></h4>
 <p>The following outlines available options:</p>
+<section id="arg-api">
+<span id="api"></span><h5><code class="docutils literal notranslate"><span class="pre">--api</span></code><a class="headerlink" href="#arg-api" title="Link to this heading">¶</a></h5>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.10.</span></p>
+</div>
+<p>Invoke releng-tool in an API mode, generating programmatic responses to the
+standard output stream.</p>
+<p>See also <a class="reference internal" href="#document-guides/api-mode"><span class="doc std std-doc">API mode</span></a>.</p>
+</section>
 <section id="arg-assets-dir">
 <span id="assets-dir-dir-var"></span><h5><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code><a class="headerlink" href="#arg-assets-dir" title="Link to this heading">¶</a></h5>
 <div class="versionadded">
@@ -3000,7 +3009,7 @@ the project's configuration. A list of common configuration options are as
 follows:</p>
 <section id="conf-default-internal">
 <span id="default-internal"></span><h5><code class="docutils literal notranslate"><span class="pre">default_internal</span></code><a class="headerlink" href="#conf-default-internal" title="Link to this heading">¶</a></h5>
-<p>A flag to indicate that projects are implicitly loaded as internal projects.
+<p>A flag to indicate that packages are implicitly loaded as internal packages.
 By default, packages not explicitly configured as internal or external are
 assumed to be external packages.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
@@ -4058,7 +4067,7 @@ utilize to identify a variant build.</p>
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
 <p>Flag set if performing a clean request.</p>
-<p>This includes when a user invokes either a <a class="reference internal" href="#action-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">clean</span></code></span></a>,
+<p>This occurs when a user invokes either a <a class="reference internal" href="#action-clean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">clean</span></code></span></a>,
 <a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a> or <a class="reference internal" href="#action-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></span></a> action request.</p>
 </section>
 <section id="env-releng-debug">
@@ -4084,8 +4093,8 @@ utilize to identify a variant build.</p>
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
 <p>Flag set if performing an extreme pristine clean request.</p>
-<p>This includes when a user invokes either the <a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a>
-action request.</p>
+<p>This occurs when a user invokes the <a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a> action
+request.</p>
 </section>
 <section id="env-releng-exec">
 <span id="releng-exec"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_EXEC</span></code><a class="headerlink" href="#env-releng-exec" title="Link to this heading">¶</a></h5>
@@ -4143,7 +4152,7 @@ action request.</p>
 <section id="env-releng-mrproper">
 <span id="releng-mrproper"></span><h5><code class="docutils literal notranslate"><span class="pre">RELENG_MRPROPER</span></code><a class="headerlink" href="#env-releng-mrproper" title="Link to this heading">¶</a></h5>
 <p>Flag set if performing a pristine clean request.</p>
-<p>This includes when a user invokes either a <a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a> or
+<p>This occurs when a user invokes either a <a class="reference internal" href="#action-distclean"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">distclean</span></code></span></a> or
 <a class="reference internal" href="#action-mrproper"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mrproper</span></code></span></a> action request.</p>
 </section>
 <section id="env-releng-profiles">
@@ -7376,9 +7385,9 @@ CMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON
 root paths provided will only include the staging directory
 if <code class="docutils literal notranslate"><span class="pre">staging</span></code> is configured. Likewise, both the staging and target directories
 are provided when using <code class="docutils literal notranslate"><span class="pre">staging_and_target</span></code>.</p>
-<p>The same concepts apply for defined include (<code class="docutils literal notranslate"><span class="pre">&lt;sysroot&gt;[/&lt;prefix&gt;]/include</span></code>),
-library (<code class="docutils literal notranslate"><span class="pre">&lt;sysroot&gt;[/&lt;prefix&gt;]/lib</span></code>), module paths
-(<code class="docutils literal notranslate"><span class="pre">&lt;sysroot&gt;[/&lt;prefix&gt;]/share/cmake/Modules</span></code>) and prefix paths
+<p>The same concepts apply to defined include paths
+(<code class="docutils literal notranslate"><span class="pre">&lt;sysroot&gt;[/&lt;prefix&gt;]/include</span></code>), library paths (<code class="docutils literal notranslate"><span class="pre">&lt;sysroot&gt;[/&lt;prefix&gt;]/lib</span></code>),
+module paths (<code class="docutils literal notranslate"><span class="pre">&lt;sysroot&gt;[/&lt;prefix&gt;]/share/cmake/Modules</span></code>) and prefix paths
 (<code class="docutils literal notranslate"><span class="pre">&lt;sysroot&gt;[/&lt;prefix&gt;]</span></code>).</p>
 <p>Packages may override default defines using the
 <a class="reference internal" href="#pkg-opt-cmake-conf-defs"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CONF_DEFS</span></code></span></a> option.</p>
@@ -9178,7 +9187,7 @@ their options.</p>
 <section id="pkg-opt-waf-noinstall">
 <span id="libfoo-waf-noinstall"></span><h5><code class="docutils literal notranslate"><span class="pre">LIBFOO_WAF_NOINSTALL</span></code><a class="headerlink" href="#pkg-opt-waf-noinstall" title="Link to this heading">¶</a></h5>
 <p>Specifies whether the Waf package should skip an attempt to invoke the
-install command. Ideally, projects can support an install invoke to help
+install command. Ideally, projects can support an install command to help
 install files into a target (or staging) environment. Not all Waf projects
 may support an install stage, or there can be cases where the installation stage
 for a package can fail due to issues with some host environments. A developer
@@ -9955,7 +9964,7 @@ If not, the variable will be defined with the provided default value.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="releng_tool.releng_env">
-<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_env</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.releng_env" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">releng_tool.</span></span><span class="sig-name descname"><span class="pre">releng_env</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#releng_tool.releng_env" title="Link to this definition">¶</a></dt>
 <dd><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.3.</span></p>
 </div>
@@ -10282,7 +10291,7 @@ duplicate entries.</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.7: </span>Introduce the <code class="docutils literal notranslate"><span class="pre">source</span></code> argument.</p>
 </div>
-<p>The provided call will execute code at the provided file path. The path
+<p>This call will execute code at the provided file path. The path
 will be relative to the caller's script, unless an absolute path is
 provided. The executed script will be initialized with globals matching
 the caller's script.</p>
@@ -10834,7 +10843,7 @@ has failed</p>
 <p>The following is a helper generator that aims to act like a context manager
 for invoking a step of commands once across re-invokes. This may
 be useful for scripts which contain a large number of actions. A step
-operation accepts a name value which would typically be unique for a
+operation accepts a key value which would typically be unique for a
 given package. Consider the following example when used in the context
 of a build script helper:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">releng_step</span><span class="p">(</span><span class="s1">'first-step'</span><span class="p">):</span>
@@ -11676,7 +11685,7 @@ define their projects in a way where fetching-like operations only occur
 during a fetch-stage.</p></li>
 <li><p>If a package defines additional dependencies (e.g. Cargo packages),
 additional downloading may be required after an extraction phase. Users
-can use the <a class="reference internal" href="#action-fetch-full"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code></span></a> to help ensure all
+can use the <a class="reference internal" href="#action-fetch-full"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fetch-full</span></code></span></a> action to help ensure all
 dependencies required for a build have been downloaded.</p></li>
 </ol>
 </div>
@@ -12714,7 +12723,7 @@ avoid any re-fetch attempt. For example, using the command line:</p>
 <span id="document-guides/quirks/quirk-disable_prerequisites_check"></span><section class="quirk-header" id="quirk-releng-disable-prerequisites-check">
 <span id="id1"></span><h6>Quirk <code class="docutils literal notranslate"><span class="pre">releng.disable_prerequisites_check</span></code><a class="headerlink" href="#quirk-releng-disable-prerequisites-check" title="Link to this heading">¶</a></h6>
 <p>A releng-tool project may require various dependencies. For example, if
-a package define a Git-based site for sources, the <code class="docutils literal notranslate"><span class="pre">git</span></code> client will be
+a package defines a Git-based site for sources, the <code class="docutils literal notranslate"><span class="pre">git</span></code> client will be
 required to clone these sources into a build directory. To help inform users
 of issues in the early stage of a build, releng-tool will perform a
 prerequisites check for certain dependencies. If a prerequisite cannot be
@@ -13098,7 +13107,7 @@ observed in Windows-based builds when using clang, where packages may build
 builds explicitly pass in an architecture value, this issue is no longer
 observed. To help handle this scenario, releng-tool will detect an applicable
 architecture value of the native system that is compatible for Xmake and pass
-this value during Xmake configuration stage.</p>
+this value during a Xmake configuration stage.</p>
 <p>Note, packages building for other hosts and using toolchains can still override
 an architecture value using available package options.</p>
 <p>If a developer experiences issues with the automatic detection and explicit
@@ -13330,7 +13339,7 @@ see the documentation found inside the <a class="reference external" href="https
 <blockquote>
 <div><p>I'm using several packages in a project which use a custom package type
 (i.e. they are not a typical Autotools or CMake project). I want to have
-an extension so that I can trigger custom prepare and build actions for
+an extension so that I can trigger custom prepare and build actions for a
 project that is downloaded from version control.</p>
 </div></blockquote>
 <section id="prelude">
@@ -16849,6 +16858,7 @@ releng-tool project.</p>
 <a class="reference internal" href="#action-pkg-reconfigure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure</span></code></span></a>
 <a class="reference internal" href="#action-pkg-reconfigure-only"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reconfigure-only</span></code></span></a>
 <a class="reference internal" href="#action-pkg-reinstall"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">&lt;pkg&gt;-reinstall</span></code></span></a>
+<a class="reference internal" href="#arg-api"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--api</span></code></span></a>
 <a class="reference internal" href="#arg-assets-dir"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--assets-dir</span> <span class="pre">&lt;dir&gt;</span></code></span></a>
 <a class="reference internal" href="#arg-build-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--build-id</span> <span class="pre">&lt;id&gt;</span></code></span></a>
 <a class="reference internal" href="#arg-build-variant"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">--build-variant</span> <span class="pre">&lt;variant&gt;</span></code></span></a>
@@ -17141,8 +17151,9 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#releng_tool.releng_env" title="releng_tool.releng_env"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_env</span></code></span></a>(key, value=None, *, overwrite=True)
 <a class="reference internal" href="#releng_tool.releng_execute" title="releng_tool.releng_execute"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute</span></code></span></a>(args, *, args_str=False, capture=None, critical=True, cwd=None,
                env=None, env_update=None, expand=True, ignore_stderr=False, quiet=False)
-<a class="reference internal" href="#releng_tool.releng_execute_rv" title="releng_tool.releng_execute_rv"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code></span></a>(command, *args, args_str=False, cwd=None, env=None, env_update=None,
-                  expand=True, ignore_stderr=False, newline='\n')
+<a class="reference internal" href="#releng_tool.releng_execute_rv" title="releng_tool.releng_execute_rv"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code></span></a>(command, *args, args_str=False, critical=True, cwd=None,
+                  env=None, env_update=None, expand=True,
+                  ignore_stderr=False, newline='\n')
 <a class="reference internal" href="#releng_tool.releng_exists" title="releng_tool.releng_exists"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_exists</span></code></span></a>(path, *args)
 <a class="reference internal" href="#releng_tool.releng_exit" title="releng_tool.releng_exit"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_exit</span></code></span></a>(msg=None, code=None)
 <a class="reference internal" href="#releng_tool.releng_expand" title="releng_tool.releng_expand"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_expand</span></code></span></a>(obj, kv=None)
@@ -17161,7 +17172,7 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#releng_tool.releng_remove" title="releng_tool.releng_remove"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_remove</span></code></span></a>(path, *, quiet=False)
 <a class="reference internal" href="#releng_tool.releng_require_version" title="releng_tool.releng_require_version"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_require_version</span></code></span></a>(minver, *, critical=True, maxver=None, quiet=False)
 <a class="reference internal" href="#releng_tool.releng_step" title="releng_tool.releng_step"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_step</span></code></span></a>(key, *, dir_=None, force=False)
-<a class="reference internal" href="#releng_tool.releng_symlink" title="releng_tool.releng_symlink"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_symlink</span></code></span></a>(target, link_path, *, critical=True, lpd=False, relative=True, quiet=False)
+<a class="reference internal" href="#releng_tool.releng_symlink" title="releng_tool.releng_symlink"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_symlink</span></code></span></a>(target, link_path, *, critical=True, lpd=False, quiet=False, relative=True)
 <a class="reference internal" href="#releng_tool.releng_tmpdir" title="releng_tool.releng_tmpdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_tmpdir</span></code></span></a>(dir_=None, *args, wd=False)
 <a class="reference internal" href="#releng_tool.releng_touch" title="releng_tool.releng_touch"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_touch</span></code></span></a>(file, *args)
 <a class="reference internal" href="#releng_tool.releng_wd" title="releng_tool.releng_wd"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_wd</span></code></span></a>(dir_)
