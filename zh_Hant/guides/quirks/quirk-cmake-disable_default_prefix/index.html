@@ -313,6 +313,7 @@
 </ul>
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../release-notes/">Release notes</a><input aria-label="Toggle navigation of Release notes" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../news/2027-01-01_05.00.00/">5.0 (2027-01-01)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../news/2026-11-01_04.03.00/">4.3 (2026-11-01)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../news/2026-08-29_04.02.00/">4.2 (2026-08-29)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../news/2026-08-01_04.01.00/">4.1 (2026-08-01)</a></li>
@@ -429,7 +430,7 @@
 <span id="id1"></span><h1>Quirk <code class="docutils literal notranslate"><span class="pre">releng.cmake.disable_default_prefix</span></code><a class="headerlink" href="#quirk-releng-cmake-disable-default-prefix" title="Link to this heading">¶</a></h1>
 <p>For CMake-based projects, releng-tool will populate
 <a class="reference external" href="https://cmake.org/cmake/help/latest/variable/CMAKE_PREFIX_PATH.html"><code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code></a> to paths applicable for a package.
-This is to help packages find dependencies using find operations using
+This is to help packages find dependencies using
 <a class="reference external" href="https://cmake.org/cmake/help/latest/command/find_package.html#config-mode-search-procedure">&quot;Config&quot; mode</a>.</p>
 <p>While the use of this configuration should work for most scenarios, it may
 be problematic for projects using CMake toolchain definitions with

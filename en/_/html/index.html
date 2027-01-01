@@ -314,6 +314,7 @@
 </ul>
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="#document-release-notes">Release notes</a><input aria-label="Toggle navigation of Release notes" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="#document-news/2027-01-01_05.00.00">5.0 (2027-01-01)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#document-news/2026-11-01_04.03.00">4.3 (2026-11-01)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#document-news/2026-08-29_04.02.00">4.2 (2026-08-29)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#document-news/2026-08-01_04.01.00">4.1 (2026-08-01)</a></li>
@@ -12588,7 +12589,7 @@ releng-tool run:</p>
 <span id="id1"></span><h6>Quirk <code class="docutils literal notranslate"><span class="pre">releng.cmake.disable_default_prefix</span></code><a class="headerlink" href="#quirk-releng-cmake-disable-default-prefix" title="Link to this heading">¶</a></h6>
 <p>For CMake-based projects, releng-tool will populate
 <a class="reference external" href="https://cmake.org/cmake/help/latest/variable/CMAKE_PREFIX_PATH.html"><code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code></a> to paths applicable for a package.
-This is to help packages find dependencies using find operations using
+This is to help packages find dependencies using
 <a class="reference external" href="https://cmake.org/cmake/help/latest/command/find_package.html#config-mode-search-procedure">“Config” mode</a>.</p>
 <p>While the use of this configuration should work for most scenarios, it may
 be problematic for projects using CMake toolchain definitions with
@@ -13888,6 +13889,156 @@ releng-tool, please see the project’s <a class="reference external" href="http
 <section id="news">
 <h3>News<a class="headerlink" href="#news" title="Link to this heading">¶</a></h3>
 <div class="toctree-wrapper compound">
+<span id="document-news/2027-01-01_05.00.00"></span><section id="v5-0-2027-01-01">
+<h4>5.0 (2027-01-01)<a class="headerlink" href="#v5-0-2027-01-01" title="Link to this heading">¶</a></h4>
+<section id="query-support">
+<h5>Query support<a class="headerlink" href="#query-support" title="Link to this heading">¶</a></h5>
+<p>releng-tool now provides query actions for users. The new query actions allow
+users to query package-specific options, format query outputs or even list all
+available options/values. A user can view all output that can be queried using:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>releng-tool query
+</pre></div>
+</div>
+<p>A query request can provide a format string to output specific variables. For
+example, this can be used in a shell script to extract a variable:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">output_dir</span><span class="o">=</span><span class="k">$(</span>releng-tool<span class="w"> </span>query<span class="w"> </span><span class="s2">"{OUTPUT_DIR}"</span><span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"output-directory is: </span><span class="nv">$output_dir</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>If a non-format string is provided, a simple string pattern match is performed.
+Users can query for partial keys or configuration values.</p>
+<p>For more information, see <a class="reference internal" href="#document-guides/querying"><span class="doc std std-doc">Querying</span></a>.</p>
+</section>
+<section id="support-for-git-object-formats-sha-256">
+<h5>Support for Git object formats (SHA-256)<a class="headerlink" href="#support-for-git-object-formats-sha-256" title="Link to this heading">¶</a></h5>
+<p>Support has been added for Git-based package sites that use the SHA-256 object
+format. Prior to this release, releng-tool would prepare cache folders based
+on native Git’s default object format configuration (i.e. SHA-1). When
+fetching revisions into these caches, this would historically work for most Git
+repositories since they would most likely be repositories based on the SHA-1
+object format as well. If a user attempted to configure a package with a Git
+site whose repository uses a SHA-256 object format, the fetch process would
+fail.</p>
+<p>In this release, when an initial cache is prepared for a package, the object
+format will be queried before the local repository is prepared. This in turn
+will allow any supported object format to be properly fetched. In the event
+a site/cache results in a change in object format, users will need to manually
+clear their local cache to adjust for the change.</p>
+</section>
+<section id="support-added-for-cargo-targets-and-rust-toolchains">
+<h5>Support added for Cargo targets and Rust toolchains<a class="headerlink" href="#support-added-for-cargo-targets-and-rust-toolchains" title="Link to this heading">¶</a></h5>
+<p>This latest release removes some limitations in releng-tool when processing
+Cargo packages when attempting to configure targets for cross-compilation.
+While users could use the <a class="reference external" href="https://doc.rust-lang.org/cargo/commands/cargo-build.html#option-cargo-build---target"><code class="docutils literal notranslate"><span class="pre">--target</span></code></a> option per package,
+attempting to use a <a class="reference external" href="https://doc.rust-lang.org/cargo/reference/config.html#buildtarget"><code class="docutils literal notranslate"><span class="pre">CARGO_BUILD_TARGET</span></code></a> environment
+variable would be filtered out. Changes have been made to allow users to
+define <code class="docutils literal notranslate"><span class="pre">CARGO_BUILD_TARGET</span></code> inside the project configuration if desired.</p>
+<p>Along with these changes, releng-tool will now support a
+<a class="reference internal" href="#pkg-opt-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_TARGET</span></code></span></a> package option and a
+<a class="reference internal" href="#conf-default-cargo-target"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cargo_target</span></code></span></a> project option.</p>
+<p>For example, a project may configure a target toolchain for all Cargo packages
+using the following:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MY_TOOLCHAIN_ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'/opt/aarch64--glibc--stable-2026.08-1'</span><span class="p">)</span>
+<span class="n">MY_TOOLCHAIN_SYSROOT</span> <span class="o">=</span> <span class="n">MY_TOOLCHAIN_ROOT</span> <span class="o">/</span> <span class="s1">'aarch64-buildroot-linux-gnu/sysroot'</span>
+
+<span class="n">releng_config</span><span class="p">(</span>
+    <span class="n">default_cargo_target</span><span class="o">=</span><span class="s1">'aarch64-unknown-linux-gnu'</span><span class="p">,</span>
+    <span class="n">environment</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">'CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER'</span><span class="p">:</span>
+            <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_ROOT</span><span class="si">}</span><span class="s1">/bin/aarch64-linux-gcc'</span><span class="p">,</span>
+        <span class="s1">'CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS'</span><span class="p">:</span>
+            <span class="sa">f</span><span class="s1">'-C link-arg=--sysroot=</span><span class="si">{</span><span class="n">MY_TOOLCHAIN_SYSROOT</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
+        <span class="o">...</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Note: additional options may be required depending on individual package
+requirements (e.g. needing to configure for C-bindings, <code class="docutils literal notranslate"><span class="pre">pkg-config</span></code> usage
+and more).</p>
+<p>Developers may also configure Cargo invocations to use a specific Rust
+toolchain. Using either the
+<a class="reference internal" href="#pkg-opt-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LIBFOO_CARGO_RUST_TOOLCHAIN</span></code></span></a> package option
+or the <a class="reference internal" href="#conf-default-cargo-rust-toolchain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">default_cargo_rust_toolchain</span></code></span></a>
+project option, a <a class="reference external" href="https://rust-lang.github.io/rustup/overrides.html">toolchain override</a> is configured
+when invoking <code class="docutils literal notranslate"><span class="pre">cargo</span></code> calls. For example, to configure to use Rust’s nightly
+toolchain, the following may be used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
+    <span class="n">default_cargo_rust_toolchain</span><span class="o">=</span><span class="s1">'nightly'</span><span class="p">,</span>
+    <span class="n">packages</span><span class="o">=</span><span class="p">[</span>
+        <span class="o">...</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="default-git-protocols-support">
+<h5>Default Git protocols support<a class="headerlink" href="#default-git-protocols-support" title="Link to this heading">¶</a></h5>
+<p>Git interaction is limited by default to the following “known-safe” protocol
+set:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="n">https</span><span class="p">:</span><span class="n">ssh</span><span class="p">:</span><span class="n">git</span>
+</pre></div>
+</div>
+<p>Projects looking to use additional protocols can do so by configuring a
+project’s <a class="reference internal" href="#conf-environment"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">environment</span></code></span></a>. For example, to include the
+<code class="docutils literal notranslate"><span class="pre">file</span></code> protocol, the following may be used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
+    <span class="o">...</span>
+    <span class="n">environment</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">'GIT_ALLOW_PROTOCOL'</span><span class="p">:</span> <span class="s1">'http:https:ssh:git:file'</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="improvements-to-script-helpers">
+<h5>Improvements to script helpers<a class="headerlink" href="#improvements-to-script-helpers" title="Link to this heading">¶</a></h5>
+<p>A series of changes related to script helpers have been made to help improve
+their use in projects. Use of the <a class="reference internal" href="#releng_tool.releng_mkdir" title="releng_tool.releng_mkdir"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code></span></a>
+call now defaults to a critical state. Most use cases of <code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code> in
+projects/package scripts expect directories to be created/existing when invoked.
+Having to add logic to check the success of this call can subjectively bloat
+these scripts. In this release, this script helper now acts like other script
+helpers where the process now stops by default when an unexpected failure
+occurs. Users who want to conditionally handle failures will need to
+explicitly configure <code class="docutils literal notranslate"><span class="pre">critical=False</span></code>. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">custom_dir</span> <span class="o">=</span> <span class="n">releng_mkdir</span><span class="p">(</span><span class="s1">'custom-folder'</span><span class="p">,</span> <span class="n">critical</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">custom_dir</span><span class="p">:</span>
+    <span class="n">err</span><span class="p">(</span><span class="s1">'directory was not created'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Path registration methods
+<a class="reference internal" href="#releng_tool.releng_register_env_path" title="releng_tool.releng_register_env_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_env_path</span></code></span></a> and
+<a class="reference internal" href="#releng_tool.releng_register_python_path" title="releng_tool.releng_register_python_path"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_register_python_path</span></code></span></a> now
+support a <code class="docutils literal notranslate"><span class="pre">force</span></code> argument. This allows users to help pre-register a path if
+the path is planned to be created at a later stage.</p>
+<p>Scripts will now have the
+<a class="reference internal" href="#releng_tool.RelengToolCriticalException" title="releng_tool.RelengToolCriticalException"><span class="xref myst py py-exc"><code class="docutils literal notranslate"><span class="pre">RelengToolCriticalException</span></code></span></a>
+exception available for ease-of-use when a call wishes to handle a failure
+scenario. As of this release, all script helpers that generate an exception
+are based on this exception (excluding some native Python exception scenarios).</p>
+</section>
+<section id="removals">
+<h5>Removals<a class="headerlink" href="#removals" title="Link to this heading">¶</a></h5>
+<p>The following deprecated features have now been removed:</p>
+<ul class="simple">
+<li><p>Support for Python 3.10 (EOL) has been dropped</p></li>
+<li><p>Support for the <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_CONFIG</span></code> option has been dropped</p></li>
+<li><p>Support for the <code class="docutils literal notranslate"><span class="pre">LIBFOO_REMOTE_SCRIPTS</span></code> option has been dropped</p></li>
+</ul>
+</section>
+<section id="planned-removals-next-release">
+<h5>Planned Removals Next Release<a class="headerlink" href="#planned-removals-next-release" title="Link to this heading">¶</a></h5>
+<p>The following features are planned to be removed next release:</p>
+<ul class="simple">
+<li><p>Support for deprecated project configuration (<code class="docutils literal notranslate"><span class="pre">releng</span></code>) and post-build script
+names (<code class="docutils literal notranslate"><span class="pre">releng-post-build</span></code>, <code class="docutils literal notranslate"><span class="pre">releng-post</span></code> and <code class="docutils literal notranslate"><span class="pre">post.py</span></code>) will be dropped</p></li>
+<li><p>Support for extensionless package definitions/scripts will be dropped</p></li>
+</ul>
+</section>
+</section>
 <span id="document-news/2026-11-01_04.03.00"></span><section id="v4-3-2026-11-01">
 <h4>4.3 (2026-11-01)<a class="headerlink" href="#v4-3-2026-11-01" title="Link to this heading">¶</a></h4>
 <section id="improved-support-for-passthrough-options">
@@ -16159,8 +16310,8 @@ the following environment variables can be used instead:</p>
 </section>
 </div>
 </section>
-<section id="development">
-<h3>Development<a class="headerlink" href="#development" title="Link to this heading">¶</a></h3>
+<section id="v5-0-2027-01-01">
+<h3>5.0 (2027-01-01)<a class="headerlink" href="#v5-0-2027-01-01" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>(note)</strong> Last version supporting deprecated project/post-build script names</p></li>
 <li><p><strong>(note)</strong> Last version supporting extensionless package definitions/scripts</p></li>
@@ -17172,7 +17323,7 @@ releng-tool (may vary per context):</p>
 <a class="reference internal" href="#releng_tool.releng_env" title="releng_tool.releng_env"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_env</span></code></span></a>(key, value=None, *, overwrite=True)
 <a class="reference internal" href="#releng_tool.releng_execute" title="releng_tool.releng_execute"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute</span></code></span></a>(args, *, args_str=False, capture=None, critical=True, cwd=None,
                env=None, env_update=None, expand=True, ignore_stderr=False, quiet=False)
-<a class="reference internal" href="#releng_tool.releng_execute_rv" title="releng_tool.releng_execute_rv"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code></span></a>(command, *args, args_str=False, critical=True, cwd=None,
+<a class="reference internal" href="#releng_tool.releng_execute_rv" title="releng_tool.releng_execute_rv"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_execute_rv</span></code></span></a>(command, *args, args_str=False, critical=False, cwd=None,
                   env=None, env_update=None, expand=True,
                   ignore_stderr=False, newline='\n')
 <a class="reference internal" href="#releng_tool.releng_exists" title="releng_tool.releng_exists"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">releng_exists</span></code></span></a>(path, *args)
