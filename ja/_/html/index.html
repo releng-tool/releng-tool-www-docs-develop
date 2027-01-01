@@ -6324,6 +6324,9 @@ removed.</p>
 </section>
 <section id="site-git">
 <span id="git-site"></span><h5>Git site<a class="headerlink" href="#site-git" title="Link to this heading">¶</a></h5>
+<div class="versionchanged">
+<p><span class="versionmodified changed">バージョン 5.0 で変更: </span>Default protocol set limited to <code class="docutils literal notranslate"><span class="pre">http:https:ssh:git</span></code>.</p>
+</div>
 <p>To define a <a class="reference external" href="https://git-scm.com/">Git</a>-based location, the site value must be prefixed with
 a <code class="docutils literal notranslate"><span class="pre">git+</span></code> value or postfixed with the <code class="docutils literal notranslate"><span class="pre">.git</span></code> value. A site can be defined
 as follows:</p>
@@ -6363,6 +6366,22 @@ exist, the origin remote will be fetched for the new revision (if it exists).</p
 </pre></div>
 </div>
 </div>
+</div>
+<hr class="docutils" />
+<p>Git interaction is limited by default to the following protocol set:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="n">https</span><span class="p">:</span><span class="n">ssh</span><span class="p">:</span><span class="n">git</span>
+</pre></div>
+</div>
+<p>Projects looking to use additional protocols can do so by configuring a
+project's <a class="reference internal" href="#conf-environment"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">environment</span></code></span></a>. For example, to include the
+<code class="docutils literal notranslate"><span class="pre">file</span></code> protocol, the following may be used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releng_config</span><span class="p">(</span>
+    <span class="o">...</span>
+    <span class="n">environment</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">'GIT_ALLOW_PROTOCOL'</span><span class="p">:</span> <span class="s1">'http:https:ssh:git:file'</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
 </div>
 </section>
 <section id="site-local">
@@ -11936,8 +11955,8 @@ the following package patches:</p>
 <span class="go">0001-accept-linker-flags.patch</span>
 <span class="go">0002-correct-output-path.patch</span>
 <span class="go">0003-support-disabling-test-build.patch</span>
-<span class="go">liba</span>
 <span class="go">liba.hash</span>
+<span class="go">liba.rt</span>
 </pre></div>
 </div>
 <p>Will be applied in the following order:</p>
@@ -16151,7 +16170,9 @@ the following environment variables can be used instead:</p>
 <li><p>API extension interface is now typed</p></li>
 <li><p>Adding lint check (RT201)</p></li>
 <li><p>Avoid use of Windows 8.3 filenames when using <code class="docutils literal notranslate"><span class="pre">releng_tmpdir</span></code></p></li>
+<li><p>Avoid user-configured Git templates impacting releng-tool Git caching</p></li>
 <li><p>Change <code class="docutils literal notranslate"><span class="pre">releng_mkdir</span></code> to default operating with <code class="docutils literal notranslate"><span class="pre">critical=True</span></code></p></li>
+<li><p>Default enforce Git protocols to known-safe protocols</p></li>
 <li><p>Ensure Git submodules are fetched when sharing repositories between packages</p></li>
 <li><p>Ensure Python import library cache is cleared after installing host packages</p></li>
 <li><p>Expose releng-tool base exception in imports/script environments</p></li>
